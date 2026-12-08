@@ -348,6 +348,7 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){
  return o;
 }
 
+const stitle=j=>{const n=(j.name||title(j)).split(' · ')[0];return n+(num(j.W)?' · '+fa(num(j.W))+' سم':'')};
 function drawFront(j,inside){
  const L=layout(j), c=COLORS[j.color]||COLORS[0], c1=c[1], c2=c[2];
  const s=Math.min(1000/L.W, 560/L.H), pad=110, top=90;
@@ -371,7 +372,7 @@ function drawFront(j,inside){
  L.rows.filter(r=>r.hy).forEach((r,i)=>{o+=dimV(X(0)-40-i*34,Y(r.y),Y(0),'',sz)});
  o+=dimH(X(0),X(L.W),L.rows.some(r=>r.counter)?Y(0)+80:Y(0)+42,L.givenW?fa(L.givenW):'',sz+2);
  o+=dimV(X(L.W)+50,Y(L.H),Y(0),L.givenH?fa(L.givenH):'',sz+2);
- o+=`<text x="${VW/2}" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))}${inside?' · ناوەوە':''}</text>`;
+ o+=`<text x="${VW/2}" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="${INK}">${esc(stitle(j))}${inside?' · ناوەوە':''}</text>`;
  return svgWrap(VW,VH,o);
 }
 
@@ -435,7 +436,7 @@ function drawSpec(j,filled){
  const pl=Math.max(...L.rows.map(r=>r.pl||0));if(pl)o+=dimV(X(0)-24,Y(pl),Y(0),V(pl),11);
  const VW=LW*s+pad*2;let ty=Y(0)+150;
  o+=`<text x="${VW-40}" y="${ty}" font-size="17" font-weight="700" fill="${INK}" text-anchor="start" direction="rtl">پێوانەی ناوەوە${filled?' (پێشنیار)':''} · قووڵی کانتۆر ${B(L.D)} · قووڵی ڕەفە ${B(L.D-4)} · ئەستووری تەختە ${filled?"1.8":"……"} · پایە ${B(pl)}</text>`;
- o+=`<text x="${VW/2}" y="34" font-size="${VW>1000?21:17}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))} · ناوەوە</text>`;
+ o+=`<text x="${VW/2}" y="34" font-size="${VW>1000?21:17}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(stitle(j))} · ناوەوە${filled?' · پێشنیار':''}</text>`;
  if(filled)o+=`<text x="${VW/2}" y="64" font-size="15" font-weight="700" text-anchor="middle" fill="#b4532a">پێوانەی پێشنیارکراو (بە سم). پێش بڕین لە شوێنەکەدا بیانپشکنە.</text>`;
  return svgWrap(VW,ty+40,o);
 }
