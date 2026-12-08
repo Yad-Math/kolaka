@@ -199,7 +199,9 @@ const KIND={shusha:'کانتۆری شووشەدار',kheli:'کتێبخانەی �
 const TYPES={doors:'دەرگا',smoke:'دەرگای شووشەی دووکەڵی',glass:'دەرگای شووشە',open:'ڕەفەی کراوە',cubby:'ڕەفەی ناڕێک',drawers:'چەکمەجە',mirror:'ئاوێنە',space:'بۆشایی (ئامێر)',board:'ڕەفەی هەڵواسراو (تەختە)',panel:'پانێڵی پشت',bed:'قەرەوێڵە',empty:'بۆشایی دیوار',stove:'تەباخ',hob:'غاز (سەر کەوانتەر)',sink:'حەوز',hood:'ساحبە',fridge1:'سەلاجەی یەک دەرگا',fridge2:'سەلاجەی دوو دەرگا',fridge_sbs:'سەلاجەی دوو دەرگای تەنیشت یەک',fridge_built:'سەلاجەی ناوەکی'};
 const INNER={'':'—',shelves:'ڕەفە',rod:'هەڵواسین',rod_drawers:'هەڵواسین + چەکمەجە',double_rod:'دوو هەڵواسین'};
 const COLORS=[['سپی','#f4f2ec','#d9d4c8'],['کرێمی','#ece4d3','#9a6b47'],['ڕەساسی','#a9adb1','#6d7175'],['قاوەیی تاریک','#6e5856','#4a3b39'],['گوێز','#8a5a3b','#5d3b25'],['بەڕوو','#c9a57a','#8d6a45'],['ڕەش','#3a3c40','#222'],['دار (قاوەیی ڕووناک)','#8a6544','#6b4c32'],['دار (بەڕوو)','#b08a5e','#8d6a45'],['سپی و دار','#f2f0eb','#a07850'],['کرێمی و گوێز','#ebe5d8','#5b4334']];
-const blank=()=>({id:Date.now().toString(36),kind:'kantor',cust:'',room:'',W:'',H:'',D:'',color:1,notes:'',rows:defRows('kantor')});
+// active categories: add a kind here to bring it back
+const ON=['shusha'];
+const blank=()=>({id:Date.now().toString(36),kind:ON[0],cust:'',room:'',W:'',H:'',D:'',color:1,notes:'',rows:(()=>{try{return defRows(ON[0])}catch(e){return defRows('kantor')}})()});
 function defRows(k){
  if(['shusha','diwari','sistam','nusin','zhur','zhur2','zhur3','dwawa','kheli'].includes(k)){const t=(typeof SAMPLES_ALL!=='undefined'?SAMPLES_ALL:buildSamples()).find(x=>x.kind===k);return JSON.parse(JSON.stringify(t.rows))}
  const M=(type,n,inner)=>({w:'',type,n:n||1,inner:inner||''});
@@ -1102,10 +1104,10 @@ function openSheet(t,canUse){$('#bigT').textContent=title(t);
  setTimeout(()=>realImage(t,1200,800).then(cv=>{const el=$('#sb-real');if(el)el.innerHTML=`<img class="real" src="${cv.toDataURL('image/jpeg',.9)}" alt="دوای تەواوبوون">`}).catch(e=>{const el=$('#sb-real');if(el)el.innerHTML='<span class="real-wait" style="padding:20px;text-align:center">'+(e&&e.custom?REALMSG:'وێنەکە نەکرایەوە.')+'</span>'}),50)}
 
 /* ---------- samples page ---------- */
-let cat='shusha';
+let cat=ON[0];
 function renderSamples(){
- $('#sCount').textContent=SAMPLES_ALL.length+' نموونە';
- $('#cats').innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="tab" data-c="${k}" aria-selected="${k===cat}">${v} (${SAMPLES_ALL.filter(x=>x.kind===k).length})</button>`).join('');
+ $('#sCount').textContent=SAMPLES_ALL.filter(x=>ON.includes(x.kind)).length+' نموونە';
+ $('#cats').innerHTML=Object.entries(CAT).filter(([k])=>ON.includes(k)).map(([k,v])=>`<button class="tab" data-c="${k}" aria-selected="${k===cat}">${v} (${SAMPLES_ALL.filter(x=>x.kind===k).length})</button>`).join('');
  $$('#cats .tab').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderSamples()});
  const el=$('#sampleList');el.innerHTML='';
  SAMPLES_ALL.filter(x=>x.kind===cat).forEach(t=>{
@@ -1123,6 +1125,7 @@ function go(p){$$('header .tab').forEach(t=>t.setAttribute('aria-selected',t.dat
 $$('header .tab').forEach(t=>t.onclick=()=>{if(t.dataset.p==='edit'&&!$('#p-edit').hidden)return;go(t.dataset.p)});
 $('#bigX').onclick=()=>$('#big').close();
 
+$$('#kinds button').forEach(b=>{if(!ON.includes(b.dataset.k))b.hidden=true});J=blank();
 window.__k={SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segsOf,realCanvas};renderJobs();fillForm();
 (async()=>{try{const c=window.claude;if(c&&c.use){DL=await c.use('downloads').catch(()=>null)}}catch(e){}})();
 })();
