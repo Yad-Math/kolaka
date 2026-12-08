@@ -90,6 +90,11 @@ dialog::backdrop{background:#0008}
 .real-wait{color:var(--mut,#8a7f72);font-size:14px}
 #bigB .btn:not(.pri){background:#f3f0ea;color:#1b1d20;border-color:#d6d0c4}
 .sheetbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-serif!important}
 </style>
 </head>
 <body>
@@ -250,7 +255,7 @@ const dimRows=rows=>{const f=rows.filter(r=>r.dim);return f.length?f:rows};
 
 /* ---------- SVG drawing ---------- */
 const INK='#2b2b2b', DIM='#c8551b';
-function svgWrap(w,h,body){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="Tahoma, Noto Sans Arabic, sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>`}
+function svgWrap(w,h,body){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="Noto Naskh Arabic, Tahoma, sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>`}
 function label(x,y,v,sz,rot){ // value or an empty box to fill in by hand
  const t=rot?` transform="rotate(-90 ${x} ${y})"`:'';
  if(v!=null&&v!=='')return `<text x="${x}" y="${y}" font-size="${sz}" fill="${DIM}" text-anchor="middle" dominant-baseline="central" font-weight="700" direction="ltr"${t}>${v}</text>`;
