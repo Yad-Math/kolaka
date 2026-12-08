@@ -126,7 +126,7 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
 
  <section class="page" id="p-samples" hidden>
   <h2>نموونەکان <span class="badge" id="sCount"></span></h2>
-  <p class="muted">هەر نموونەیەک ٤ هەنگاوی هەیە: ١ هەموو ژوورەکە، ٢ ڕووی پێشەوە، ٣ ناوەوە، ٤ دوای تەواوبوون. «٤ هەنگاوەکە و داگرتن» دابگرە بۆ داگرتنی وێنەکان بە کوالێتی تەواو، یەک یەک یان هەمووی بەیەکەوە. «بەکارهێنان» بۆ گۆڕینی نموونەکەیە. تەنها پێوانەی گشتی نووسراوە.</p>
+  <p class="muted">هەر نموونەیەک ٥ هەنگاوی هەیە: ١ هەموو ژوورەکە، ٢ ڕووی پێشەوە، ٣ ناوەوە (بۆشایی بۆ نووسینی پێوانە)، ٤ ناوەوە · پێشنیار (هەموو پێوانەکان نووسراون)، ٥ دوای تەواوبوون. «٥ هەنگاوەکە و داگرتن» دابگرە بۆ داگرتنی وێنەکان بە کوالێتی تەواو، یەک یەک یان هەمووی بەیەکەوە. «بەکارهێنان» بۆ گۆڕینی نموونەکەیە. تەنها پێوانەی گشتی نووسراوە.</p>
   <div class="views" id="cats"></div>
   <div class="grid" id="sampleList"></div>
  </section>
@@ -180,14 +180,15 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
      <button class="tab" data-v="room" aria-selected="true">١ · هەموو ژوورەکە</button>
      <button class="tab" data-v="front" aria-selected="false">٢ · ڕووی پێشەوە</button>
      <button class="tab" data-v="inside" aria-selected="false">٣ · ناوەوە</button>
-     <button class="tab" data-v="real" aria-selected="false">٤ · دوای تەواوبوون</button>
+     <button class="tab" data-v="spec" aria-selected="false">٤ · ناوەوە · پێشنیار</button>
+     <button class="tab" data-v="real" aria-selected="false">٥ · دوای تەواوبوون</button>
      <button class="tab sm2" data-v="iso" aria-selected="false">سێ‌ڕەهەندی</button>
      <button class="tab sm2" data-v="plan" aria-selected="false">پلان</button>
      <button class="tab sm2" data-v="iso2" aria-selected="false" hidden>لای ڕاست</button>
      <button class="tab sm2" data-v="side" aria-selected="false" hidden>دیواری چەپ</button>
      <button class="tab sm2" data-v="side2" aria-selected="false" hidden>دیواری ڕاست</button>
      <span style="flex:1"></span>
-     <button class="btn" id="pngBtn">داگرتنی ئەم وێنەیە</button><button class="btn pri" id="allBtn">هەر ٤ وێنەکە</button>
+     <button class="btn" id="pngBtn">داگرتنی ئەم وێنەیە</button><button class="btn pri" id="allBtn">هەر ٥ وێنەکە</button>
     </div>
     <div class="drawing" id="drawing"></div>
     <p class="muted" id="drawNote" style="margin-top:8px"></p>
@@ -317,15 +318,15 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){
  const hv=Math.min(14*s,h*.12,40),hh=Math.min(12*s,w*.16,30),hs=Math.min(Math.max(2,3*s),5);
  const handleV=(a,b)=>m.lh?`<rect x="${a-hs*.6}" y="${b-h*.3}" width="${hs*1.2}" height="${h*.6}" fill="#1c1c1c"/>`:`<line x1="${a}" y1="${b-hv}" x2="${a}" y2="${b+hv}" stroke="#555" stroke-width="${hs}" stroke-linecap="round"/>`;
  const handleH=(a,b)=>`<line x1="${a-hh}" y1="${b}" x2="${a+hh}" y2="${b}" stroke="#555" stroke-width="${hs}" stroke-linecap="round"/>`;
- const tx=(a,b,t,sz)=>`<text x="${a}" y="${b}" font-size="${sz}" fill="#555" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+ const tx=(a,b,t,sz)=>{const f=Math.max(15,sz*1.45),bw=t.length*f*.62+14;return `<rect x="${a-bw/2}" y="${b-f*.78}" width="${bw}" height="${f*1.56}" rx="${f*.5}" fill="#fff" fill-opacity=".92" stroke="#b4532a" stroke-width="1.2"/><text x="${a}" y="${b}" font-size="${f}" font-weight="700" fill="#3b2a1e" text-anchor="middle" dominant-baseline="central">${t}</text>`};
  const g=2*s;
  if(m.type==='space'){o+=rect(x,y,w,h,'#f3f3f3')+`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#bbb"/><line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#bbb"/>`+tx(x+w/2,y+h/2,'ئامێر',11);return o}
  if(m.type==='mirror'){o+=rect(x,y,w,h,c1)+rect(x+w*.12,y+h*.06,w*.76,h*.62,'#cfe3ec')+`<line x1="${x+w*.25}" y1="${y+h*.15}" x2="${x+w*.45}" y2="${y+h*.08}" stroke="#fff" stroke-width="3"/>`;o+=rect(x,y+h*.8,w,h*.2,c1);return o}
  if(m.type==='open'||m.type==='cubby'||inside){
   if(m.bk&&!inside){const t=1.8*s/1.6;o+=rect(x,y,w,h,c1)+`<rect x="${x+t}" y="${y+t}" width="${w-2*t}" height="${h-2*t}" fill="${m.bk}" stroke="${shade(c1,.7)}" stroke-width="1"/>`+`<path d="M${x+t} ${y+t} l${Math.min(w,h)*.08} ${Math.min(w,h)*.08} M${x+w-t} ${y+t} l-${Math.min(w,h)*.08} ${Math.min(w,h)*.08}" stroke="#cfcdc7"/>`;if(m.type==='open'&&(m.n||1)>1)for(let i=1;i<m.n;i++)o+=`<rect x="${x+t}" y="${y+h*i/m.n-t/2}" width="${w-2*t}" height="${t}" fill="${c1}"/>`;return o}
   o+=rect(x,y,w,h,cin);
-  if(m.type==='drawers'){const n=m.n||3;for(let i=0;i<n;i++){const dy=y+h*i/n;o+=rect(x+g,dy+g,w-2*g,h/n-2*g,c1)+handleH(x+w/2,dy+h/(2*n))}return o}
-  if(m.type==='open'){const n=Math.max(1,m.n||4);for(let i=1;i<n;i++)o+=`<line x1="${x}" y1="${y+h*i/n}" x2="${x+w}" y2="${y+h*i/n}" stroke="${INK}" stroke-width="2"/>`;return o}
+  if(m.type==='drawers'){const n=m.n||3;for(let i=0;i<n;i++){const dy=y+h*i/n;o+=rect(x+g,dy+g,w-2*g,h/n-2*g,c1)+handleH(x+w/2,dy+h/(2*n))}o+=w>=150?tx(x+w/2-w*.27-16,y+h/(2*n),'چەکمەجە',10):tx(x+w/2,y+h/n*.22,'چەکمەجە',9);return o}
+  if(m.type==='open'){const n=Math.max(1,m.n||4);for(let i=1;i<n;i++)o+=`<line x1="${x}" y1="${y+h*i/n}" x2="${x+w}" y2="${y+h*i/n}" stroke="${INK}" stroke-width="2"/>`;o+=tx(x+w/2,y+h/(2*n),w<70?'ڕەف':'ڕەفە',11);return o}
   if(m.type==='cubby'){const lv=[.18,.36,.55,.74],sp=[.45,.3,.62,.38];lv.forEach((t,i)=>{o+=`<line x1="${x}" y1="${y+h*t}" x2="${x+w}" y2="${y+h*t}" stroke="${INK}" stroke-width="2"/>`;const a=y+h*(i?lv[i-1]:0),b=y+h*t;o+=`<line x1="${x+w*sp[i]}" y1="${a}" x2="${x+w*sp[i]}" y2="${b}" stroke="${INK}" stroke-width="2"/>`});o+=`<line x1="${x+w*.55}" y1="${y+h*.74}" x2="${x+w*.55}" y2="${y+h}" stroke="${INK}" stroke-width="2"/>`;return o}
   // interior of a door module
   const inn=m.inner||'shelves', rod=(ry,x1,x2)=>`<line x1="${x1+6}" y1="${ry}" x2="${x2-6}" y2="${ry}" stroke="#888" stroke-width="4" stroke-linecap="round"/>`+Array.from({length:Math.max(2,Math.floor((x2-x1)/28))},(_,i,a)=>{const nh=Math.max(2,Math.floor((x2-x1)/28)),hx=x1+(x2-x1)*(i+.5)/nh;return `<path d="M${hx} ${ry} l-9 14 h18 z" fill="none" stroke="#999"/>`}).join('');
@@ -372,6 +373,71 @@ function drawFront(j,inside){
  o+=dimV(X(L.W)+50,Y(L.H),Y(0),L.givenH?fa(L.givenH):'',sz+2);
  o+=`<text x="${VW/2}" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))}${inside?' · ناوەوە':''}</text>`;
  return svgWrap(VW,VH,o);
+}
+
+// inside view with every inner measurement: filled=true writes suggested values, false leaves empty boxes
+function innerSegs(m){const inn=m.inner||'shelves';
+ if(m.type==='drawers'){const n=m.n||3;return Array(n).fill(0).map(()=>({f:1/n,k:'dr'}))}
+ if(m.type==='open'){const n=Math.max(1,m.n||4);return Array(n).fill(0).map(()=>({f:1/n,k:'sh'}))}
+ if(m.type==='cubby'||m.type==='mirror'||m.type==='space'||/^(stove|hob|sink|hood|fridge|bed|board|panel)/.test(m.type))return null;
+ if(inn==='shelves'){const n=m.shelves||5;return Array(n).fill(0).map(()=>({f:1/n,k:'sh'}))}
+ if(inn==='rod')return [{f:.12,k:'sh'},{f:.88,k:'rod'}];
+ if(inn==='double_rod')return [{f:.12,k:'sh'},{f:.43,k:'rod'},{f:.45,k:'rod'}];
+ if(inn==='rod_drawers')return [{f:.12,k:'sh'},{f:.58,k:'rod'},{f:.1,k:'dr'},{f:.1,k:'dr'},{f:.1,k:'dr'}];
+ return null}
+function drawSpec(j,filled){
+ const GAP=1.5, WW=num(j.W)||0, L=layout(WW?{...j,W:WW-2*GAP}:j), c=COLORS[j.color]||COLORS[0], c1=c[1], c2=c[2], LW=WW||L.W;
+ const s=Math.min(1000/LW, 560/L.H), pad=110, top=175;
+ const Wp=L.W*s, Hp=L.H*s, T=1.8, r5=v=>Math.round(v*2)/2, V=v=>filled?fa(r5(v)):'';
+ const X=v=>pad+(v+GAP)*s, Y=v=>top+Hp-v*s;
+ let o=`<rect x="${X(-GAP)}" y="${Y(L.H)-20}" width="${LW*s}" height="${Hp+20}" fill="#f6f3ee"/><rect x="${X(-GAP)-22}" y="${Y(L.H)-30}" width="22" height="${Hp+30}" fill="#cfc8bc" stroke="#8a8378"/><rect x="${X(L.W+GAP)}" y="${Y(L.H)-30}" width="22" height="${Hp+30}" fill="#cfc8bc" stroke="#8a8378"/><line x1="${X(0)-40}" y1="${Y(0)}" x2="${X(L.W)+40}" y2="${Y(0)}" stroke="${INK}" stroke-width="2"/>`;
+ const sz=14, lines=[], DRW=[]; let PULL=null; const ink=filled?DIM:'#9a8f84', B=v=>filled?fa(r5(v)):'……';let k=0;
+ order(L.rows).forEach(r=>{
+  const yb=r.y+r.pl, ht=r.h-r.pl-(r.counter?4:0);
+  r.mods.forEach(m=>{if(m.type==='empty')return;
+   if(r.pl)o+=`<rect x="${X(m.x)}" y="${Y(r.y+r.pl)}" width="${m.w*s}" height="${r.pl*s}" fill="${shade(c1,.8)}" stroke="${INK}"/>`;
+   o+=moduleFront(m,X(m.x),Y(yb+ht),m.w*s,ht*s,c1,c2,true,s*1.6);
+   const sg=innerSegs(m);k++;
+   o+=`<circle cx="${X(m.x)+16}" cy="${Y(yb+ht)+16}" r="12" fill="#b4532a"/><text x="${X(m.x)+16}" y="${Y(yb+ht)+16}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${'٠١٢٣٤٥٦٧٨٩'[k%10]}</text>`;
+   o+=dimH(X(m.x),X(m.x+m.w),Y(yb+ht)-14,V(m.w),sz);
+   if(!sg)return;
+   let yy=yb+ht;const xr=X(m.x+m.w)-13;
+   sg.forEach(g=>{const hcm=g.f*ht;if(hcm*s>34)o+=dimV(xr,Y(yy),Y(yy-hcm),V(hcm),12);yy-=hcm});
+   const iw=m.w-2*T, dd=r.d-4, rail=Math.max(25,Math.floor((r.d-8)/5)*5), nm=`${'٠١٢٣٤٥٦٧٨٩'[k%10]}`;
+   const ns=sg.filter(g=>g.k==='sh').length, nd=sg.filter(g=>g.k==='dr').length, nr=sg.filter(g=>g.k==='rod');
+   const parts=[`بەشی ${nm} · پانی ${B(m.w)} · پانی ناوەوە ${B(iw)}`];
+   if(ns)parts.push(`ڕەفە ×${ns}: پانی ${B(iw-.2)} · قووڵی ${B(dd)}`);
+   nr.forEach((g,i)=>parts.push(`هەڵواسین${nr.length>1?' '+(i+1):''}: درێژی ڕاد ${B(iw-.4)} · بەرزی ${B(g.f*ht)}`));
+   if(nd){const fh=(sg.find(g=>g.k==='dr').f*ht);if(!PULL){const acc=1-sg[sg.length-1].f;PULL={x:X(m.x),y:Y(yb+ht)+acc*ht*s,w:m.w*s,h:fh*s,fw:m.type==='drawers'?m.w-.4:iw-.4,fh:fh-.4,bw:iw-2.6,bh:fh-6,bd:rail,ext:m.type==='drawers'}}DRW.push({nm,n:nd,fw:m.type==='drawers'?m.w-.4:iw-.4,fh:fh-.4,bw:iw-2.6,bh:fh-6,bd:rail});parts.push(`چەکمەجە ×${nd}: ڕووی پێشەوە ${B(m.type==='drawers'?m.w-.4:iw-.4)} × ${B(fh-.4)}`);parts.push(`سندوقی چەکمەجە: پانی ${B(iw-2.6)} · بەرزی ${B(fh-6)} · قووڵی ${B(rail)}`)}
+   lines.push({nm,parts});
+  });
+ });
+
+ if(PULL){const P=PULL,k=s,px=-P.bd*k*.42,py=P.bd*k*.3,g=2,fx=P.x+g,fy=P.y+g,fw=P.w-2*g,fh=P.h-2*g,bw=P.bw*k,bh=P.bh*k,bx=P.x+(P.w-bw)/2,bb=P.y+P.h-2*k,bt=bb-bh;
+  const pt=q=>q.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' '),pg=(q,f)=>`<polygon points="${pt(q)}" fill="${f}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
+  o+=`<rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="#4a4036" stroke="${INK}"/>`;
+  o+=pg([[bx,bt],[bx+bw,bt],[bx+bw+px,bt+py],[bx+px,bt+py]],'#d9c9ad');
+  o+=pg([[bx+px,bt+py],[bx+px+bw,bt+py],[bx+px+bw,bt+py+bh*.25],[bx+px,bt+py+bh*.25]],'#efe3cf');
+  o+=pg([[bx+bw,bt],[bx+bw+px,bt+py],[bx+bw+px,bb+py],[bx+bw,bb]],'#e2d3b9');
+  o+=`<rect x="${fx+px}" y="${fy+py}" width="${fw}" height="${fh}" fill="${c1}" stroke="${INK}" stroke-width="1.6"/><line x1="${fx+px+fw/2-Math.min(fw*.18,30)}" y1="${fy+py+fh/2}" x2="${fx+px+fw/2+Math.min(fw*.18,30)}" y2="${fy+py+fh/2}" stroke="#333" stroke-width="4" stroke-linecap="round"/>`;
+  const T2=(x,y,t,r)=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="#6b5a4b" text-anchor="middle" dominant-baseline="central"${r?` transform="rotate(${r} ${x} ${y})"`:''}>${t}</text>`;
+  o+=dimH(fx+px,fx+px+fw,fy+py+fh+16,V(P.fw),12)+T2(fx+px+fw/2,fy+py+fh+34,'پانی ڕوو');
+  o+=dimV(fx+px-14,fy+py,fy+py+fh,V(P.fh),12)+T2(fx+px-32,fy+py+fh/2,'بەرزی ڕوو',-90);
+  o+=dimH(bx,bx+bw,bt-12,V(P.bw),12)+T2(bx+bw/2,bt-28,'پانی سندوق');
+  o+=dimV(bx+bw+14,bt,bb,V(P.bh),12)+T2(bx+bw+32,(bt+bb)/2,'بەرزی سندوق',-90);
+  const ax=bx+bw+px+8,ay=bb+py+10;o+=`<line x1="${ax}" y1="${ay}" x2="${ax-px}" y2="${ay-py}" stroke="${DIM}" stroke-width="1.3"/>`+label(ax-px/2+20,ay-py/2+10,V(P.bd),12)+T2(ax-px/2+20,ay-py/2+30,'قووڵی');
+ }
+ o+=dimH(X(0),X(L.W),Y(0)+80,V(L.W),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(0)+102}" font-size="13" fill="#6b5a4b" text-anchor="middle">پانی کانتۆر</text>`;
+ if(WW){o+=dimH(X(-GAP),X(L.W+GAP),Y(L.H)-62,fa(WW),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(L.H)-84}" font-size="13" fill="#6b5a4b" text-anchor="middle">پانی دیوار</text>`;
+  [[X(-GAP)-4,'end'],[X(L.W+GAP)+4,'start']].forEach(([x,an])=>o+=`<text x="${x}" y="${Y(L.H*.5)}" font-size="13" font-weight="700" fill="${DIM}" text-anchor="${an}" transform="rotate(-90 ${x} ${Y(L.H*.5)})" direction="ltr"></text>`);
+  o+=label(X(-GAP)-11,Y(0)+22,V(GAP),12)+label(X(L.W+GAP)+11,Y(0)+22,V(GAP),12)}
+ o+=dimV(X(L.W)+50,Y(L.H),Y(0),L.givenH?fa(L.givenH):'',sz+2);
+ const pl=Math.max(...L.rows.map(r=>r.pl||0));if(pl)o+=dimV(X(0)-24,Y(pl),Y(0),V(pl),11);
+ const VW=LW*s+pad*2;let ty=Y(0)+150;
+ o+=`<text x="${VW-40}" y="${ty}" font-size="17" font-weight="700" fill="${INK}" text-anchor="start" direction="rtl">پێوانەی ناوەوە${filled?' (پێشنیار)':''} · قووڵی کانتۆر ${B(L.D)} · قووڵی ڕەفە ${B(L.D-4)} · ئەستووری تەختە ${filled?"1.8":"……"} · پایە ${B(pl)}</text>`;
+ o+=`<text x="${VW/2}" y="34" font-size="${VW>1000?21:17}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))} · ناوەوە</text>`;
+ if(filled)o+=`<text x="${VW/2}" y="64" font-size="15" font-weight="700" text-anchor="middle" fill="#b4532a">پێوانەی پێشنیارکراو (بە سم). پێش بڕین لە شوێنەکەدا بیانپشکنە.</text>`;
+ return svgWrap(VW,ty+40,o);
 }
 
 function drawIso(j){
@@ -614,7 +680,7 @@ function drawRoom(j){
  return svgWrap(VW,VH,o);
 }
 
-const draw=(j,v)=>v==='room'?drawRoom(j):v==='front'?drawFront(j,false):v==='inside'?drawFront(j,true):v==='side'?(j.side?drawFront(sideJob(j),false):drawFront(j,false)):v==='plan'?drawPlan(j):v==='iso2'?drawIso(j.side2?mirrorJob(j):j):v==='side2'?(j.side2?drawFront(sideJob2(j),false):drawFront(j,false)):drawIso(j);
+const draw=(j,v)=>v==='room'?drawRoom(j):v==='front'?drawFront(j,false):v==='inside'?drawSpec(j,false):v==='spec'?drawSpec(j,true):v==='side'?(j.side?drawFront(sideJob(j),false):drawFront(j,false)):v==='plan'?drawPlan(j):v==='iso2'?drawIso(j.side2?mirrorJob(j):j):v==='side2'?(j.side2?drawFront(sideJob2(j),false):drawFront(j,false)):drawIso(j);
 
 /* ---------- 100+ sample designs: only the overall size is set; every other measurement is left blank ---------- */
 const CAT={shusha:'کانتۆری شووشەدار (نوێ)',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستن (یەک دیوار)',kawantar:'کەوانتەر',diwari:'کتێبخانەی دیواری',ktebxana:'کتێبخانەی سەر زەوی',kantor:'کانتۆر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
@@ -965,7 +1031,27 @@ const JOBS=[
 ];
 const out=[];JOBS.forEach(j=>{j.kind='shusha';j.keep=1;if(j.side){out.push(j);return}const nm=j.name;[400,300].forEach(w=>out.push({...structuredClone(j),id:'sh_'+j.id+'_'+w,W:w,name:nm+' · دیواری '+'٠١٢٣٤٥٦٧٨٩'[w/100]+' مەتر'}))});
  out.forEach(j=>{if(!j.id.startsWith('sh_'))j.id='sh_'+j.id;j.name=j.name.replace(/^نموونەی [١-٩٠-٩]+ · /,'')});return out}
-const SAMPLES_ALL=[...buildSamples6(),...buildSamples5(),...buildSamples4(),...buildSamples3(),...buildSamples(),...buildSamples2()];
+function buildSamples7(){
+const R=(name,yf,hf,d,modules,o)=>({name,yf,hf,d,modules,...(o||{})});
+const m=(type,p,n,inner,x)=>({w:'',type,p,n:n||1,inner:inner||'',...(x||{})});
+const D=(inner)=>m('doors',2,2,inner||'double_rod',{lh:1}), S=(inner)=>m('smoke',2,2,inner||'rod_drawers'), G=(inner)=>m('glass',2,2,inner||'shelves');
+const WOOD='#6a4b35', X=.74;
+const base={kind:'shusha',cust:'',room:'',H:280,D:60,color:10,gap:0,gapR:0,keep:1};
+const T=[
+ {id:'a',name:'جۆری أ · سێ جووت دەرگای سپی، بێ سندوق',notes:'٣ جووت دەرگای سپی بە دەستکی ڕەشی درێژ، تا بنمیچ. هەر جووتێک لەشی خۆی هەیە.',
+  f:w=>[R('کانتۆر',0,1,60,[D('shelves'),D(),D('rod_drawers'),...(w>300?[m('open',X,6,'',{bk:WOOD})]:[])],{pl:.03,dim:1})]},
+ {id:'b',name:'جۆری ب · شووشەی دووکەڵی لە ناوەڕاست، بە سندوق',notes:'جووتی ناوەڕاست شووشەی دووکەڵی بە لید، دوو جووتی سپی لە لاکان، سندوق لە سەرەوە.',
+  f:w=>{const ex=w>300?[m('open',X,4,'',{bk:WOOD})]:[];return [R('سندوقی سەرەوە',.78,.22,60,[D('shelves'),S('shelves'),D('shelves'),...(w>300?[m('doors',X,1,'shelves')]:[])]),R('کانتۆر',0,.78,60,[D(),S(),D('shelves'),...ex],{pl:.035,dim:1})]}},
+ {id:'c',name:'جۆری ج · شووشە لە هەردوو لا، سپی لە ناوەڕاست',notes:'دوو جووت شووشەی دووکەڵی لە لاکان و جووتێکی سپی لە ناوەڕاست. لە ژووری ٤ مەتردا دەرگایەکی باریکی شووشە بۆ ڕەفە زیاد دەبێت.',
+  f:w=>[R('کانتۆر',0,1,60,[S(),...(w>300?[m('smoke',X,1,'shelves')]:[]),D(),S('shelves')],{pl:.03,dim:1})]},
+ {id:'d',name:'جۆری د · دەرگا لە سەرەوە و چەکمەجە لە خوارەوە',notes:'٦ دەرگا لە سەرەوە، جووتی ناوەڕاست شووشە. لە ژێر هەر جووتێک دوو چەکمەجەی دەرەوە.',
+  f:w=>{const ex=w>300;return [R('کانتۆر',.25,.75,60,[D('rod'),S('rod'),D('shelves'),...(ex?[m('open',X,5,'',{bk:WOOD})]:[])]),R('چەکمەجە',0,.25,60,[m('drawers',2,2),m('drawers',2,2),m('drawers',2,2),...(ex?[m('open',X,2,'',{bk:WOOD})]:[])],{pl:.03,dim:1})]}},
+ {id:'e',name:'جۆری هـ · دار و دوو جۆر شووشە',color:4,notes:'دەرگای دار (گوێز)، جووتێک شووشەی دووکەڵی و جووتێک شووشەی ڕوون. لە ژووری ٤ مەتردا ڕەفەی کراوە لە ناوەڕاست. سندوق لە سەرەوە.',
+  f:w=>{const mid=w>300?[m('open',X,6,'')]:[];const mid2=w>300?[m('open',X,1,'')]:[];return [R('سندوقی سەرەوە',.8,.2,60,[D('shelves'),S('shelves'),...mid2,G('shelves')]),R('کانتۆر',0,.8,60,[D(),S(),...mid,G()],{pl:.035,dim:1})]}},
+];
+const out=[];T.forEach(t=>[400,300].forEach(w=>out.push({...base,...(t.color!=null?{color:t.color}:{}),id:'sh7_'+t.id+'_'+w,W:w,name:t.name+' · دیواری '+'٠١٢٣٤٥٦٧٨٩'[w/100]+' مەتر',notes:t.notes,rows:t.f(w).map(r=>r.name==='سندوقی سەرەوە'?{...r,modules:r.modules.map(m=>({...m,shelves:2}))}:r)})));
+return out}
+const SAMPLES_ALL=[...buildSamples7(),...buildSamples6(),...buildSamples5(),...buildSamples4(),...buildSamples3(),...buildSamples(),...buildSamples2()];
 {const c={};SAMPLES_ALL.forEach(t=>{c[t.kind]=(c[t.kind]||0)+1;if(!t.keep)t.name=CAT[t.kind]+' '+c[t.kind]})}
 
 /* ---------- jobs list ---------- */
@@ -1046,7 +1132,7 @@ $('#saveBtn').onclick=()=>{const i=jobs.findIndex(x=>x.id===J.id);const c=struct
 $('#clearBtn').onclick=()=>{const k=J.kind;J=blank();J.kind=k;J.rows=defRows(k);fillForm()};
 
 /* ---------- images: four steps, full quality, one by one or all together ---------- */
-const STEPS=[['room','هەموو ژوورەکە','hamu-zhur'],['front','ڕووی پێشەوە','pesh'],['inside','ناوەوە','nawawa'],['real','دوای تەواوبوون','dway-tawawbun']];
+const STEPS=[['room','هەموو ژوورەکە','hamu-zhur'],['front','ڕووی پێشەوە','pesh'],['inside','ناوەوە','nawawa'],['spec','ناوەوە · پێشنیار','pewana'],['real','دوای تەواوبوون','dway-tawawbun']];
 const fileBase=j=>(title(j)||'kolaka').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
 async function saveBlob(name,b){if(DL){try{await DL.save({filename:name,data:b});toast('پاشەکەوت کرا: '+name);return}catch(e){if(e&&e.code==='declined')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
@@ -1078,10 +1164,10 @@ async function stepCanvas(j,v,full){if(v==='real')return realImage(j,full?3000:1
 async function sheetCanvas(j){const W=4000,H=2800,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');if(!g.roundRect)g.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};g.fillStyle='#f4f0ea';g.fillRect(0,0,W,H);g.direction='rtl';g.textAlign='right';
  g.fillStyle='#3b2a1e';g.font='700 76px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';g.fillText(title(j),W-70,120);
  g.fillStyle='#6b5a4b';g.font='42px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';g.fillText([j.notes,(num(j.H)?'بەرزی '+num(j.H)+' سم':'')].filter(Boolean).join(' · '),W-70,190);
- const cw=(W-70*2-40)/2,ch=(H-250-70-40)/2;
- for(let i=0;i<4;i++){const [v,t]=STEPS[i],x=W-70-cw-(i%2)*(cw+40),y=250+Math.floor(i/2)*(ch+40);
+ const NC=3,cw0=(W-70*2-40*(NC-1))/NC,ch=(H-250-70-40)/2;
+ for(let i=0;i<STEPS.length;i++){const [v,t]=STEPS[i],cw=i===4?2*cw0+40:cw0,x=W-70-(i%NC)*(cw0+40)-cw,y=250+Math.floor(i/NC)*(ch+40);
   g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,cw,ch,32);g.fill();
-  g.fillStyle='#b4532a';g.beginPath();g.arc(x+cw-60,y+60,34,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.font='700 40px Tahoma,sans-serif';g.fillText('١٢٣٤'[i],x+cw-60,y+74);
+  g.fillStyle='#b4532a';g.beginPath();g.arc(x+cw-60,y+60,34,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.font='700 40px Tahoma,sans-serif';g.fillText('١٢٣٤٥'[i],x+cw-60,y+74);
   g.textAlign='right';g.fillStyle='#3b2a1e';g.font='700 46px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';g.fillText(t,x+cw-115,y+76);
   let im=null;try{im=v==='real'?await realImage(j,2400,1600):await stepCanvas(j,v,true)}catch(e){}const bx=x+20,by=y+120,bw=cw-40,bh=ch-140;
   if(!im){g.fillStyle='#8a7f72';g.textAlign='center';g.font='36px Tahoma,sans-serif';g.fillText('—',bx+bw/2,by+bh/2);g.textAlign='right';continue}
@@ -1103,8 +1189,8 @@ async function downloadStep(j,v){toast('ئامادە دەکرێت…');const i=S
  const nm=fileBase(j)+'-'+(i>=0?(i+1)+'-'+STEPS[i][2]:({iso:'3d',iso2:'3d-rast',side:'diwari-chap',side2:'diwari-rast',plan:'plan'}[v]||v))+(v==='real'?'.jpg':'.png');
  await saveBlob(nm,await toBlob(cv,v==='real'?'image/jpeg':'image/png',.93))}
 async function downloadSheet(j){toast('وێنەی گشتی ئامادە دەکرێت…');const cv=await sheetCanvas(j);await saveBlob(fileBase(j)+'-hamuy.png',await toBlob(cv))}
-async function downloadZip(j){toast('٥ وێنەکە ئامادە دەکرێن…');const files=[];
- for(let i=0;i<4;i++){const [v,,f]=STEPS[i];let cv;try{cv=await stepCanvas(j,v,true)}catch(e){continue}files.push({name:fileBase(j)+'-'+(i+1)+'-'+f+(v==='real'?'.jpg':'.png'),blob:await toBlob(cv,v==='real'?'image/jpeg':'image/png',.93)})}
+async function downloadZip(j){toast('٦ وێنەکە ئامادە دەکرێن…');const files=[];
+ for(let i=0;i<STEPS.length;i++){const [v,,f]=STEPS[i];let cv;try{cv=await stepCanvas(j,v,true)}catch(e){continue}files.push({name:fileBase(j)+'-'+(i+1)+'-'+f+(v==='real'?'.jpg':'.png'),blob:await toBlob(cv,v==='real'?'image/jpeg':'image/png',.93)})}
  files.push({name:fileBase(j)+'-hamuy.png',blob:await toBlob(await sheetCanvas(j))});
  await saveBlob(fileBase(j)+'.zip',await makeZip(files))}
 $('#pngBtn').onclick=()=>downloadStep(J,view).catch(e=>toast('هەڵە: '+e));
@@ -1112,7 +1198,7 @@ $('#allBtn').onclick=()=>openSheet(J);
 /* the four-step sheet */
 function openSheet(t,canUse){$('#bigT').textContent=title(t);
  const b=$('#bigB');b.innerHTML=`<div class="sheetbar"><b>دابەزاندن:</b><button class="btn pri" data-d="sheet">هەمووی لە یەک وێنەدا</button><button class="btn" data-d="zip">هەمووی بە جیا (ZIP)</button>${canUse?'<span style="flex:1"></span><button class="btn" data-d="use">بەکارهێنان و گۆڕین</button>':''}</div>
- <div class="sheet">${STEPS.map(([v,tt],i)=>`<div class="sc"><div class="sh"><i>${'١٢٣٤'[i]}</i>${tt}<button class="btn sm" data-s="${v}">داگرتن</button></div><div class="sb" id="sb-${v}">${v==='real'?'<span class="real-wait">وێنەی ڕاستەقینە دروست دەکرێت…</span>':draw(t,v)}</div></div>`).join('')}</div>`;
+ <div class="sheet">${STEPS.map(([v,tt],i)=>`<div class="sc"><div class="sh"><i>${'١٢٣٤٥'[i]}</i>${tt}<button class="btn sm" data-s="${v}">داگرتن</button></div><div class="sb" id="sb-${v}">${v==='real'?'<span class="real-wait">وێنەی ڕاستەقینە دروست دەکرێت…</span>':draw(t,v)}</div></div>`).join('')}</div>`;
  b.querySelector('[data-d=sheet]').onclick=()=>downloadSheet(t).catch(e=>toast('هەڵە: '+e));
  b.querySelector('[data-d=zip]').onclick=()=>downloadZip(t).catch(e=>toast('هەڵە: '+e));
  if(canUse)b.querySelector('[data-d=use]').onclick=()=>{$('#big').close();J=structuredClone(t);J.src=t.id;J.id=Date.now().toString(36);J.name=t.keep?t.name:'';fillForm();go('edit')};
@@ -1138,7 +1224,7 @@ function renderSamples(){
  groups.forEach(g=>{const t=g.items[0];
   const d=document.createElement('div');d.className='job';
   const sz=g.items.length>1?`<div class="muted">${g.items.map(sizeOf).map(esc).join(' · ')}</div>`:'';
-  d.innerHTML=`<div class="pic">${pic(t)}</div><div class="bd"><div class="t">${esc(g.k)}</div>${sz}<div class="row"><button class="btn sm pri">بەکارهێنان</button><button class="btn sm" data-a="v">٤ هەنگاوەکە و داگرتن</button></div></div>`;
+  d.innerHTML=`<div class="pic">${pic(t)}</div><div class="bd"><div class="t">${esc(g.k)}</div>${sz}<div class="row"><button class="btn sm pri">بەکارهێنان</button><button class="btn sm" data-a="v">٥ هەنگاوەکە و داگرتن</button></div></div>`;
   d.querySelector('.btn.pri').onclick=()=>pick(g,use);
   d.querySelector('[data-a=v]').onclick=()=>pick(g,x=>openSheet(x,true));
   d.querySelector('.pic').onclick=()=>pick(g,x=>openSheet(x,true));
@@ -1152,7 +1238,7 @@ $$('header .tab').forEach(t=>t.onclick=()=>{if(t.dataset.p==='edit'&&!$('#p-edit
 $('#bigX').onclick=()=>$('#big').close();$('#pickX').onclick=()=>$('#pick').close();
 
 $$('#kinds button').forEach(b=>{if(!ON.includes(b.dataset.k))b.hidden=true});J=blank();
-window.__k={SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segsOf,realCanvas};renderJobs();fillForm();
+window.__k={drawSpec,SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segsOf,realCanvas};renderJobs();fillForm();
 (async()=>{try{const c=window.claude;if(c&&c.use){DL=await c.use('downloads').catch(()=>null)}}catch(e){}})();
 })();
 </script>
