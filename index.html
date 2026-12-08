@@ -96,8 +96,8 @@ dialog::backdrop{background:#0008}
 @font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-serif!important}
 
-#zv{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#0b0d10;touch-action:none;overflow:hidden}
-#zv::backdrop{background:#000}
+#zv{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;touch-action:none;overflow:hidden}
+#zv::backdrop{background:#fff}
 #zv .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-origin:0 0;will-change:transform}
 #zv .stage>*{max-width:100vw;max-height:100vh;width:100%;height:100%;object-fit:contain;background:#fff}
 #zv .x{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:2;background:#000a;color:#fff;border:1px solid #fff4;border-radius:22px;width:44px;height:44px;font-size:22px;cursor:pointer}
@@ -1146,11 +1146,13 @@ window.__k={SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segs
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
-<dialog id="zv"><button class="x" aria-label="داخستن">✕</button><div class="stage"></div><div class="hint">بە دوو پەنجە زووم بکە · بە یەک پەنجە بیجووڵێنە · دوو جار لێدان بۆ گەورەکردن</div></dialog>
+<dialog id="zv"><button class="x" aria-label="داخستن">✕</button><div class="stage"></div></dialog>
 <script>
 (()=>{const zv=document.getElementById('zv'),st=zv.querySelector('.stage');let s=1,tx=0,ty=0,pts=new Map(),last=null,pinch=null,lastTap=0;
 const ap=()=>{st.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
-const clamp=()=>{s=Math.min(8,Math.max(1,s));if(s===1){tx=0;ty=0}};
+const box=()=>{const W=zv.clientWidth,H=zv.clientHeight,c=st.firstElementChild;let ar=W/H;if(c){if(c.tagName==='IMG'&&c.naturalWidth)ar=c.naturalWidth/c.naturalHeight;else if(c.viewBox&&c.viewBox.baseVal&&c.viewBox.baseVal.width)ar=c.viewBox.baseVal.width/c.viewBox.baseVal.height}let cw=W,ch=W/ar;if(ch>H){ch=H;cw=H*ar}return{W,H,cw,ch,ox:(W-cw)/2,oy:(H-ch)/2}};
+const fit=(t,V,o,c)=>c*s<=V?V/2-(o+c/2)*s:Math.min(-o*s,Math.max(V-(o+c)*s,t));
+const clamp=()=>{s=Math.min(8,Math.max(1,s));const b=box();tx=fit(tx,b.W,b.ox,b.cw);ty=fit(ty,b.H,b.oy,b.ch)};
 const zoomAt=(cx,cy,ns)=>{ns=Math.min(8,Math.max(1,ns));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;clamp();ap()};
 function open(el){st.innerHTML='';const c=el.cloneNode(true);c.removeAttribute('style');st.appendChild(c);s=1;tx=0;ty=0;ap();zv.showModal();document.body.style.overflow='hidden'}
 function close(){if(zv.open)zv.close();st.innerHTML='';document.body.style.overflow=''}
@@ -1162,7 +1164,7 @@ zv.addEventListener('pointerdown',e=>{if(e.target.closest('.x'))return;zv.setPoi
  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2}}});
 zv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pts.size===2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;tx+=cx-pinch.cx;ty+=cy-pinch.cy;pinch.cx=cx;pinch.cy=cy;zoomAt(cx,cy,pinch.s*d/pinch.d)}
- else if(pts.size===1&&last&&s>1){tx+=e.clientX-last.x;ty+=e.clientY-last.y;last={x:e.clientX,y:e.clientY};ap()}});
+ else if(pts.size===1&&last&&s>1){tx+=e.clientX-last.x;ty+=e.clientY-last.y;last={x:e.clientX,y:e.clientY};clamp();ap()}});
 const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===1){const [a]=[...pts.values()];last={x:a.x,y:a.y}}else last=null};
 zv.addEventListener('pointerup',up);zv.addEventListener('pointercancel',up);
 zv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,s*(e.deltaY<0?1.15:1/1.15))},{passive:false});
