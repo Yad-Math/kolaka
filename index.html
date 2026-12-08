@@ -1039,12 +1039,12 @@ let threeP=null;
 function loadThree(){if(threeP)return threeP;const add=src=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
  threeP=add('three.min.js').then(()=>add('RoomEnvironment.js')).then(()=>add('RectAreaLightUniformsLib.js')).then(()=>add('render3d.js'));return threeP}
 const WOODC=[3,4,5,7,8];
-async function realCanvas(j,w,h){await loadThree();const rj=roomJob(j),L=layout(rj),ops=openings(rj);
+async function realCanvas(j,w,h,x){await loadThree();const rj=roomJob(j),L=layout(rj),ops=openings(rj);
  const sl=rj.side?layout(sideJob(rj)):null,s2=rj.side2?layout({...rj,W:rj.side2.W,rows:rj.side2.rows,gap:0,gapR:0}):null,c=COLORS[rj.color]||COLORS[0];
  const beds=[L,sl,s2].some(x=>x&&x.rows.some(r=>r.mods.some(m=>m.type==='bed')));
  const data={W:L.W,H:L.H,rows:L.rows,side:sl&&{W:sl.W,rows:sl.rows},side2:s2&&{W:s2.W,rows:s2.rows},ops,c1:c[1],c2:c[2],wood:WOODC.includes(+rj.color)};
  const opt={w,h,noRug:beds,noPlant:!!(sl)};if(sl||s2){opt.cam=[L.W*.55,185,ops.Lw+330];opt.look=[L.W*.48,100,ops.Lw*.35];opt.fov=58}
- const cv=window.kolakaReal(data,opt);
+ if(x){if(x.camFrom)x.path=x.camFrom(opt,L,ops);Object.assign(opt,x)}const cv=window.kolakaReal(data,opt);
  // soft vignette
  const g=cv.getContext('2d'),gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.45,w/2,h/2,Math.hypot(w,h)*.6);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=gr;g.fillRect(0,0,w,h);return cv}
 const HASGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();

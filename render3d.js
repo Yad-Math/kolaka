@@ -48,9 +48,6 @@ function build(J,opt){
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const rw=Math.min(240,W*.6);const rug=new THREE.Mesh(new THREE.PlaneGeometry(rw,170),new THREE.MeshStandardMaterial({map:t,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(W*.45,.4,(opt.rugZ||Lw*.6));rug.receiveShadow=true;if(!opt.noRug)S.add(rug)}
  if(!opt.noPlant){const pot=new THREE.Mesh(new THREE.CylinderGeometry(14,11,38,32),new THREE.MeshStandardMaterial({color:'#e9e4dc',roughness:.5}));pot.position.set(opt.plantX??22,19,Lw*.55);pot.castShadow=true;S.add(pot);
   const lm=new THREE.MeshStandardMaterial({color:'#3f5a35',roughness:.7,side:THREE.DoubleSide});for(let i=0;i<26;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(9,10,8),lm);const a=i*2.4,r=4+(i%5)*2.5;l.scale.set(.6,1.6,.25);l.position.set((opt.plantX??22)+Math.cos(a)*r,48+(i%7)*9,Lw*.55+Math.sin(a)*r);l.rotation.set(Math.sin(i)*.6,a,Math.cos(i)*.5);l.castShadow=true;S.add(l)}}
- // ceiling track with spots
- box(W*.15,W*.85,H-3,H,Lw*.45-1.5,Lw*.45+1.5,black);box(W*.15,W*.85,H-3.2,H-2.8,Lw*.45-.8,Lw*.45+.8,led);
- [.3,.5,.7].forEach(f=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(3,3,14,20),black);c.position.set(W*f,H-10,Lw*.45);S.add(c)});
  // lights
  S.add(new THREE.HemisphereLight('#fff6e8','#d8c8b2',.22));
  const key=new THREE.DirectionalLight('#ffeacc',.7);key.position.set(W*.8,H*1.6,Lw+250);key.target.position.set(W*.4,0,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-500;key.shadow.camera.right=500;key.shadow.camera.top=500;key.shadow.camera.bottom=-500;key.shadow.camera.near=10;key.shadow.camera.far=1500;key.shadow.radius=6;key.shadow.bias=-.0005;S.add(key);S.add(key.target);
@@ -114,6 +111,7 @@ function build(J,opt){
  const cam=new THREE.PerspectiveCamera(opt.fov||48,opt.w/opt.h,1,5000);
  const cp=opt.cam||[W*.82,145,Lw+(W>350?250:230)];cam.position.set(...cp);cam.lookAt(...(opt.look||[W*.42,125,0]));
  S.traverse(o=>{if(o.material&&o.material.isMeshStandardMaterial&&o.material!==glass&&o.material.envMapIntensity===1)o.material.envMapIntensity=.35});
+ if(opt.path&&opt.onFrame){opt.path.forEach((f,i)=>{cam.position.set(...f[0]);cam.lookAt(...f[1]);R.render(S,cam);opt.onFrame(R.domElement,i)})}
  R.render(S,cam);const out=document.createElement('canvas');out.width=opt.w;out.height=opt.h;out.getContext('2d').drawImage(R.domElement,0,0);
  S.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}});pm.dispose();R.dispose();R.forceContextLoss();return out}
 window.kolakaReal=build;
