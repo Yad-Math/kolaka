@@ -104,6 +104,7 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
 #zv .hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;color:#fff;background:#000b;border-radius:16px;padding:4px 12px;font-size:13px;pointer-events:none}
 #zv,#zv *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #drawing svg,#drawing img,.sc .sb svg,.sc .sb img{cursor:zoom-in}
+#pickB .pk{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:8px;border:2px solid #e3ddd2;border-radius:12px;background:#faf8f4;color:#1b1d20;font:inherit;cursor:pointer}#pickB .pk:active,#pickB .pk:hover{border-color:#c07a2c}#pickB .pk .pic{width:100%}#pickB .pk svg{width:100%;height:auto;display:block}#pickB .pk b{font-size:16px}
 </style>
 </head>
 <body>
@@ -204,6 +205,7 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
   </div>
  </section>
 </main>
+<dialog id="pick" style="border:0;border-radius:14px;padding:0;max-width:min(560px,94vw);width:94vw;background:#fff;color:#1b1d20"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #e3ddd2"><b id="pickT"></b><button class="btn sm" id="pickX" style="background:#f3f0ea;color:#1b1d20;border-color:#d6d0c4">داخستن</button></div><div style="padding:8px 14px 0;font-size:14px">قەبارەکە هەڵبژێرە:</div><div id="pickB" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 16px"></div></dialog>
 <dialog id="big"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)"><b id="bigT"></b><button class="btn sm" id="bigX">داخستن</button></div><div id="bigB" style="background:#fff;color:#1b1d20;max-height:85vh;overflow:auto"></div></dialog>
 <div id="toast"></div>
 <script>
@@ -1121,24 +1123,33 @@ function openSheet(t,canUse){$('#bigT').textContent=title(t);
 /* ---------- samples page ---------- */
 let cat=ON[0];
 function renderSamples(){
- $('#sCount').textContent=SAMPLES_ALL.filter(x=>ON.includes(x.kind)).length+' نموونە';
- $('#cats').innerHTML=Object.entries(CAT).filter(([k])=>ON.includes(k)).map(([k,v])=>`<button class="tab" data-c="${k}" aria-selected="${k===cat}">${v} (${SAMPLES_ALL.filter(x=>x.kind===k).length})</button>`).join('');
+ $('#cats').innerHTML=Object.entries(CAT).filter(([k])=>ON.includes(k)).map(([k,v])=>`<button class="tab" data-c="${k}" aria-selected="${k===cat}">${v}</button>`).join('');
  $$('#cats .tab').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderSamples()});
  const el=$('#sampleList');el.innerHTML='';
- SAMPLES_ALL.filter(x=>x.kind===cat).forEach(t=>{
+ const base=t=>t.name.replace(/ · دیواری .*$/,''), groups=[];
+ SAMPLES_ALL.filter(x=>x.kind===cat).forEach(t=>{const k=base(t);let g=groups.find(g=>g.k===k);if(!g){g={k,items:[]};groups.push(g)}g.items.push(t)});
+ const sizeOf=t=>{const m=t.name.match(/دیواری (.+)$/);return m?'دیواری '+m[1]:'هەموو ژوورەکە'};
+ const use=t=>{J=structuredClone(t);J.src=t.id;J.id=Date.now().toString(36);J.name=t.keep?t.name:'';fillForm();go('edit')};
+ const pic=t=>t.kind==='shusha'&&!t.side?drawFront(t,false):drawIso(t);
+ const pick=(g,then)=>{if(g.items.length===1)return then(g.items[0]);
+  const dl=$('#pick');$('#pickT').textContent=g.k;const b=$('#pickB');b.innerHTML='';
+  g.items.forEach(t=>{const c=document.createElement('button');c.className='pk';c.innerHTML=`<div class="pic">${pic(t)}</div><b>${esc(sizeOf(t))}</b>`;c.onclick=()=>{dl.close();then(t)};b.appendChild(c)});
+  dl.showModal()};
+ groups.forEach(g=>{const t=g.items[0];
   const d=document.createElement('div');d.className='job';
-  d.innerHTML=`<div class="pic">${t.kind==='shusha'?drawFront(t,false):drawIso(t)}</div><div class="bd"><div class="t">${esc(t.name)}</div><div class="row"><button class="btn sm pri">بەکارهێنان</button><button class="btn sm" data-a="v">٤ هەنگاوەکە و داگرتن</button></div></div>`;
-  const use=()=>{J=structuredClone(t);J.src=t.id;J.id=Date.now().toString(36);J.name=t.keep?t.name:'';fillForm();go('edit')};
-  d.querySelector('.btn.pri').onclick=use;
-  d.querySelector('[data-a=v]').onclick=()=>openSheet(t,true);
-  d.querySelector('.pic').onclick=()=>openSheet(t,true);
+  const sz=g.items.length>1?`<div class="muted">${g.items.map(sizeOf).map(esc).join(' · ')}</div>`:'';
+  d.innerHTML=`<div class="pic">${pic(t)}</div><div class="bd"><div class="t">${esc(g.k)}</div>${sz}<div class="row"><button class="btn sm pri">بەکارهێنان</button><button class="btn sm" data-a="v">٤ هەنگاوەکە و داگرتن</button></div></div>`;
+  d.querySelector('.btn.pri').onclick=()=>pick(g,use);
+  d.querySelector('[data-a=v]').onclick=()=>pick(g,x=>openSheet(x,true));
+  d.querySelector('.pic').onclick=()=>pick(g,x=>openSheet(x,true));
   el.appendChild(d);
  });
+ $('#sCount').textContent=groups.length+' دیزاین';
 }
 /* ---------- navigation ---------- */
 function go(p){$$('header .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));$$('.page').forEach(s=>s.hidden=s.id!=='p-'+p);if(p==='edit')redraw();if(p==='samples')renderSamples();scrollTo(0,0)}
 $$('header .tab').forEach(t=>t.onclick=()=>{if(t.dataset.p==='edit'&&!$('#p-edit').hidden)return;go(t.dataset.p)});
-$('#bigX').onclick=()=>$('#big').close();
+$('#bigX').onclick=()=>$('#big').close();$('#pickX').onclick=()=>$('#pick').close();
 
 $$('#kinds button').forEach(b=>{if(!ON.includes(b.dataset.k))b.hidden=true});J=blank();
 window.__k={SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segsOf,realCanvas};renderJobs();fillForm();
