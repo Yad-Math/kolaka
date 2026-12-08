@@ -942,9 +942,9 @@ const JOBS=[
   rows:[R('سندوقی سەرەوە',.78,.22,60,[D(4,4,'shelves'),S(2,2,'shelves')]),R('کانتۆر',0,.78,60,[D(4,4,'double_rod'),S(2,2)],{pl:.035,dim:1})]},
  {...base,id:'p5',name:'نموونەی ٥ · شووشەی دووکەڵی لە هەردوو لا',W:400,notes:'دوو بەشی شووشە لە لاکان، و ٤ دەرگای سپی لە ناوەڕاست.',
   rows:[R('کانتۆر',0,1,60,[S(2,2),D(4,4,'double_rod'),S(2,2)],{pl:.03,dim:1})]},
- {...base,id:'p6',name:'نموونەی ٦ · کانتۆری کراوەی دار لە سەر دوو دیوار',kind:'dwawa',W:400,color:4,notes:'کانتۆری بێ دەرگا، بە دار و ڕووناکی، لە سەر دوو دیوار. ٣ جەرار لە خوارەوەی هەر بەشێک.',
-  rows:[R('بەشی کراوە',.3,.7,60,[m('open',1,6,'',{bk:WOOD}),m('open',2,3,'',{bk:WOOD}),m('open',2,3,'',{bk:WOOD})]),R('جەرار',0,.3,60,[m('open',1,2,'',{bk:WOOD}),m('drawers',2,3),m('drawers',2,3)],{pl:.03,dim:1})],
-  side:{W:300,rows:[R('بەشی کراوە',.3,.7,60,[m('open',2,3,'',{bk:WOOD}),m('open',2,3,'',{bk:WOOD})]),R('جەرار',0,.3,60,[m('drawers',2,3),m('drawers',2,3)],{pl:.03,dim:1})]}},
+ {...base,id:'p6',name:'نموونەی ٦ · کانتۆری کراوەی دار لە سەر دوو دیوار',kind:'dwawa',W:400,color:4,notes:'کانتۆری بێ دەرگا، بە دار و ڕووناکی، لە سەر دوو دیوار. ٣ چەکمەجە لە خوارەوەی هەر بەشێک.',
+  rows:[R('بەشی کراوە',.3,.7,60,[m('open',1,6,'',{bk:WOOD}),m('open',2,3,'',{bk:WOOD}),m('open',2,3,'',{bk:WOOD})]),R('چەکمەجە',0,.3,60,[m('open',1,2,'',{bk:WOOD}),m('drawers',2,3),m('drawers',2,3)],{pl:.03,dim:1})],
+  side:{W:300,rows:[R('بەشی کراوە',.3,.7,60,[m('open',2,3,'',{bk:WOOD}),m('open',2,3,'',{bk:WOOD})]),R('چەکمەجە',0,.3,60,[m('drawers',2,3),m('drawers',2,3)],{pl:.03,dim:1})]}},
 ];
 const out=[];JOBS.forEach(j=>{j.kind='shusha';j.keep=1;if(j.side){out.push(j);return}const nm=j.name;[400,300].forEach(w=>out.push({...structuredClone(j),id:'sh_'+j.id+'_'+w,W:w,name:nm+' · دیواری '+'٠١٢٣٤٥٦٧٨٩'[w/100]+' مەتر'}))});
  out.forEach(j=>{if(!j.id.startsWith('sh_'))j.id='sh_'+j.id;j.name=j.name.replace(/^نموونەی [١-٩٠-٩]+ · /,'')});return out}
