@@ -446,25 +446,33 @@ function drawSpecMez(j,filled){
   // knee space
   const kn=desk.mods.filter(m=>m.type==='empty'&&m.w>30&&m.x>0.5||m.type==='empty'&&m.w>30&&dm.length);
   const knee=desk.mods.find(m=>m.type==='empty'&&m.w>30&&(!tower||m.x<tower.mods.find(q=>q.type!=='empty').x-1));
-  if(knee&&!hung){const ky=mid?mid.y:desk.h;o+=dimV(X(knee.x)+14,Y(ky),Y(0),V(ky),sz-1)+`<text x="${X(knee.x)+30}" y="${Y(ky*.12)}" font-size="13" fill="#6b5a4b" text-anchor="start" direction="ltr">بەرزی ژێر مێز</text>`}}
+  if(knee&&!hung){const ky=mid?mid.y:desk.h;o+=dimV(X(knee.x+knee.w)-14,Y(ky),Y(0),V(ky),sz-1)+`<text x="${X(knee.x+knee.w)-30}" y="${Y(ky*.1)}" font-size="13" fill="#6b5a4b" text-anchor="end" direction="ltr">بەرزی ژێر مێز</text>`}}
  if(mid){const m=mid.mods.find(q=>q.type==='drawers');if(m){k++;const rail=Math.max(25,Math.floor((mid.d-8)/5)*5);
   o+=`<circle cx="${X(m.x+m.w)-15}" cy="${Y(mid.y+mid.h)+15}" r="12" fill="#b4532a"/><text x="${X(m.x+m.w)-15}" y="${Y(mid.y+mid.h)+15}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${KN[k%10]}</text>`;
   lines.push(`${KN[k%10]} · چەکمەجەی ناوەڕاست ×١: ڕووی پێشەوە ${B(m.w-.4)} × ${B(mid.h-.4)} · سندوق ${B(m.w-2.6)} × ${B(mid.h-5)} · قووڵی ${B(rail)}`)}}
  {let P=null;const mm=mid&&mid.mods.find(q=>q.type==='drawers');
   if(mm)P={m:mm,y0:mid.y,h:mid.h,d:mid.d,box:mm.w-2.6,bh:mid.h-5};
   else if(desk&&desk.y>1){const d0=desk.mods.find(q=>q.type==='drawers');if(d0)P={m:d0,y0:desk.y,h:desk.h/(d0.n||1),d:desk.d,box:d0.w-2*T-2.6,bh:desk.h/(d0.n||1)-6}}
-  if(P){const k2=s,bd=Math.max(25,Math.floor((P.d-8)/5)*5),px=bd*k2*.14,py=bd*k2*.62,x=X(P.m.x),y=Y(P.y0+P.h),w=P.m.w*k2,h=P.h*k2,g=2,fx=x+g,fy=y+g,fw=w-2*g,fh=h-2*g,bw=P.box*k2,bh=P.bh*k2,bx=x+(w-bw)/2,bb=y+h-2*k2,bt=bb-bh;
+  const D2=desk&&desk.mods.find(q=>q.type==='drawers'&&(q.n||1)>=2);
+  if(mm&&D2){const n=D2.n,fh=desk.h/n;PULL2({m:D2,y0:desk.y+desk.h-fh*2,h:fh,d:desk.d,box:D2.w-2*T-2.6,bh:fh-6},-1)}
+  if(P)PULL2(P,1);
+  function PULL2(P,sg){const k2=s,bd=Math.max(25,Math.floor((P.d-8)/5)*5),px=sg*bd*k2*.14,py=bd*k2*.62,x=X(P.m.x),y=Y(P.y0+P.h),w=P.m.w*k2,h=P.h*k2,g=2,fx=x+g,fy=y+g,fw=w-2*g,fh=h-2*g,bw=P.box*k2,bh=P.bh*k2,bx=x+(w-bw)/2,bb=y+h-2*k2,bt=bb-bh;
    const pt=q=>q.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' '),pg=(q,f)=>`<polygon points="${pt(q)}" fill="${f}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
    o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4a4036" stroke="${INK}"/>`;
    o+=pg([[bx,bt],[bx+bw,bt],[bx+bw+px,bt+py],[bx+px,bt+py]],'#d9c9ad');
-   o+=pg([[bx,bt],[bx+px,bt+py],[bx+px,bb+py],[bx,bb]],'#e2d3b9');
+   {const sx=sg>0?bx:bx+bw;o+=pg([[sx,bt],[sx+px,bt+py],[sx+px,bb+py],[sx,bb]],'#e2d3b9')}
    o+=`<rect x="${fx+px}" y="${fy+py}" width="${fw}" height="${fh}" fill="${c1}" stroke="${INK}" stroke-width="1.6"/><line x1="${fx+px+fw/2-Math.min(fw*.18,30)}" y1="${fy+py+5}" x2="${fx+px+fw/2+Math.min(fw*.18,30)}" y2="${fy+py+5}" stroke="#333" stroke-width="3" stroke-linecap="round"/>`;
    const T2=(xx,yy,t,r)=>`<text x="${xx}" y="${yy}" font-size="12" font-weight="700" fill="#6b5a4b" text-anchor="middle" dominant-baseline="central"${r?` transform="rotate(${r} ${xx} ${yy})"`:''}>${t}</text>`;
+   if(sg<0){o+=dimH(fx+px+6,fx+px+fw-6,fy+py+fh-14,V(P.m.w-.4),11);
+    o+=dimV(fx+px+14,fy+py+4,fy+py+fh-26,V(P.h-.4),11)+dimV(fx+px+fw-14,fy+py+fh/2-bh/2-8,fy+py+fh/2+bh/2-8,V(P.bh),11);
+    o+=dimH(bx+px*.5+4,bx+bw+px*.5-4,bt+py*.5,V(P.box),11);
+    const ax=bx+bw,ay=bt+2;o+=`<line x1="${ax}" y1="${ay}" x2="${ax+px}" y2="${ay+py}" stroke="${DIM}" stroke-width="1.3"/>`+label(ax+26,ay+py*.4,V(bd),11);
+    ;return}
    o+=dimH(fx+px,fx+px+fw,fy+py+fh+16,V(P.m.w-.4),12)+T2(fx+px+fw/2,fy+py+fh+34,'پانی ڕوو');
    o+=dimV(fx+px+14,fy+py+2,fy+py+fh-2,V(P.h-.4),11)+`<text x="${fx+px+30}" y="${fy+py+fh/2}" font-size="12" font-weight="700" fill="#6b5a4b" text-anchor="start" dominant-baseline="central" direction="ltr">بەرزی ڕوو</text>`;
    o+=dimH(bx+px*.5,bx+bw+px*.5,bt+py*.5,V(P.box),12)+T2(bx+bw*.22+px*.5,bt+py*.5,'پانی سندوق');
    o+=dimV(fx+px+fw-14,fy+py+fh/2-bh/2,fy+py+fh/2+bh/2,V(P.bh),11)+`<text x="${fx+px+fw-30}" y="${fy+py+fh/2}" font-size="12" font-weight="700" fill="#6b5a4b" text-anchor="end" dominant-baseline="central" direction="ltr">بەرزی سندوق</text>`;
-   const ax=bx+bw-10,ay=bt+3;o+=`<line x1="${ax}" y1="${ay}" x2="${ax+px}" y2="${ay+py-6}" stroke="${DIM}" stroke-width="1.3"/>`+label(ax-22,ay+py*.22,V(bd),11)+T2(ax-60,ay+py*.22,'قووڵی')}}
+   const ax=sg>0?bx+bw-10:bx+10,ay=bt+3;o+=`<line x1="${ax}" y1="${ay}" x2="${ax+px}" y2="${ay+py-6}" stroke="${DIM}" stroke-width="1.3"/>`+(sg>0?label(ax-22,ay+py*.22,V(bd),11)+T2(ax-60,ay+py*.22,'قووڵی'):label(ax+22,ay+py*.22,V(bd),11)+T2(ax+56,ay+py*.22,'قووڵی'))}}
  if(tops)lines.push(`تەختەی سەری مێز: ${B(W)} × ${B(tops.d)} · ئەستووری ${B(T+.6)}`);
  // mirror: width above, height + height from floor on the right
  if(mir){const m=mir.mods.find(q=>q.type==='mirror');if(m){const st=m.style,round=st==='round';
