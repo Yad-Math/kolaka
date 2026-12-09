@@ -139,6 +139,7 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
       <button data-k="shusha">کانتۆری شووشەدار</button>
       <button data-k="jlnwen">کانتۆری جل و بەرگ و نوێن</button>
       <button data-k="sisam">سیسەم</button>
+      <button data-k="mez">مێز تەوالێت</button>
       <button data-k="kheli">کتێبخانەی خانەخانە</button>
       <button data-k="zhur3">ژووری نوستن (سێ دیوار)</button>
       <button data-k="zhur2">ژووری نوستن (دوو دیوار)</button>
@@ -215,15 +216,15 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='kolaka.jobs.v2';
-const KIND={shusha:'کانتۆری شووشەدار',sisam:'سیسەم',jlnwen:'کانتۆری جل و بەرگ و نوێن',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستنی تەواو',kantor:'کانتۆر',ktebxana:'کتێبخانە',diwari:'کتێبخانەی دیواری',kawantar:'کەوانتەر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
+const KIND={shusha:'کانتۆری شووشەدار',mez:'مێز تەوالێت',sisam:'سیسەم',jlnwen:'کانتۆری جل و بەرگ و نوێن',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستنی تەواو',kantor:'کانتۆر',ktebxana:'کتێبخانە',diwari:'کتێبخانەی دیواری',kawantar:'کەوانتەر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
 const TYPES={doors:'دەرگا',smoke:'دەرگای شووشەی دووکەڵی',glass:'دەرگای شووشە',open:'ڕەفەی کراوە',cubby:'ڕەفەی ناڕێک',drawers:'چەکمەجە',mirror:'ئاوێنە',space:'بۆشایی (ئامێر)',board:'ڕەفەی هەڵواسراو (تەختە)',panel:'پانێڵی پشت',bed:'قەرەوێڵە',empty:'بۆشایی دیوار',stove:'تەباخ',hob:'غاز (سەر کەوانتەر)',sink:'حەوز',hood:'ساحبە',fridge1:'سەلاجەی یەک دەرگا',fridge2:'سەلاجەی دوو دەرگا',fridge_sbs:'سەلاجەی دوو دەرگای تەنیشت یەک',fridge_built:'سەلاجەی ناوەکی'};
 const INNER={'':'—',shelves:'ڕەفە',rod:'هەڵواسین',rod_drawers:'هەڵواسین + چەکمەجە',double_rod:'دوو هەڵواسین',bedding:'نوێن (دۆشەک، سەرین، بەتانی)',mattress:'دۆشەک',nwen:'نوێن',pillow_blanket:'سەرین و بەتانی'};
 const COLORS=[['سپی','#f4f2ec','#d9d4c8'],['کرێمی','#ece4d3','#9a6b47'],['ڕەساسی','#a9adb1','#6d7175'],['قاوەیی تاریک','#6e5856','#4a3b39'],['گوێز','#8a5a3b','#5d3b25'],['بەڕوو','#c9a57a','#8d6a45'],['ڕەش','#3a3c40','#222'],['دار (قاوەیی ڕووناک)','#8a6544','#6b4c32'],['دار (بەڕوو)','#b08a5e','#8d6a45'],['سپی و دار','#f2f0eb','#a07850'],['کرێمی و گوێز','#ebe5d8','#5b4334']];
 // active categories: add a kind here to bring it back
-const ON=['shusha','jlnwen','sisam'];
+const ON=['shusha','jlnwen','sisam','mez'];
 const blank=()=>({id:Date.now().toString(36),kind:ON[0],cust:'',room:'',W:'',H:'',D:'',color:1,notes:'',rows:(()=>{try{return defRows(ON[0])}catch(e){return defRows('kantor')}})()});
 function defRows(k){
- if(['shusha','jlnwen','sisam','diwari','sistam','nusin','zhur','zhur2','zhur3','dwawa','kheli'].includes(k)){const t=(typeof SAMPLES_ALL!=='undefined'?SAMPLES_ALL:buildSamples()).find(x=>x.kind===k);return JSON.parse(JSON.stringify(t.rows))}
+ if(['shusha','jlnwen','sisam','mez','diwari','sistam','nusin','zhur','zhur2','zhur3','dwawa','kheli'].includes(k)){const t=(typeof SAMPLES_ALL!=='undefined'?SAMPLES_ALL:buildSamples()).find(x=>x.kind===k);return JSON.parse(JSON.stringify(t.rows))}
  const M=(type,n,inner)=>({w:'',type,n:n||1,inner:inner||''});
  if(k==='ktebxana')return[{name:'',y:0,h:null,modules:[M('doors',1,'shelves'),M('cubby'),M('doors',2,'shelves'),M('open',5),M('doors',1,'shelves')]}];
  if(k==='kawantar')return[{name:'سەرەوە',upper:true,modules:[M('doors',1,'shelves'),M('doors',2,'shelves'),M('open',2),M('doors',2,'shelves'),M('doors',1,'shelves')]},
@@ -240,7 +241,7 @@ let J=blank(), view='room', DL=null;
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:null};
 const fa=n=>String(Math.round(n*10)/10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function title(j){return (j.name||KIND[j.kind]||'')+(num(j.W)?' '+fa(num(j.W))+' سم':'')+(j.cust?' · '+j.cust:'')}
+function title(j){return (j.name||KIND[j.kind]||'')+(num(j.W)&&j.kind!=='mez'?' '+fa(num(j.W))+' سم':'')+(j.cust?' · '+j.cust:'')}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 
 /* ---------- geometry: lay out rows and modules in cm (blank widths share what is left, by weight p) ---------- */
@@ -334,6 +335,15 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){
  const tx=(a,b,t,sz)=>{const f=Math.max(15,sz*1.45),bw=t.length*f*.62+14;return `<rect x="${a-bw/2}" y="${b-f*.78}" width="${bw}" height="${f*1.56}" rx="${f*.5}" fill="#fff" fill-opacity=".92" stroke="#b4532a" stroke-width="1.2"/><text x="${a}" y="${b}" font-size="${f}" font-weight="700" fill="#3b2a1e" text-anchor="middle" dominant-baseline="central">${t}</text>`};
  const g=2*s;
  if(m.type==='space'){o+=rect(x,y,w,h,'#f3f3f3')+`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#bbb"/><line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#bbb"/>`+tx(x+w/2,y+h/2,'ئامێر',11);return o}
+ if(m.type==='stool'){const sw=Math.min(w,45*s/1.6),sx=x+(w-sw)/2,sh=h;if(m.style==='pouf')return `<rect x="${sx+sw*.05}" y="${y+sh*.15}" width="${sw*.9}" height="${sh*.85}" rx="${sw*.2}" fill="#d9cbb7" stroke="${INK}" stroke-width="1.2"/><line x1="${sx+sw*.1}" y1="${y+sh*.35}" x2="${sx+sw*.9}" y2="${y+sh*.35}" stroke="#b9a991"/>`;
+  return `<rect x="${sx+sw*.12}" y="${y}" width="${sw*.76}" height="${sh*.62}" rx="${sw*.12}" fill="#cdbfae" stroke="${INK}" stroke-width="1.2"/><rect x="${sx}" y="${y+sh*.55}" width="${sw}" height="${sh*.14}" rx="${sw*.06}" fill="#d8cbb9" stroke="${INK}" stroke-width="1.2"/><line x1="${sx+sw*.12}" y1="${y+sh*.69}" x2="${sx+sw*.06}" y2="${y+sh}" stroke="#8a6a3a" stroke-width="2.5"/><line x1="${sx+sw*.88}" y1="${y+sh*.69}" x2="${sx+sw*.94}" y2="${y+sh}" stroke="#8a6a3a" stroke-width="2.5"/>`}
+ if(m.type==='mirror'&&m.style){const st=m.style,G='#d6e6ee',hl=`<line x1="${x+w*.28}" y1="${y+h*.2}" x2="${x+w*.48}" y2="${y+h*.1}" stroke="#fff" stroke-width="3"/>`;
+  if(st==='round'){const r=Math.min(w,h)/2;return (m.led?`<circle cx="${x+w/2}" cy="${y+h/2}" r="${r+7}" fill="#fff1c9" fill-opacity=".85"/>`:'')+`<circle cx="${x+w/2}" cy="${y+h/2}" r="${r}" fill="#c9a44c" stroke="${INK}" stroke-width="1.2"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${r-5}" fill="${G}"/>`+`<line x1="${x+w*.3}" y1="${y+h*.35}" x2="${x+w*.5}" y2="${y+h*.2}" stroke="#fff" stroke-width="3"/>`}
+  if(st==='arch'){const r=w/2;return `<path d="M${x} ${y+h} L${x} ${y+r} A${r} ${r} 0 0 1 ${x+w} ${y+r} L${x+w} ${y+h} Z" fill="#2b2b2b" stroke="${INK}"/><path d="M${x+4} ${y+h-4} L${x+4} ${y+r} A${r-4} ${r-4} 0 0 1 ${x+w-4} ${y+r} L${x+w-4} ${y+h-4} Z" fill="${G}"/>`+hl}
+  if(st==='led')return `<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="10" fill="#fff1c9" fill-opacity=".8"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${G}" stroke="${INK}" stroke-width="1.2"/>`+hl;
+  let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${st==='bulbs'?c2:'#b58e55'}" stroke="${INK}" stroke-width="1.2"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" fill="${G}"/>`+hl;
+  if(st==='bulbs'){const n=Math.max(3,Math.round(w/(22*s/1.6))),k=Math.max(3,Math.round(h/(22*s/1.6)));for(let i=0;i<n;i++)o+=`<circle cx="${x+w*(i+.5)/n}" cy="${y+7}" r="4" fill="#fff6d8" stroke="#c9a44c"/>`;for(let i=1;i<k;i++)[x+7,x+w-7].forEach(cx=>o+=`<circle cx="${cx}" cy="${y+7+(h-14)*i/k}" r="4" fill="#fff6d8" stroke="#c9a44c"/>`)}
+  return o}
  if(m.type==='mirror'){o+=rect(x,y,w,h,c1)+rect(x+w*.12,y+h*.06,w*.76,h*.62,'#cfe3ec')+`<line x1="${x+w*.25}" y1="${y+h*.15}" x2="${x+w*.45}" y2="${y+h*.08}" stroke="#fff" stroke-width="3"/>`;o+=rect(x,y+h*.8,w,h*.2,c1);return o}
  if(m.type==='open'||m.type==='cubby'||inside){
   if(m.bk&&!inside){const t=1.8*s/1.6;o+=rect(x,y,w,h,c1)+`<rect x="${x+t}" y="${y+t}" width="${w-2*t}" height="${h-2*t}" fill="${m.bk}" stroke="${shade(c1,.7)}" stroke-width="1"/>`+`<path d="M${x+t} ${y+t} l${Math.min(w,h)*.08} ${Math.min(w,h)*.08} M${x+w-t} ${y+t} l-${Math.min(w,h)*.08} ${Math.min(w,h)*.08}" stroke="#cfcdc7"/>`;if(m.type==='open'&&(m.n||1)>1)for(let i=1;i<m.n;i++)o+=`<rect x="${x+t}" y="${y+h*i/m.n-t/2}" width="${w-2*t}" height="${t}" fill="${c1}"/>`;return o}
@@ -378,7 +388,7 @@ function drawFront(j,inside){
  const sz=15;
  order(L.rows).forEach(r=>{
   const yb=r.y+r.pl, ht=r.h-r.pl-(r.counter?4:0);
-  r.mods.forEach(m=>{if(m.type==='empty')return;
+  r.mods.forEach(m=>{if(m.type==='empty')return;if(m.type==='stool'){o+=moduleFront(m,X(m.x),Y(yb+ht),m.w*s,ht*s,c1,c2,true,s*1.6);return}
    if(r.pl)o+=`<rect x="${X(m.x)}" y="${Y(r.y+r.pl)}" width="${m.w*s}" height="${r.pl*s}" fill="${shade(c1,.8)}" stroke="${INK}"/>`;
    o+=moduleFront(m,X(m.x),Y(yb+ht),m.w*s,ht*s,c1,c2,inside,s*1.6)});
   if(r.counter)segsOf(r).forEach(g=>{o+=`<rect x="${X(g.x0)-3}" y="${Y(r.h)}" width="${(g.x1-g.x0)*s+6}" height="${4*s}" fill="#e7e2da" stroke="${INK}"/>`});
@@ -408,9 +418,61 @@ function innerSegs(m){const inn=m.inner||'shelves';
  if(inn==='double_rod')return [{f:.12,k:'sh'},{f:.43,k:'rod'},{f:.45,k:'rod'}];
  if(inn==='rod_drawers')return [{f:.12,k:'sh'},{f:.58,k:'rod'},{f:.1,k:'dr'},{f:.1,k:'dr'},{f:.1,k:'dr'}];
  return null}
+const s0=(LW,H)=>Math.min(1000/LW,560/H);
+function drawSpecMez(j,filled){
+ const L=layout(j), c=COLORS[j.color]||COLORS[0], c1=c[1], c2=c[2], W=L.W, T=1.8;
+ const rows=L.rows.filter(r=>!r.stool), top=Math.max(...rows.map(r=>r.y+r.h))+8;
+ const s=Math.min(900/W,620/top), padL=170, padR=230, ttop=130, Hp=top*s;
+ const X=v=>padL+v*s, Y=v=>ttop+Hp-v*s, r5=v=>Math.round(v*2)/2, V=v=>filled?fa(r5(v)):'', B=v=>filled?fa(r5(v)):'……', sz=15;
+ const KN='٠١٢٣٤٥٦٧٨٩';
+ let o=`<rect x="${X(0)-30}" y="${Y(top)}" width="${W*s+60}" height="${Hp}" fill="#f6f3ee"/><line x1="${X(0)-60}" y1="${Y(0)}" x2="${X(W)+60}" y2="${Y(0)}" stroke="${INK}" stroke-width="2"/>`;
+ rows.forEach(r=>r.mods.forEach(m=>{if(m.type==='empty')return;o+=moduleFront(m,X(m.x),Y(r.y+r.h),m.w*s,r.h*s,c1,c2,false,s*1.6)}));
+ const find=re=>rows.find(r=>re.test(r.name)), desk=find(/^مێز/), mid=find(/^چەکمەجەی ناوەڕاست/), mir=find(/^ئاوێنە/), shelf=find(/^ڕەف$/), tower=find(/^ڕەفەی تەنیشت/), tops=find(/^تەختەی سەر/);
+ const lines=[];let k=0;
+ // bottom chain: every edge of the floor pieces
+ const fl=rows.filter(r=>r.y<1).flatMap(r=>r.mods.filter(m=>m.type!=='empty'));
+ if(fl.length){const ed=[...new Set(fl.flatMap(m=>[m.x,m.x+m.w]).map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b);
+  if(ed[0]>0.5)ed.unshift(0);if(ed[ed.length-1]<W-.5)ed.push(W);for(let i=0;i<ed.length-1;i++)o+=dimH(X(ed[i]),X(ed[i+1]),Y(0)+34,V(ed[i+1]-ed[i]),sz-1,Y(0)+4)}
+ o+=dimH(X(0),X(W),Y(0)+80,fa(W),sz+2,Y(0)+4)+`<text x="${X(W/2)}" y="${Y(0)+104}" font-size="14" fill="#6b5a4b" text-anchor="middle">پانی مێز</text>`;
+ // desk: drawer columns, heights on the far left
+ if(desk){const dm=desk.mods.filter(m=>m.type==='drawers'),d0=dm[0],hung=desk.y>1,yb=desk.y,yt=desk.y+desk.h+(tops?tops.h:0);
+  if(d0){const n=d0.n||1;for(let i=0;i<n;i++)o+=dimV(X(0)-40,Y(yb+desk.h*(i+1)/n),Y(yb+desk.h*i/n),V(desk.h/n),sz-2)}
+  o+=dimV(X(0)-95,Y(yt),Y(hung?yb:0),V(hung?yt-yb:yt),sz)+`<text x="${X(0)-122}" y="${Y((yt+(hung?yb:0))/2)}" font-size="13" fill="#6b5a4b" text-anchor="middle" transform="rotate(-90 ${X(0)-122} ${Y((yt+(hung?yb:0))/2)})">${hung?'بەرزی مێز':'بەرزی مێز'}</text>`;
+  if(hung)o+=dimV(X(0)-95,Y(yb),Y(0),V(yb),sz)+`<text x="${X(0)-122}" y="${Y(yb/2)}" font-size="13" fill="#6b5a4b" text-anchor="middle" transform="rotate(-90 ${X(0)-122} ${Y(yb/2)})">لە زەوییەوە</text>`;
+  const seen={};dm.forEach(m=>{const n=m.n||1,key=fa(r5(m.w))+'x'+n;if(seen[key])return;seen[key]=1;k++;
+   const fh=desk.h/n,rail=Math.max(25,Math.floor((desk.d-8)/5)*5),cnt=dm.filter(q=>fa(r5(q.w))+'x'+(q.n||1)===key).length*n;
+   o+=`<circle cx="${X(m.x)+15}" cy="${Y(yb+desk.h)+15}" r="12" fill="#b4532a"/><text x="${X(m.x)+15}" y="${Y(yb+desk.h)+15}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${KN[k%10]}</text>`;
+   lines.push(`${KN[k%10]} · چەکمەجە ×${[...String(cnt)].map(d=>KN[d]).join('')}: ڕووی پێشەوە ${B(m.w-.4)} × ${B(fh-.4)} · سندوق ${B(m.w-2*T-2.6)} × ${B(fh-6)} · قووڵی ${B(rail)}`)});
+  // knee space
+  const kn=desk.mods.filter(m=>m.type==='empty'&&m.w>30&&m.x>0.5||m.type==='empty'&&m.w>30&&dm.length);
+  const knee=desk.mods.find(m=>m.type==='empty'&&m.w>30&&(!tower||m.x<tower.mods.find(q=>q.type!=='empty').x-1));
+  if(knee&&!hung){const ky=mid?mid.y:desk.h;o+=dimV(X(knee.x+knee.w*.3),Y(ky),Y(0),V(ky),sz-1)+`<text x="${X(knee.x+knee.w*.66)}" y="${Y(ky/2)}" font-size="13" fill="#6b5a4b" text-anchor="middle">بەرزی ژێر مێز</text>`}}
+ if(mid){const m=mid.mods.find(q=>q.type==='drawers');if(m){k++;const rail=Math.max(25,Math.floor((mid.d-8)/5)*5);
+  o+=`<circle cx="${X(m.x+m.w)-15}" cy="${Y(mid.y+mid.h)+15}" r="12" fill="#b4532a"/><text x="${X(m.x+m.w)-15}" y="${Y(mid.y+mid.h)+15}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${KN[k%10]}</text>`;
+  lines.push(`${KN[k%10]} · چەکمەجەی ناوەڕاست ×١: ڕووی پێشەوە ${B(m.w-.4)} × ${B(mid.h-.4)} · سندوق ${B(m.w-2.6)} × ${B(mid.h-5)} · قووڵی ${B(rail)}`)}}
+ if(tops)lines.push(`تەختەی سەری مێز: ${B(W)} × ${B(tops.d)} · ئەستووری ${B(T+.6)}`);
+ // mirror: width above, height + height from floor on the right
+ if(mir){const m=mir.mods.find(q=>q.type==='mirror');if(m){const st=m.style,round=st==='round';
+  o+=dimH(X(m.x),X(m.x+m.w),Y(mir.y+mir.h)-22,V(m.w),sz-1,Y(mir.y+mir.h)-4);
+  o+=dimV(X(W)+45,Y(mir.y+mir.h),Y(mir.y),V(mir.h),sz-1)+dimV(X(W)+95,Y(mir.y),Y(0),V(mir.y),sz-1)+`<text x="${X(W)+122}" y="${Y(mir.y/2)}" font-size="13" fill="#6b5a4b" text-anchor="middle" transform="rotate(-90 ${X(W)+122} ${Y(mir.y/2)})">بەرزی ئاوێنە لە زەوی</text>`;
+  const nm={frame:'چوارچێوەدار',led:'بە لیدی پشتەوە',round:m.led?'بازنەیی بە لید':'بازنەیی',arch:'کەوانەیی',bulbs:'بە گڵۆپ'}[st]||'';
+  lines.push(`ئاوێنە (${nm}): ${round?'تیرە '+B(m.w):B(m.w)+' × '+B(mir.h)} · بەرزی لە زەوی ${B(mir.y)}`)}}
+ if(shelf){const m=shelf.mods.find(q=>q.type!=='empty');o+=dimV(X(W)+165,Y(shelf.y+shelf.h),Y(0),V(shelf.y+shelf.h),sz-1)+`<text x="${X(W)+192}" y="${Y((shelf.y+shelf.h)/2)}" font-size="13" fill="#6b5a4b" text-anchor="middle" transform="rotate(-90 ${X(W)+192} ${Y((shelf.y+shelf.h)/2)})">بەرزی ڕەف</text>`;
+  lines.push(`ڕەفی سەرەوە: ${B(m.w)} × ${B(shelf.d)} · بە لید`)}
+ if(tower){const m=tower.mods.find(q=>q.type!=='empty'),n=m.n||5;o+=dimV(X(W)+165,Y(tower.h),Y(0),V(tower.h),sz-1)+`<text x="${X(W)+192}" y="${Y(tower.h/2)}" font-size="13" fill="#6b5a4b" text-anchor="middle" transform="rotate(-90 ${X(W)+192} ${Y(tower.h/2)})">بەرزی ڕەفە</text>`;
+  for(let i=0;i<n;i++)o+=dimV(X(m.x+m.w)-14,Y(tower.h*(i+1)/n),Y(tower.h*i/n),V(tower.h/n-T),sz-3);
+  lines.push(`ڕەفەی تەنیشت: پانی ${B(m.w)} · قووڵی ${B(tower.d)} · ${n-1} ڕەفە، پانی ڕەفە ${B(m.w-2*T-.2)} · قووڵی ڕەفە ${B(tower.d-4)}`)}
+ const VW=W*s+padL+padR;let ty=Y(0)+150;
+ o+=`<text x="${VW-30}" y="${ty}" font-size="17" font-weight="700" fill="${INK}" direction="rtl">پێوانەی بەشەکان${filled?' (پێشنیار)':''} · قووڵی مێز ${B(desk?desk.d:45)} · ئەستووری تەختە ${filled?'1.8':'……'}</text>`;
+ lines.forEach(t=>{ty+=34;o+=`<text x="${VW-30}" y="${ty}" font-size="16" fill="${INK}" direction="rtl">${t}</text>`});
+ o+=`<text x="${VW/2}" y="34" font-size="20" font-weight="700" text-anchor="middle" fill="${INK}">${esc(stitle(j))} · ناوەوە${filled?' · پێشنیار':''}</text>`;
+ if(filled)o+=`<text x="${VW/2}" y="64" font-size="15" font-weight="700" text-anchor="middle" fill="#b4532a">پێوانەی پێشنیارکراو (بە سم). پێش بڕین لە شوێنەکەدا بیانپشکنە.</text>`;
+ return svgWrap(Math.max(VW,900),ty+40,o);
+}
 function drawSpec(j,filled){
- const GAP=1.5, WW=num(j.W)||0, L=layout(WW?{...j,W:WW-2*GAP}:j), c=COLORS[j.color]||COLORS[0], c1=c[1], c2=c[2], LW=WW||L.W;
- const s=Math.min(1000/LW, 560/L.H), pad=110, top=175;
+ if(j.kind==='mez')return drawSpecMez(j,filled);
+ const GAP=j.kind==='mez'?0:1.5, WW=j.kind==='mez'?0:(num(j.W)||0), L=layout(WW?{...j,W:WW-2*GAP}:j), c=COLORS[j.color]||COLORS[0], c1=c[1], c2=c[2], LW=WW||L.W;
+ const s=Math.min(1000/LW, 560/L.H), pad=j.kind==='mez'?Math.max(110,(820-s0(LW,L.H)*LW)/2):110, top=175;
  const Wp=L.W*s, Hp=L.H*s, T=1.8, r5=v=>Math.round(v*2)/2, V=v=>filled?fa(r5(v)):'';
  const X=v=>pad+(v+GAP)*s, Y=v=>top+Hp-v*s;
  let o=`<rect x="${X(-GAP)}" y="${Y(L.H)-20}" width="${LW*s}" height="${Hp+20}" fill="#f6f3ee"/><rect x="${X(-GAP)-22}" y="${Y(L.H)-30}" width="22" height="${Hp+30}" fill="#cfc8bc" stroke="#8a8378"/><rect x="${X(L.W+GAP)}" y="${Y(L.H)-30}" width="22" height="${Hp+30}" fill="#cfc8bc" stroke="#8a8378"/><line x1="${X(0)-40}" y1="${Y(0)}" x2="${X(L.W)+40}" y2="${Y(0)}" stroke="${INK}" stroke-width="2"/>`;
@@ -450,14 +512,14 @@ function drawSpec(j,filled){
   o+=dimV(bx+bw+14,bt,bb,V(P.bh),12)+T2(bx+bw+32,(bt+bb)/2,'بەرزی سندوق',-90);
   const ax=bx+bw+px+8,ay=bb+py+10;o+=`<line x1="${ax}" y1="${ay}" x2="${ax-px}" y2="${ay-py}" stroke="${DIM}" stroke-width="1.3"/>`+label(ax-px/2+20,ay-py/2+10,V(P.bd),12)+T2(ax-px/2+20,ay-py/2+30,'قووڵی');
  }
- o+=dimH(X(0),X(L.W),Y(0)+80,V(L.W),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(0)+102}" font-size="13" fill="#6b5a4b" text-anchor="middle">پانی کانتۆر</text>`;
+ o+=dimH(X(0),X(L.W),Y(0)+80,V(L.W),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(0)+102}" font-size="13" fill="#6b5a4b" text-anchor="middle">${j.kind==='mez'?'پانی مێز':'پانی کانتۆر'}</text>`;
  if(WW){o+=dimH(X(-GAP),X(L.W+GAP),Y(L.H)-62,fa(WW),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(L.H)-84}" font-size="13" fill="#6b5a4b" text-anchor="middle">پانی دیوار</text>`;
   [[X(-GAP)-4,'end'],[X(L.W+GAP)+4,'start']].forEach(([x,an])=>o+=`<text x="${x}" y="${Y(L.H*.5)}" font-size="13" font-weight="700" fill="${DIM}" text-anchor="${an}" transform="rotate(-90 ${x} ${Y(L.H*.5)})" direction="ltr"></text>`);
   o+=label(X(-GAP)-11,Y(0)+22,V(GAP),12)+label(X(L.W+GAP)+11,Y(0)+22,V(GAP),12)}
  o+=dimV(X(L.W)+50,Y(L.H),Y(0),L.givenH?fa(L.givenH):'',sz+2);
  const pl=Math.max(...L.rows.map(r=>r.pl||0));if(pl)o+=dimV(X(0)-24,Y(pl),Y(0),V(pl),11);
  const VW=LW*s+pad*2;let ty=Y(0)+150;
- o+=`<text x="${VW-40}" y="${ty}" font-size="17" font-weight="700" fill="${INK}" text-anchor="start" direction="rtl">پێوانەی ناوەوە${filled?' (پێشنیار)':''} · ${j.kind==='sisam'?`درێژی قەرەوێڵە ${B(210)} · بەرزی قەرەوێڵە ${B(35)} · قووڵی کۆمۆدینۆ ${B(42)}`:`قووڵی کانتۆر ${B(L.D)} · قووڵی ڕەفە ${B(L.D-4)}`} · ئەستووری تەختە ${filled?"1.8":"……"}${j.kind==='sisam'?'':` · پایە ${B(pl)}`}</text>`;
+ o+=`<text x="${VW-40}" y="${ty}" font-size="17" font-weight="700" fill="${INK}" text-anchor="start" direction="rtl">پێوانەی ناوەوە${filled?' (پێشنیار)':''} · ${j.kind==='mez'?`بەرزی مێز ${B(77)} · قووڵی مێز ${B(45)} · بەرزی ژێر مێز بۆ دانیشتن ${B(60)}`:j.kind==='sisam'?`درێژی قەرەوێڵە ${B(210)} · بەرزی قەرەوێڵە ${B(35)} · قووڵی کۆمۆدینۆ ${B(42)}`:`قووڵی کانتۆر ${B(L.D)} · قووڵی ڕەفە ${B(L.D-4)}`} · ئەستووری تەختە ${filled?"1.8":"……"}${['sisam','mez'].includes(j.kind)?'':` · پایە ${B(pl)}`}</text>`;
  o+=`<text x="${VW/2}" y="34" font-size="${VW>1000?21:17}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(stitle(j))} · ناوەوە${filled?' · پێشنیار':''}</text>`;
  if(filled)o+=`<text x="${VW/2}" y="64" font-size="15" font-weight="700" text-anchor="middle" fill="#b4532a">پێوانەی پێشنیارکراو (بە سم). پێش بڕین لە شوێنەکەدا بیانپشکنە.</text>`;
  return svgWrap(VW,ty+40,o);
@@ -706,7 +768,7 @@ function drawRoom(j){
 const draw=(j,v)=>v==='room'?drawRoom(j):v==='front'?drawFront(j,false):v==='inside'?drawSpec(j,false):v==='spec'?drawSpec(j,true):v==='side'?(j.side?drawFront(sideJob(j),false):drawFront(j,false)):v==='plan'?drawPlan(j):v==='iso2'?drawIso(j.side2?mirrorJob(j):j):v==='side2'?(j.side2?drawFront(sideJob2(j),false):drawFront(j,false)):drawIso(j);
 
 /* ---------- 100+ sample designs: only the overall size is set; every other measurement is left blank ---------- */
-const CAT={shusha:'کانتۆری شووشەدار',sisam:'سیسەم',jlnwen:'کانتۆری جل و بەرگ و نوێن',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستن (یەک دیوار)',kawantar:'کەوانتەر',diwari:'کتێبخانەی دیواری',ktebxana:'کتێبخانەی سەر زەوی',kantor:'کانتۆر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
+const CAT={shusha:'کانتۆری شووشەدار',mez:'مێز تەوالێت',sisam:'سیسەم',jlnwen:'کانتۆری جل و بەرگ و نوێن',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستن (یەک دیوار)',kawantar:'کەوانتەر',diwari:'کتێبخانەی دیواری',ktebxana:'کتێبخانەی سەر زەوی',kantor:'کانتۆر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
 function buildSamples(){
  const out=[], M=(type,p,n,inner)=>({w:'',type,p:p||1,n:n||1,inner:inner||''});
  const R=(name,yf,hf,d,modules,o)=>({name,yf,hf,d,modules,...(o||{})});
@@ -1130,7 +1192,44 @@ const T=[
 ];
 const out=[];T.forEach(t=>['dbl','twin','one'].forEach(k=>{const v=VAR[k];const bs=v.seg.reduce((a,[k,w])=>{if(k==='bed'){a.x0=Math.min(a.x0,a.x);a.x1=a.x+w}a.x+=w;return a},{x:0,x0:1e9,x1:0});out.push({kind:'sisam',cust:'',room:'',W:400,H:HH,D:'',color:t.color,gap:0,gapR:0,keep:1,bed:{...t.bed,art:t.bed.art?[bs.x0,bs.x1]:0},id:'s9_'+t.id+'_'+k,name:t.name+' · '+v.t,notes:t.notes,rows:t.f(v)})}));
 return out}
-const SAMPLES_ALL=[...buildSamples9(),...buildSamples8(),...buildSamples7(),...buildSamples6(),...buildSamples5(),...buildSamples4(),...buildSamples3(),...buildSamples(),...buildSamples2()];
+function buildSamples10(){
+const HH=270,C=v=>v/HH;let CUR=0;
+const m=(type,p,x)=>({w:'',type,p,n:1,inner:'',...(x||{})});
+const E=p=>m('empty',p);
+// one row: modules start at X0, the rest of the wall is empty
+const R=(name,yc,hc,d,mods,o)=>{const used=mods.reduce((a,x)=>a+x.p,0);return {name,yf:C(yc),hf:C(hc),d,modules:used<CUR-.01?[...mods,E(CUR-used)]:mods,...(o||{})}};
+const top=(Wt,d)=>R('تەختەی سەری مێز',74,3,d||47,[m('board',Wt)],{vanity:1});
+const stool=(off,w,st)=>R('کورسی',0,46,40,[...(off?[E(off)]:[]),m('stool',w,{style:st})],{stool:1});
+const r5=v=>Math.round(v/5)*5;
+const T=[
+ {id:'a',name:'مێز تەوالێت أ · کلاسیک، ئاوێنەی گەورە لەسەر مێز',color:1,
+  notes:'مێزی سەر زەوی: ٣ چەکمەجە لە لایەک و چەکمەجەیەکی پان لە سەر شوێنی دانیشتن. ئاوێنەیەکی گەورەی چوارچێوەدار لەسەر مێزەکە. کورسی قوماشی.',
+  f:Wt=>[R('مێز',0,74,45,[m('drawers',40,{n:3}),E(Wt-40)],{dim:1}),R('چەکمەجەی ناوەڕاست',60,14,45,[E(40),m('drawers',Wt-40,{n:1})]),top(Wt),
+   R('ئاوێنە',77,100,4,[E(5),m('mirror',Wt-10,{style:'frame'}),E(5)]),stool(40,Wt-40,'chair')]},
+ {id:'b',name:'مێز تەوالێت ب · هەڵواسراو، ئاوێنەی LED لەسەر دیوار',color:0,
+  notes:'مێزی هەڵواسراو لەسەر دیوار بە دوو چەکمەجەی پان، ژێری بەتاڵە. ئاوێنەی بێ چوارچێوە بە لیدی دواوە (ڕووناکی نەرم لە دەوری ئاوێنەکە). پوفی بازنەیی.',
+  f:Wt=>{const mw=r5(Wt*.7),e=(Wt-mw)/2;return [R('مێزی هەڵواسراو',48,26,42,[m('drawers',Wt/2,{n:1}),m('drawers',Wt/2,{n:1})],{hy:1,dim:1}),top(Wt,42),
+   R('ئاوێنە',95,90,3,[E(e),m('mirror',mw,{style:'led'}),E(e)]),stool((Wt-45)/2,45,'pouf')]}},
+ {id:'c',name:'مێز تەوالێت ج · ئاوێنەی بازنەیی بە لید',color:5,
+  notes:'مێزی سەر زەوی بە چەکمەجە لە هەردوو لا (لە ١٠٠ سم تەنها لە یەک لا). ئاوێنەی بازنەیی بە چوارچێوەی زێڕی و لیدی پشتەوە. کورسی قوماشی.',
+  f:Wt=>{const two=Wt>=120,side=35,knee=Wt-side*(two?2:1),D=Math.min(80,r5(Wt*.62)),e=(Wt-D)/2;
+   return [R('مێز',0,74,45,two?[m('drawers',side,{n:3}),E(knee),m('drawers',side,{n:3})]:[m('drawers',side,{n:3}),E(knee)],{dim:1}),
+   R('چەکمەجەی ناوەڕاست',60,14,45,two?[E(side),m('drawers',knee,{n:1}),E(side)]:[E(side),m('drawers',knee,{n:1})]),top(Wt),
+   R('ئاوێنە',95,D,3,[E(e),m('mirror',D,{style:'round',led:1}),E(e)]),stool(side,knee,'chair')]}},
+ {id:'d',name:'مێز تەوالێت د · ئاوێنەی کەوانەیی و ڕەفەی تەنیشت',color:9,
+  notes:'مێز بە ٣ چەکمەجە و، لە تەنیشتیەوە، ڕەفەیەکی بەرزی کراوە (٤٠ سم) بۆ بۆن و کەلوپەل. ئاوێنەی بەرزی سەرکەوانەیی. کورسی قوماشی.',
+  f:Wt=>{const tw=Wt-40,knee=tw-38,mw=r5(tw*.62),e=(tw-mw)/2;return [R('ڕەفەی تەنیشت',0,190,35,[E(tw),m('open',40,{inner:'shelves',n:5})],{dim:1}),
+   R('مێز',0,74,45,[m('drawers',38,{n:3}),E(knee)],{dim:1}),R('چەکمەجەی ناوەڕاست',60,14,45,[E(38),m('drawers',knee,{n:1})]),top(tw),
+   R('ئاوێنە',82,110,3,[E(e),m('mirror',mw,{style:'arch'}),E(e)]),stool(38,knee,'chair')]}},
+ {id:'e',name:'مێز تەوالێت هـ · ئاوێنەی گڵۆپدار (هۆلیوود) و ڕەف',color:10,
+  notes:'مێزی سەر زەوی بە چەکمەجە لە هەردوو لا، ئاوێنەی گەورە بە گڵۆپ لە دەوری (وەک ئاوێنەی ماکیاژ)، ڕەفێکی دار بە لید لە سەرەوە. کورسی قوماشی.',
+  f:Wt=>{const two=Wt>=120,side=two?32:38,knee=Wt-side*(two?2:1);return [R('مێز',0,74,45,two?[m('drawers',side,{n:3}),E(knee),m('drawers',side,{n:3})]:[m('drawers',side,{n:3}),E(knee)],{dim:1}),
+   R('چەکمەجەی ناوەڕاست',60,14,45,two?[E(side),m('drawers',knee,{n:1}),E(side)]:[E(side),m('drawers',knee,{n:1})]),top(Wt),
+   R('ئاوێنە',82,85,4,[E(6),m('mirror',Wt-12,{style:'bulbs'}),E(6)]),R('ڕەف',190,3,22,[m('board',Wt)],{decor:1}),stool(side,knee,'chair')]}},
+];
+const KD={100:'١٠٠',120:'١٢٠',150:'١٥٠'};const out=[];T.forEach(t=>[100,120,150].forEach(Wt=>{CUR=Wt;out.push({kind:'mez',cust:'',room:'',W:Wt,H:HH,D:'',color:t.color,gap:0,gapR:0,keep:1,mez:{w:Wt},id:'m10_'+t.id+'_'+Wt,name:t.name+' · پانی '+KD[Wt]+' سم',notes:t.notes,rows:t.f(Wt)})}));
+return out}
+const SAMPLES_ALL=[...buildSamples10(),...buildSamples9(),...buildSamples8(),...buildSamples7(),...buildSamples6(),...buildSamples5(),...buildSamples4(),...buildSamples3(),...buildSamples(),...buildSamples2()];
 {const c={};SAMPLES_ALL.forEach(t=>{c[t.kind]=(c[t.kind]||0)+1;if(!t.keep)t.name=CAT[t.kind]+' '+c[t.kind]})}
 
 /* ---------- jobs list ---------- */
@@ -1226,9 +1325,10 @@ const WOODC=[3,4,5,7,8];
 async function realCanvas(j,w,h,x){await loadThree();const rj=roomJob(j),L=layout(rj),ops=openings(rj);
  const sl=rj.side?layout(sideJob(rj)):null,s2=rj.side2?layout({...rj,W:rj.side2.W,rows:rj.side2.rows,gap:0,gapR:0}):null,c=COLORS[rj.color]||COLORS[0];
  const beds=[L,sl,s2].some(x=>x&&x.rows.some(r=>r.mods.some(m=>m.type==='bed')));
- const data={W:L.W,H:L.H,rows:L.rows,side:sl&&{W:sl.W,rows:sl.rows},side2:s2&&{W:s2.W,rows:s2.rows},ops,c1:c[1],c2:c[2],wood:WOODC.includes(+rj.color),bed:rj.bed||null};
+ const data={W:L.W,H:L.H,rows:L.rows,side:sl&&{W:sl.W,rows:sl.rows},side2:s2&&{W:s2.W,rows:s2.rows},ops,c1:c[1],c2:c[2],wood:WOODC.includes(+rj.color),bed:rj.bed||null,mez:rj.mez||null};
  const opt={w,h,noRug:beds,noPlant:!!(sl)};if(sl||s2){opt.cam=[L.W*.55,185,ops.Lw+330];opt.look=[L.W*.48,100,ops.Lw*.35];opt.fov=58}
  if(beds&&!sl&&!s2){const bm=L.rows.flatMap(r=>r.mods.filter(m=>m.type==='bed')),bx0=Math.min(...bm.map(m=>m.x)),bx1=Math.max(...bm.map(m=>m.x+m.w)),bc=(bx0+bx1)/2;opt.cam=[bc+120,138,470];opt.look=[bc-8,72,70];opt.fov=48;opt.noRug=true;opt.bedRug=[bx0-55,bx1+55];opt.noPlant=false;opt.plantX=Math.max(25,bx0-95);opt.exp=.8;opt.bedroom=1}
+ if(rj.kind==='mez'&&rj.mez){const tc=(rj.gap||0)+rj.mez.w/2;opt.cam=[tc+85,148,370];opt.look=[tc+4,98,30];opt.fov=50;opt.noRug=true;opt.noPlant=true;opt.exp=.85;opt.bedroom=1;opt.mezRug=[tc,rj.mez.w]}
  if(x){if(x.camFrom)x.path=x.camFrom(opt,L,ops);Object.assign(opt,x)}const cv=window.kolakaReal(data,opt);
  // soft vignette
  const g=cv.getContext('2d'),gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.45,w/2,h/2,Math.hypot(w,h)*.6);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=gr;g.fillRect(0,0,w,h);return cv}
@@ -1237,7 +1337,7 @@ const sameDesign=(a,b)=>['W','H','color','rows','side','side2'].every(k=>JSON.st
 function sampleOf(j){const t=SAMPLES_ALL.find(x=>x.id===j.id||x.id===j.src);if(t&&sameDesign(t,j))return t;return SAMPLES_ALL.find(x=>x.kind===j.kind&&sameDesign(x,j))||null}
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);res(c)};i.onerror=()=>rej(new Error('img'));i.src=src});
 async function realImage(j,w,h){const t=sampleOf(j);
- if(t){const big=w>1500&&['shusha','jlnwen','sisam'].includes(t.kind);try{return await loadImg('real/'+(big?'full/':'')+t.id+'.jpg')}catch(e){if(!HASGL)throw e}}
+ if(t){const big=w>1500&&['shusha','jlnwen','sisam','mez'].includes(t.kind);try{return await loadImg('real/'+(big?'full/':'')+t.id+'.jpg')}catch(e){if(!HASGL)throw e}}
  if(HASGL)return realCanvas(j,w,h);const e=new Error('custom');e.custom=1;throw e}
 const REALMSG='بۆ کارێکی گۆڕدراو، وێنەی «دوای تەواوبوون» لێرە دروست نابێت. نموونەکان ئامادەن؛ بۆ کاری خۆت داوا لە Claude بکە.';
 async function stepCanvas(j,v,full){if(v==='real')return realImage(j,full?3000:1200,full?2000:800);return svgCanvas(draw(j,v),full?3:1.5)}
@@ -1292,11 +1392,11 @@ function renderSamples(){
  $('#cats').innerHTML=Object.entries(CAT).filter(([k])=>ON.includes(k)).map(([k,v])=>`<button class="tab" data-c="${k}" aria-selected="${k===cat}">${v}</button>`).join('');
  $$('#cats .tab').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderSamples()});
  const el=$('#sampleList');el.innerHTML='';
- const base=t=>t.name.replace(/ · (دیواری .*|ژن و مێرد|دوو قەرەوێڵەی جیا|یەک نەفەری)$/,''), groups=[];
+ const base=t=>t.name.replace(/ · (دیواری .*|ژن و مێرد|دوو قەرەوێڵەی جیا|یەک نەفەری|پانی .+)$/,''), groups=[];
  SAMPLES_ALL.filter(x=>x.kind===cat).forEach(t=>{const k=base(t);let g=groups.find(g=>g.k===k);if(!g){g={k,items:[]};groups.push(g)}g.items.push(t)});
- const sizeOf=t=>{const m=t.name.match(/ · (دیواری .+|ژن و مێرد|دوو قەرەوێڵەی جیا|یەک نەفەری)$/);return m?m[1]:'هەموو ژوورەکە'};
+ const sizeOf=t=>{const m=t.name.match(/ · (دیواری .+|ژن و مێرد|دوو قەرەوێڵەی جیا|یەک نەفەری|پانی .+)$/);return m?m[1]:'هەموو ژوورەکە'};
  const use=t=>{J=structuredClone(t);J.src=t.id;J.id=Date.now().toString(36);J.name=t.keep?t.name:'';fillForm();go('edit')};
- const pic=t=>t.kind==='sisam'?drawIso(t):['shusha','jlnwen'].includes(t.kind)&&!t.side?drawFront(t,false):drawIso(t);
+ const pic=t=>(t.kind==='sisam'||t.kind==='mez')?drawIso(t):['shusha','jlnwen'].includes(t.kind)&&!t.side?drawFront(t,false):drawIso(t);
  const pick=(g,then)=>{if(g.items.length===1)return then(g.items[0]);
   const dl=$('#pick');$('#pickT').textContent=g.k;const b=$('#pickB');b.innerHTML='';
   g.items.forEach(t=>{const c=document.createElement('button');c.className='pk';c.innerHTML=`<div class="pic">${pic(t)}</div><b>${esc(sizeOf(t))}</b>`;c.onclick=()=>{dl.close();then(t)};b.appendChild(c)});

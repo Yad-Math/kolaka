@@ -50,6 +50,8 @@ function build(J,opt){
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const rw=Math.min(240,W*.6);const rug=new THREE.Mesh(new THREE.PlaneGeometry(rw,170),new THREE.MeshStandardMaterial({map:t,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(W*.45,.4,(opt.rugZ||Lw*.6));rug.receiveShadow=true;if(!opt.noRug)S.add(rug)}
  if(opt.bedRug){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#d8cdbd';g.fillRect(0,0,512,512);for(let i=0;i<30000;i++){const v=Math.random();g.fillStyle=`rgba(${150+v*60|0},${135+v*55|0},${115+v*45|0},.22)`;g.fillRect(Math.random()*512,Math.random()*512,2,2)}g.strokeStyle='rgba(120,100,80,.35)';g.lineWidth=10;g.strokeRect(22,22,468,468);
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const [a0,a1]=opt.bedRug,rw=a1-a0;const rug=new THREE.Mesh(new THREE.BoxGeometry(rw,1.2,210),new THREE.MeshStandardMaterial({map:t,roughness:1}));rug.position.set((a0+a1)/2,.6,190);rug.receiveShadow=true;S.add(rug)}
+ if(opt.mezRug){const [tc,tw]=opt.mezRug;const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#e6ddd0';g.fillRect(0,0,512,512);for(let i=0;i<26000;i++){const v=Math.random();g.fillStyle=`rgba(${160+v*60|0},${145+v*55|0},${125+v*45|0},.2)`;g.fillRect(Math.random()*512,Math.random()*512,2,2)}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const rug=new THREE.Mesh(new THREE.CylinderGeometry(Math.max(70,tw*.6),Math.max(70,tw*.6),1,64),new THREE.MeshStandardMaterial({map:t,roughness:1}));rug.scale.z=.75;rug.position.set(tc,.5,75);rug.receiveShadow=true;S.add(rug)}
  if(opt.bedroom){// window with sheer curtains on the left wall, soft daylight
   const z0=Lw*.42,z1=z0+150,wy0=85,wy1=235,wz=(z0+z1)/2;const sky=new THREE.Mesh(new THREE.PlaneGeometry(z1-z0,wy1-wy0),new THREE.MeshBasicMaterial({color:'#eef4f7'}));sky.position.set(.6,(wy0+wy1)/2,wz);sky.rotation.y=Math.PI/2;S.add(sky);
   const fm=new THREE.MeshStandardMaterial({color:'#f1efea',roughness:.5});box(0,4,wy0-3,wy0,z0-3,z1+3,fm);box(0,4,wy1,wy1+3,z0-3,z1+3,fm);box(0,4,wy0,wy1,z0-3,z0,fm);box(0,4,wy0,wy1,z1,z1+3,fm);box(0,3,wy0,wy1,wz-1.5,wz+1.5,fm);
@@ -124,8 +126,39 @@ function build(J,opt){
    const p=new THREE.PointLight('#ffd49a',.6,260,2);p.position.set(cx,gy-12,z);par.add(p);const sp=new THREE.Mesh(new THREE.PlaneGeometry(80,80),glowM);sp.position.set(cx,gy,z-6);par.add(sp);return}
   cyl(5,6.5,22,new THREE.MeshStandardMaterial({color:'#d9cfc0',roughness:.45}),par,[cx,y+11,z],32);cyl(.5,.5,8,chrome,par,[cx,y+26,z],8);cyl(10,13,20,shadeM,par,[cx,y+36,z],40,true);
   const p=new THREE.PointLight('#ffd49a',.6,230,2);p.position.set(cx,y+34,z);par.add(p);const sp=new THREE.Mesh(new THREE.PlaneGeometry(70,70),glowM);sp.position.set(cx,y+36,z-8);par.add(sp)};
+ const gold=new THREE.MeshStandardMaterial({color:'#c9a24e',roughness:.28,metalness:1}),mirM=new THREE.MeshStandardMaterial({color:'#dfe7ea',roughness:.03,metalness:.92,envMapIntensity:1.5});
+ const mirror3d=(m,r,par)=>{const x0=m.x,x1=m.x+m.w,y0=r.y,y1=r.y+r.h,cx=(x0+x1)/2,cy=(y0+y1)/2,w=x1-x0,h=y1-y0,st=m.style,z=.3;
+  if(st==='round'){const R=Math.min(w,h)/2;const f=cyl(R,R,2.2,gold,par,[cx,cy,z+1.1],96);f.rotation.x=Math.PI/2;const g=cyl(R-2.6,R-2.6,.6,mirM,par,[cx,cy,z+2.4],96);g.rotation.x=Math.PI/2;
+   if(m.led){const rg=new THREE.Mesh(new THREE.TorusGeometry(R-1,.9,12,96),led);rg.position.set(cx,cy,z+.2);par.add(rg);glow(cx-R-22,cx+R+22,cy,z+.1,2*R+44,par);glow(cx-R-10,cx+R+10,cy,z+.15,2*R+20,par);const l=new THREE.RectAreaLight('#ffe2b0',2.4,R*1.8,R*1.8);l.position.set(cx,cy,z+2.6);l.lookAt(cx,cy-30,80);par.add(l)}
+   return}
+  if(st==='arch'){const r0=w/2,sh=(rr,ww,hh)=>{const S=new THREE.Shape();S.moveTo(-ww/2,0);S.lineTo(ww/2,0);S.lineTo(ww/2,hh-rr);S.absarc(0,hh-rr,rr,0,Math.PI,false);S.lineTo(-ww/2,0);return S};
+   const e1=new THREE.Mesh(new THREE.ExtrudeGeometry(sh(r0,w,h),{depth:2,bevelEnabled:false,curveSegments:48}),black);e1.position.set(cx,y0,z);e1.castShadow=true;par.add(e1);
+   const e2=new THREE.Mesh(new THREE.ExtrudeGeometry(sh(r0-2.2,w-4.4,h-2.2),{depth:.5,bevelEnabled:false,curveSegments:48}),mirM);e2.position.set(cx,y0+1.1,z+2);par.add(e2);return}
+  if(st==='led'){box(x0-.5,x1+.5,y0-.5,y1+.5,z,z+1.2,led,par,false);box(x0,x1,y0,y1,z+1.6,z+2.3,mirM,par);glow(x0-14,x1+14,cy,z+.2,h+28,par);
+   const l=new THREE.RectAreaLight('#ffe2b0',3,w+8,h+8);l.position.set(cx,cy,z+1);l.lookAt(cx,cy,-20);par.add(l);const l2=new THREE.RectAreaLight('#fff0d8',1.2,w,h);l2.position.set(cx,cy,z+3);l2.lookAt(cx,cy-30,80);par.add(l2);return}
+  const fm=st==='bulbs'?new THREE.MeshStandardMaterial({color:new THREE.Color(C2),roughness:.5}):gold,fw=st==='bulbs'?7:4;
+  box(x0,x1,y0,y1,z,z+2.6,fm,par);box(x0+fw,x1-fw,y0+fw,y1-fw,z+2.6,z+3.1,mirM,par);
+  if(st==='bulbs'){const bm=new THREE.MeshStandardMaterial({color:'#fff6df',emissive:'#ffdca0',emissiveIntensity:1.1,roughness:.2});const n=Math.max(3,Math.round(w/22)),k=Math.max(3,Math.round(h/22));const pts=[];
+   for(let i=0;i<n;i++)pts.push([x0+w*(i+.5)/n,y1-fw/2]);for(let i=1;i<k;i++){pts.push([x0+fw/2,y1-fw/2-(h-fw)*i/k]);pts.push([x1-fw/2,y1-fw/2-(h-fw)*i/k])}
+   pts.forEach(([bx,by])=>{const b=new THREE.Mesh(new THREE.SphereGeometry(2.3,16,12),bm);b.position.set(bx,by,z+4.2);par.add(b)});
+   const p=new THREE.PointLight('#ffd9a0',.7,220,2);p.position.set(cx,cy,z+25);par.add(p);glow(x0-10,x1+10,cy,z+.2,h+20,par)}};
+ const stool3d=(m,r,par)=>{const cx=m.x+m.w/2,zc=52,fm=fab(m.style==='pouf'?'#d4c3ab':(BED&&BED.accent)||'#b79a86',{rep:.05,noise:22,weave:1});
+  if(m.style==='pouf'){cyl(21,21,34,fm,par,[cx,17,zc],64);const tp=new THREE.Mesh(new THREE.SphereGeometry(21,64,24,0,Math.PI*2,0,Math.PI/2),fm);tp.scale.y=.28;tp.position.set(cx,34,zc);tp.castShadow=true;par.add(tp);const bt=new THREE.Mesh(new THREE.SphereGeometry(1.4,12,8),gold);bt.position.set(cx,39.6,zc);par.add(bt);cyl(21.4,21.4,1.4,gold,par,[cx,.7,zc],64);return}
+  rbox(44,9,42,4,fm,par,[cx,44.5,zc]);rbox(42,28,7,3.4,fm,par,[cx,63,zc+18],[-.12,0,0]);
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const l=cyl(.9,.7,40,gold,par,[cx+a*18,20,zc+b*16]);l.rotation.z=a*.06;l.rotation.x=-b*.06})};
+ const vanity3d=(m,r,par)=>{const x0=m.x,x1=m.x+m.w,y=r.y+r.h,d=r.d||45,w=x1-x0;box(x0,x1,y-2.6,y,0,d,front,par);
+  const glass=new THREE.MeshStandardMaterial({color:'#f3e6d0',roughness:.05,metalness:.1,transparent:true,opacity:.55}),amber=new THREE.MeshStandardMaterial({color:'#c98a3c',roughness:.08,transparent:true,opacity:.8});
+  const tr=cyl(13,13,1,gold,par,[x0+w*.24,y+.5,d*.55],48);
+  [[-5,0,amber,13],[4,-2,glass,10],[0,6,glass,8]].forEach(([dx,dz,mt,hh],i)=>{box(x0+w*.24+dx-2.6,x0+w*.24+dx+2.6,y+1,y+1+hh,d*.55+dz-2,d*.55+dz+2,mt,par);cyl(1.4,1.4,2.6,gold,par,[x0+w*.24+dx,y+2.3+hh,d*.55+dz],16)});
+  const jb=box(x1-w*.2-9,x1-w*.2+9,y,y+7,d*.5-6,d*.5+6,new THREE.MeshStandardMaterial({color:'#e9dccb',roughness:.5}),par);box(x1-w*.2-9.4,x1-w*.2+9.4,y+7,y+8,d*.5-6.4,d*.5+6.4,gold,par);
+  const vx=x1-w*.12,vz=d*.32;cyl(3.6,2.6,16,new THREE.MeshStandardMaterial({color:'#e8e2d8',roughness:.25}),par,[vx,y+8,vz],32);const fl=new THREE.MeshStandardMaterial({color:'#f2e4e0',roughness:.8});const st2=new THREE.MeshStandardMaterial({color:'#6e7d5a',roughness:.8});
+  for(let i=0;i<7;i++){const a=i*.9,rr=2+i%3;cyl(.25,.25,10+i%3*3,st2,par,[vx+Math.cos(a)*rr*.4,y+20+i%3,vz+Math.sin(a)*rr*.4],6);const f=new THREE.Mesh(new THREE.SphereGeometry(2.4+i%2,12,10),fl);f.position.set(vx+Math.cos(a)*rr,y+25+(i%3)*2.6,vz+Math.sin(a)*rr);par.add(f)}
+  cyl(2.6,2.6,10,new THREE.MeshStandardMaterial({color:'#2a2826',roughness:.4}),par,[x0+w*.5+14,y+5,d*.3],24);['#c9a77f','#1e1e1e','#d8b8a8'].forEach((c,i)=>cyl(.5,.35,12,new THREE.MeshStandardMaterial({color:c,roughness:.6}),par,[x0+w*.5+13+i*1.2,y+14,d*.3-.5+i*.5],8));};
  const special=(m,r,par)=>{
   if(m.type==='bed'){bed3d(m,r,par);return true}
+  if(m.type==='mirror'&&m.style){mirror3d(m,r,par);return true}
+  if(m.type==='stool'){stool3d(m,r,par);return true}
+  if(m.type==='board'&&r.vanity){vanity3d(m,r,par);return true}
   if(m.type==='headboard'){headboard3d(m,r,par);return true}
   if(m.type==='panel'&&m.style){panel3d(m,r,par);return true}
   if(m.type==='board'&&r.decor){shelf3d(m,r,par);return true}
