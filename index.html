@@ -1291,13 +1291,13 @@ const SETS=[
  {id:'i',t:'دار، ئاوێنەی کەوانەیی',color:8,k:'sh8_a_300',b:'s9_c',r:'C',w:120},
  {id:'j',t:'سپی، مێزی ١٠٠ سم',color:0,k:'sh8_d_300',b:'s9_d',m:'m10_e_100'},
 ];
-const VT={dbl:'ژن و مێرد',twin:'دوو قەرەوێڵەی جیا',one:'یەک نەفەری'},a=25,out=[];
+const VT={dbl:'ژن و مێرد',twin:'دوو قەرەوێڵەی جیا',one:'یەک نەفەری'},a=100,out=[];
 SETS.forEach((t,i)=>['dbl','twin','one'].forEach(v=>{const K=G(t.k),B=G(t.b+'_'+v),Wt=t.r?t.w:+t.m.split('_')[2],Mr=t.r?RT[t.r](Wt):G(t.m).rows,F=fit(B.rows);
  const KD={100:'١٠٠',120:'١٢٠',150:'١٥٠'}[Wt];
  out.push({kind:'nwstn',cust:'',room:'',W:400,H:270,D:'',color:t.color,gap:60,gapR:0,keep:1,id:'n11_'+t.id+'_'+v,name:'ژووری نوستن '+L[i]+' · '+t.t+' · '+VT[v],
-  notes:'کانتۆری جل و بەرگ و نوێن لەسەر دیواری ٣ مەتری چەپ، سیسەم لەسەر دیواری ٤ مەتری پشتەوە، مێز تەوالێت ('+KD+' سم) لەسەر دیواری ڕاست لە تەنیشت پەنجەرە. دەرگا لە لای چەپی دیواری پێشەوە.',
+  notes:'کانتۆری جل و بەرگ و نوێن لەسەر دیواری ٣ مەتری چەپ، سیسەم لەسەر دیواری ٤ مەتری پشتەوە، مێز تەوالێت ('+KD+' سم) لەسەر دیواری ڕاست لە تەنیشت پەنجەرە. دەرگا لە سوچی دیواری پێشەوەیە و بۆ ناوەوە دەکرێتەوە.',
   bed:{...B.bed,art:B.bed&&B.bed.art?[F.c-90,F.c+90]:0},rows:F.rows,side:{W:300,rows:K.rows},side2:{W:300,rows:place(Mr,a,Wt)},
-  doorAt:{wall:'front',u0:70,u1:160},winAt:{wall:'right',u0:165,u1:285},mezR:{u0:a,w:Wt}})}));
+  doorAt:{wall:'front',u0:305,u1:395},winAt:{wall:'right',u0:228,u1:295},mezR:{u0:a,w:Wt}})}));
 return out}
 const SAMPLES_ALL=[...buildSamples11(),...buildSamples10(),...buildSamples9(),...buildSamples8(),...buildSamples7(),...buildSamples6(),...buildSamples5(),...buildSamples4(),...buildSamples3(),...buildSamples(),...buildSamples2()];
 {const c={};SAMPLES_ALL.forEach(t=>{c[t.kind]=(c[t.kind]||0)+1;if(!t.keep)t.name=CAT[t.kind]+' '+c[t.kind]})}
