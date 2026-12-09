@@ -205,7 +205,7 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
    <div class="panel help"><h2>چۆن کار بکەم؟</h2>
     <ol><li>«کاری نوێ» دابگرە.</li><li>جۆری کار هەڵبژێرە.</li><li>پانی و بەرزی گشتی بنووسە.</li><li>بەشەکان دیاری بکە: دەرگا، شووشە، ڕەفە، چەکمەجە.</li><li>پێوانەی هەر بەشێک بەتاڵ بهێڵە یان بینووسە.</li><li>«پاشەکەوتکردن» دابگرە. کارەکە لە «کارەکانم» دەردەکەوێت.</li><li>«٥ هەنگاوەکە» دابگرە: ١ هەموو ژوورەکە، ٢ ڕووی پێشەوە، ٣ ناوەوە، ٤ ناوەوە · پێشنیار، ٥ دوای تەواوبوون.</li><li>بۆ «ژووری نوستنی تەواو» ٦ هەنگاو هەیە: هەموو ژوورەکە، پلانی ژوور، دیواری چەپ (کانتۆر)، دیواری پشتەوە (سیسەم)، دیواری ڕاست (مێز تەوالێت)، دوای تەواوبوون.</li><li>هەر وێنەیەک بە جیا دابگرە، یان «هەمووی لە یەک وێنەدا»، یان «هەمووی بە جیا (ZIP)».</li></ol>
    </div>
-   <div class="panel"><h2>نموونەی ژووری نوستنی تەواو</h2><p class="muted">٥ ژووری نوستنی ٣ × ٤ مەتر: کانتۆری جل و بەرگ و نوێن، سیسەمی ژن و مێرد، مێز تەوالێت.</p><a class="btn pri" href="zhuri-nwstn.pdf" target="_blank">کردنەوەی PDF</a></div>
+   <div class="panel"><h2>نموونەی ژووری نوستنی تەواو</h2><p class="muted">١٠ ژووری نوستنی ٣ × ٤ مەتر، هەریەکە بە ٣ جۆر قەرەوێڵە: کانتۆری جل و بەرگ و نوێن، سیسەمی ژن و مێرد، مێز تەوالێت.</p><a class="btn pri" href="zhuri-nwstn.pdf" target="_blank">کردنەوەی PDF</a></div>
    <div class="panel"><h2>وەڵامی کڕیار</h2><p class="muted">ڕێنمایی و دەقی ئامادە بۆ وەڵامدانەوەی کڕیار بۆ کەوانتەر، کانتۆری ژووری دواوە و ژووری نوستن.</p><a class="btn pri" href="rinmayi.pdf" target="_blank">کردنەوەی PDF</a></div>
    <div class="panel"><h2>دیزاینی ئازادی سێ‌ڕەهەندی</h2><p class="muted">پرۆگرامە کۆنەکە بۆ دانانی چەند پارچەیەک لە ناو ژوورێکدا. ئاڵۆزترە.</p><a class="btn" href="editor.html">کردنەوە</a></div>
   </div>
@@ -219,7 +219,7 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='kolaka.jobs.v2';
 const KIND={shusha:'کانتۆری شووشەدار',nwstn:'ژووری نوستنی تەواو',mez:'مێز تەوالێت',sisam:'سیسەم',jlnwen:'کانتۆری جل و بەرگ و نوێن',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستنی تەواو',kantor:'کانتۆر',ktebxana:'کتێبخانە',diwari:'کتێبخانەی دیواری',kawantar:'کەوانتەر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
-const TYPES={doors:'دەرگا',smoke:'دەرگای شووشەی دووکەڵی',glass:'دەرگای شووشە',open:'ڕەفەی کراوە',cubby:'ڕەفەی ناڕێک',drawers:'چەکمەجە',mirror:'ئاوێنە',space:'بۆشایی (ئامێر)',board:'ڕەفەی هەڵواسراو (تەختە)',panel:'پانێڵی پشت',bed:'قەرەوێڵە',empty:'بۆشایی دیوار',stove:'تەباخ',hob:'غاز (سەر کەوانتەر)',sink:'حەوز',hood:'ساحبە',fridge1:'سەلاجەی یەک دەرگا',fridge2:'سەلاجەی دوو دەرگا',fridge_sbs:'سەلاجەی دوو دەرگای تەنیشت یەک',fridge_built:'سەلاجەی ناوەکی'};
+const TYPES={rtable:'مێزی بازنەیی',doors:'دەرگا',smoke:'دەرگای شووشەی دووکەڵی',glass:'دەرگای شووشە',open:'ڕەفەی کراوە',cubby:'ڕەفەی ناڕێک',drawers:'چەکمەجە',mirror:'ئاوێنە',space:'بۆشایی (ئامێر)',board:'ڕەفەی هەڵواسراو (تەختە)',panel:'پانێڵی پشت',bed:'قەرەوێڵە',empty:'بۆشایی دیوار',stove:'تەباخ',hob:'غاز (سەر کەوانتەر)',sink:'حەوز',hood:'ساحبە',fridge1:'سەلاجەی یەک دەرگا',fridge2:'سەلاجەی دوو دەرگا',fridge_sbs:'سەلاجەی دوو دەرگای تەنیشت یەک',fridge_built:'سەلاجەی ناوەکی'};
 const INNER={'':'—',shelves:'ڕەفە',rod:'هەڵواسین',rod_drawers:'هەڵواسین + چەکمەجە',double_rod:'دوو هەڵواسین',bedding:'نوێن (دۆشەک، سەرین، بەتانی)',mattress:'دۆشەک',nwen:'نوێن',pillow_blanket:'سەرین و بەتانی'};
 const COLORS=[['سپی','#f4f2ec','#d9d4c8'],['کرێمی','#ece4d3','#9a6b47'],['ڕەساسی','#a9adb1','#6d7175'],['قاوەیی تاریک','#6e5856','#4a3b39'],['گوێز','#8a5a3b','#5d3b25'],['بەڕوو','#c9a57a','#8d6a45'],['ڕەش','#3a3c40','#222'],['دار (قاوەیی ڕووناک)','#8a6544','#6b4c32'],['دار (بەڕوو)','#b08a5e','#8d6a45'],['سپی و دار','#f2f0eb','#a07850'],['کرێمی و گوێز','#ebe5d8','#5b4334']];
 // active categories: add a kind here to bring it back
@@ -337,6 +337,9 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){
  const tx=(a,b,t,sz)=>{const f=Math.max(15,sz*1.45),bw=t.length*f*.62+14;return `<rect x="${a-bw/2}" y="${b-f*.78}" width="${bw}" height="${f*1.56}" rx="${f*.5}" fill="#fff" fill-opacity=".92" stroke="#b4532a" stroke-width="1.2"/><text x="${a}" y="${b}" font-size="${f}" font-weight="700" fill="#3b2a1e" text-anchor="middle" dominant-baseline="central">${t}</text>`};
  const g=2*s;
  if(m.type==='space'){o+=rect(x,y,w,h,'#f3f3f3')+`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#bbb"/><line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#bbb"/>`+tx(x+w/2,y+h/2,'ئامێر',11);return o}
+ if(m.type==='rtable'){const ah=Math.min(h*.24,18*s/1.6),lg=m.legs==='gold'?'#c9a44c':'#8a6544',n=m.n||1;let o=`<line x1="${x+w*.1}" y1="${y+ah}" x2="${x+w*.06}" y2="${y+h}" stroke="${lg}" stroke-width="3"/><line x1="${x+w*.9}" y1="${y+ah}" x2="${x+w*.94}" y2="${y+h}" stroke="${lg}" stroke-width="3"/>`;
+  o+=`<rect x="${x}" y="${y}" width="${w}" height="${ah}" rx="${ah*.5}" fill="${c1}" stroke="${INK}" stroke-width="1.2"/>`;for(let i=1;i<n;i++)o+=`<line x1="${x+w*i/n}" y1="${y+2}" x2="${x+w*i/n}" y2="${y+ah-2}" stroke="${INK}" stroke-width=".8"/>`;
+  for(let i=0;i<n;i++)o+=`<rect x="${x+w*(i+.5)/n-10}" y="${y+ah*.5-1.5}" width="20" height="3" rx="1.5" fill="#c9a44c"/>`;return o}
  if(m.type==='stool'){const sw=Math.min(w,45*s/1.6),sx=x+(w-sw)/2,sh=h;if(m.style==='pouf')return `<rect x="${sx+sw*.05}" y="${y+sh*.15}" width="${sw*.9}" height="${sh*.85}" rx="${sw*.2}" fill="#d9cbb7" stroke="${INK}" stroke-width="1.2"/><line x1="${sx+sw*.1}" y1="${y+sh*.35}" x2="${sx+sw*.9}" y2="${y+sh*.35}" stroke="#b9a991"/>`;
   return `<rect x="${sx+sw*.12}" y="${y}" width="${sw*.76}" height="${sh*.62}" rx="${sw*.12}" fill="#cdbfae" stroke="${INK}" stroke-width="1.2"/><rect x="${sx}" y="${y+sh*.55}" width="${sw}" height="${sh*.14}" rx="${sw*.06}" fill="#d8cbb9" stroke="${INK}" stroke-width="1.2"/><line x1="${sx+sw*.12}" y1="${y+sh*.69}" x2="${sx+sw*.06}" y2="${y+sh}" stroke="#8a6a3a" stroke-width="2.5"/><line x1="${sx+sw*.88}" y1="${y+sh*.69}" x2="${sx+sw*.94}" y2="${y+sh}" stroke="#8a6a3a" stroke-width="2.5"/>`}
  if(m.type==='mirror'&&m.style){const st=m.style,G='#d6e6ee',hl=`<line x1="${x+w*.28}" y1="${y+h*.2}" x2="${x+w*.48}" y2="${y+h*.1}" stroke="#fff" stroke-width="3"/>`;
@@ -1256,23 +1259,46 @@ const KD={100:'١٠٠',120:'١٢٠',150:'١٥٠'};const out=[];T.forEach(t=>[100
 return out}
 function buildSamples11(){
 const A=[...buildSamples8(),...buildSamples9(),...buildSamples10()],G=id=>JSON.parse(JSON.stringify(A.find(t=>t.id===id)));
-const E=p=>({w:'',type:'empty',p,n:1,inner:''});
-// bed wall: 400 minus the 60 cm wardrobe at the left corner -> trim 30 from each end
-const trim=rows=>rows.map(r=>{const m=r.modules.slice();if(m[0].type==='empty')m[0]={...m[0],p:Math.max(0,m[0].p-30)};const l=m.length-1;if(m[l].type==='empty')m[l]={...m[l],p:Math.max(0,m[l].p-30)};return {...r,modules:m.filter(x=>x.type!=='empty'||x.p>0)}});
+const HH=270,C=v=>v/HH,m=(type,p,x)=>({w:'',type,p,n:1,inner:'',...(x||{})}),E=p=>m('empty',p);
+// bed wall: 400 minus the 60 cm wardrobe corner = 340; centre the bed group in it
+const lead=r=>{let a=0;for(const x of r.modules){if(x.type!=='empty')break;a+=x.p}return a},tail=r=>{let a=0;for(const x of [...r.modules].reverse()){if(x.type!=='empty')break;a+=x.p}return a};
+const fit=rows=>{const tot=rows[0].modules.reduce((a,x)=>a+x.p,0),live=rows.filter(r=>r.modules.some(x=>x.type!=='empty'));
+ const a=Math.min(...live.map(lead)),b=Math.max(...live.map(r=>tot-tail(r))),na=(340-(b-a))/2;
+ return {c:60+na+(b-a)/2,rows:rows.map(r=>{if(!r.modules.some(x=>x.type!=='empty'))return {...r,modules:[E(340)]};const L=lead(r),T=tail(r),mid=r.modules.filter((x,i,arr)=>{let s0=0;for(let k=0;k<i;k++)s0+=arr[k].p;return s0>=L-.01&&s0+x.p<=tot-T+.01}),cw=tot-L-T,l=L-a+na,t=340-l-cw;
+  return {...r,modules:[...(l>.5?[E(l)]:[]),...mid,...(t>.5?[E(t)]:[])]}})}};
 // dressing-table wall (right, 300): table from u=a (front end) on
-const place=(rows,a,Wt)=>rows.map(r=>({...r,modules:[E(a),...r.modules,E(300-a-Wt)]}));
+const place=(rows,a,Wt)=>rows.map(r=>{const used=r.modules.reduce((q,x)=>q+x.p,0),ms=r.modules.slice();if(used>Wt+.5){/* trim trailing empty */const l=ms.length-1;if(ms[l].type==='empty')ms[l]={...ms[l],p:ms[l].p-(used-Wt)}}return {...r,modules:[E(a),...ms.filter(x=>x.type!=='empty'||x.p>.5),E(300-a-Wt)]}});
+// round dressing tables (new): half-oval top on slim legs, curved drawer
+const top=(Wt,d,o)=>({name:'تەختەی سەری مێز',yf:C(76),hf:C(2),d:d||40,modules:[m('board',Wt)],vanity:1,noTop:1,...(o||{})});
+const RT={
+ A:Wt=>{const D=Math.min(80,Wt-40),e=(Wt-D)/2;return [{name:'مێزی بازنەیی',yf:0,hf:C(76),d:48,modules:[m('rtable',Wt,{n:1,legs:'gold'})],dim:1},top(Wt),
+   {name:'ئاوێنە',yf:C(98),hf:C(D),d:3,modules:[E(e),m('mirror',D,{style:'round',led:1}),E(e)]},{name:'کورسی',yf:0,hf:C(46),d:40,modules:[E((Wt-45)/2),m('stool',45,{style:'pouf'}),E((Wt-45)/2)],stool:1}]},
+ B:Wt=>{const D=Math.min(90,Wt-30),e=(Wt-D)/2;return [{name:'مێزی بازنەیی',yf:0,hf:C(76),d:48,modules:[m('rtable',Wt,{n:2,legs:'wood'})],dim:1},top(Wt),
+   {name:'ئاوێنە',yf:C(92),hf:C(D),d:3,modules:[E(e),m('mirror',D,{style:'round'}),E(e)]},{name:'کورسی',yf:0,hf:C(46),d:40,modules:[E(20),m('stool',Wt-40,{style:'chair'}),E(20)],stool:1}]},
+ C:Wt=>{const mw=Math.round(Wt*.55/5)*5,e=(Wt-mw)/2;return [{name:'مێزی بازنەیی',yf:0,hf:C(76),d:48,modules:[m('rtable',Wt,{n:1,legs:'gold'})],dim:1},top(Wt),
+   {name:'ئاوێنە',yf:C(86),hf:C(110),d:3,modules:[E(e),m('mirror',mw,{style:'arch'}),E(e)]},{name:'کورسی',yf:0,hf:C(46),d:40,modules:[E((Wt-45)/2),m('stool',45,{style:'pouf'}),E((Wt-45)/2)],stool:1}]},
+};
+const L=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
 const SETS=[
- {id:'a',name:'ژووری نوستن أ · کرێمی، کلاسیک',color:1,k:'sh8_a_300',b:'s9_a_dbl',m:'m10_a_120'},
- {id:'b',name:'ژووری نوستن ب · کرێمی و گوێز، هۆلیوود',color:10,k:'sh8_e_300',b:'s9_e_dbl',m:'m10_e_120'},
- {id:'c',name:'ژووری نوستن ج · سپی، شووشەی دووکەڵی و LED',color:0,k:'sh8_b_300',b:'s9_c_dbl',m:'m10_b_120'},
- {id:'d',name:'ژووری نوستن د · بەڕوو، ئاوێنەی بازنەیی',color:5,k:'sh8_c_300',b:'s9_d_dbl',m:'m10_c_120'},
- {id:'e',name:'ژووری نوستن هـ · سپی و دار، پانێڵی شریتی',color:9,k:'sh8_d_300',b:'s9_b_dbl',m:'m10_d_120'},
+ {id:'a',t:'کرێمی، کلاسیک',color:1,k:'sh8_a_300',b:'s9_a',m:'m10_a_120'},
+ {id:'b',t:'کرێمی و گوێز، هۆلیوود',color:10,k:'sh8_e_300',b:'s9_e',m:'m10_e_120'},
+ {id:'c',t:'سپی، شووشەی دووکەڵی',color:0,k:'sh8_b_300',b:'s9_c',m:'m10_b_120'},
+ {id:'d',t:'بەڕوو، ئاوێنەی بازنەیی',color:5,k:'sh8_c_300',b:'s9_d',m:'m10_c_120'},
+ {id:'e',t:'سپی و دار، پانێڵی شریتی',color:9,k:'sh8_d_300',b:'s9_b',m:'m10_d_120'},
+ {id:'f',t:'ڕەساسی، مێزی بازنەیی',color:2,k:'sh8_b_300',b:'s9_b',r:'A',w:120},
+ {id:'g',t:'قاوەیی تاریک، مێزی بازنەیی',color:3,k:'sh8_e_300',b:'s9_a',r:'B',w:120},
+ {id:'h',t:'گوێز، مێزی هەڵواسراو',color:4,k:'sh8_c_300',b:'s9_e',m:'m10_b_120'},
+ {id:'i',t:'دار، ئاوێنەی کەوانەیی',color:8,k:'sh8_a_300',b:'s9_c',r:'C',w:120},
+ {id:'j',t:'سپی، مێزی ١٠٠ سم',color:0,k:'sh8_d_300',b:'s9_d',m:'m10_e_100'},
 ];
-return SETS.map(t=>{const K=G(t.k),B=G(t.b),M=G(t.m),Wt=120,a=25;
- return {kind:'nwstn',cust:'',room:'',W:400,H:270,D:'',color:t.color,gap:60,gapR:0,keep:1,id:'n11_'+t.id,name:t.name,
-  notes:'کانتۆری جل و بەرگ و نوێن لەسەر دیواری ٣ مەتری چەپ، سیسەمی ژن و مێرد لەسەر دیواری ٤ مەتری پشتەوە، مێز تەوالێت (١٢٠ سم) لەسەر دیواری ڕاست لە تەنیشت پەنجەرە. دەرگا لەسەر دیواری پێشەوە.',
-  bed:{...B.bed,art:B.bed.art?[140,320]:0},rows:trim(B.rows),side:{W:300,rows:K.rows},side2:{W:300,rows:place(M.rows,a,Wt)},
-  doorAt:{wall:'front',u0:150,u1:240},winAt:{wall:'right',u0:165,u1:285},mezR:{u0:a,w:Wt}}})}
+const VT={dbl:'ژن و مێرد',twin:'دوو قەرەوێڵەی جیا',one:'یەک نەفەری'},a=25,out=[];
+SETS.forEach((t,i)=>['dbl','twin','one'].forEach(v=>{const K=G(t.k),B=G(t.b+'_'+v),Wt=t.r?t.w:+t.m.split('_')[2],Mr=t.r?RT[t.r](Wt):G(t.m).rows,F=fit(B.rows);
+ const KD={100:'١٠٠',120:'١٢٠',150:'١٥٠'}[Wt];
+ out.push({kind:'nwstn',cust:'',room:'',W:400,H:270,D:'',color:t.color,gap:60,gapR:0,keep:1,id:'n11_'+t.id+'_'+v,name:'ژووری نوستن '+L[i]+' · '+t.t+' · '+VT[v],
+  notes:'کانتۆری جل و بەرگ و نوێن لەسەر دیواری ٣ مەتری چەپ، سیسەم لەسەر دیواری ٤ مەتری پشتەوە، مێز تەوالێت ('+KD+' سم) لەسەر دیواری ڕاست لە تەنیشت پەنجەرە. دەرگا لە لای چەپی دیواری پێشەوە.',
+  bed:{...B.bed,art:B.bed&&B.bed.art?[F.c-90,F.c+90]:0},rows:F.rows,side:{W:300,rows:K.rows},side2:{W:300,rows:place(Mr,a,Wt)},
+  doorAt:{wall:'front',u0:70,u1:160},winAt:{wall:'right',u0:165,u1:285},mezR:{u0:a,w:Wt}})}));
+return out}
 const SAMPLES_ALL=[...buildSamples11(),...buildSamples10(),...buildSamples9(),...buildSamples8(),...buildSamples7(),...buildSamples6(),...buildSamples5(),...buildSamples4(),...buildSamples3(),...buildSamples(),...buildSamples2()];
 {const c={};SAMPLES_ALL.forEach(t=>{c[t.kind]=(c[t.kind]||0)+1;if(!t.keep)t.name=CAT[t.kind]+' '+c[t.kind]})}
 
@@ -1465,7 +1491,7 @@ $$('header .tab').forEach(t=>t.onclick=()=>{if(t.dataset.p==='edit'&&!$('#p-edit
 $('#bigX').onclick=()=>$('#big').close();$('#pickX').onclick=()=>$('#pick').close();
 
 $$('#kinds button').forEach(b=>{if(!ON.includes(b.dataset.k))b.hidden=true});J=blank();
-window.__k={drawSpec,SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segsOf,realCanvas};renderJobs();fillForm();
+window.__k={draw,drawSpec,SAMPLES_ALL,openings,drawRoom,drawPlan,drawIso,drawFront,layout,segsOf,realCanvas};renderJobs();fillForm();
 (async()=>{try{const c=window.claude;if(c&&c.use){DL=await c.use('downloads').catch(()=>null)}}catch(e){}})();
 })();
 </script>
