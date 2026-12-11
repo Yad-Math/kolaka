@@ -266,6 +266,11 @@ function build(J,opt){
     if(m.type==='bed'){const hb=fy0+fh*.55;box(x0,x1,fy0,hb,0,d,front,par);box(x0+3,x1-3,hb,fy1,4,d-3,soft,par);const pw=(x1-x0-12)/2;[0,1].forEach(i=>box(x0+5+i*(pw+2),x0+5+i*(pw+2)+pw,fy1,fy1+14,6,32,pillow,par));box(x0+2,x1-2,hb+2,fy1+1,d*.45,d-2,throwM,par);return}
     if(m.type==='mirror'){box(x0,x1,fy0,fy1,d-1.8,d,front,par);box(x0+(x1-x0)*.12,x1-(x1-x0)*.12,fy0+fh*.3,fy1-fh*.06,d,d+.6,mirrorM,par);return}
     if(/^fridge/.test(m.type)||m.type==='stove'||m.type==='hood'||m.type==='hob'||m.type==='sink'){
+     // what sits on the worktop: a steel sink with a tap, or a black glass hob with 4 burners
+     if(r.counter&&m.type==='sink'){const cx=(x0+x1)/2,bw=Math.min(x1-x0-12,62),zc=d*.5;box(cx-bw/2,cx+bw/2,y1,y1+.4,zc-21,zc+21,steel,par);box(cx-bw/2+3,cx+bw/2-3,y1+.4,y1+.5,zc-18,zc+18,black,par);
+      const tp=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.6,26,16),steel);tp.position.set(cx,y1+13,zc-25);par.add(tp);const sp=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,16,12),steel);sp.rotation.x=Math.PI/2;sp.position.set(cx,y1+25,zc-18);par.add(sp)}
+     if(r.counter&&(m.type==='stove'||m.type==='hob')){const cx=(x0+x1)/2,hw=Math.min(x1-x0-6,58),zc=d*.5;box(cx-hw/2,cx+hw/2,y1,y1+.6,zc-25,zc+25,glassDark,par);
+      [[-1,-1,9],[1,-1,7],[-1,1,7],[1,1,9]].forEach(([i,k,rr])=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(rr,.6,8,32),steel);ring.rotation.x=Math.PI/2;ring.position.set(cx+i*hw*.24,y1+.9,zc+k*11);par.add(ring)})}
      if(m.type==='hob'||m.type==='sink'){const n=2;for(let i=0;i<n;i++){const a=fy0+fh*i/n+.2,b=fy0+fh*(i+1)/n-.2;box(x0+.2,x1-.2,a,b,d-1.8,d,front,par)}return}
      box(x0+.5,x1-.5,fy0,fy1,m.type==='hood'?d*.3:2,d,steel,par);if(m.type==='stove')box(x0+(x1-x0)*.1,x1-(x1-x0)*.1,fy0+fh*.25,fy0+fh*.75,d,d+.3,glassDark,par);return}
     if(m.type==='drawers'){const n=m.n||3;for(let i=0;i<n;i++){const a=fy0+fh*i/n+.2,b=fy0+fh*(i+1)/n-.2;if(LIVE){outerDrawer(x0,x1,a,b,d,par,uid);continue}box(x0+.2,x1-.2,a,b,d-1.8,d,front,par);box((x0+x1)/2-12,(x0+x1)/2+12,b-2.2,b-1.4,d,d+1.2,black,par)}return}

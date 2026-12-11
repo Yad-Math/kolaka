@@ -344,6 +344,8 @@ const dimRows=rows=>{const f=rows.filter(r=>r.dim);return f.length?f:rows};
 
 /* ---------- SVG drawing ---------- */
 const INK='#2b2b2b', DIM='#c8551b';
+// a title's font size that keeps it inside the picture (after translation)
+const fitFs=(t,max,fs)=>{const s=(window.asankarTr||(x=>x))(t);return Math.max(11,Math.min(fs,Math.floor(max/(s.length*.56))))};
 function svgWrap(w,h,body){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="Noto Naskh Arabic, Tahoma, sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>`}
 function label(x,y,v,sz,rot){ // value or an empty box to fill in by hand
  const t=rot?` transform="rotate(-90 ${x} ${y})"`:'';
@@ -729,7 +731,7 @@ function drawPlan(j){
  if(j.side2){const S=layout({...j,W:j.side2.W,rows:j.side2.rows,gap:0,gapR:0});order(S.rows).filter(r=>!skip(r)).forEach(r=>segsOf(r).forEach(g=>{const bed=g.mods.every(m=>m.type==='bed');o+=box(Wr-r.d,Lw-g.x1,r.d,g.x1-g.x0,'',bed?'#f4f1ea':shade(c[1],1.04),false);if((g.x1-g.x0)*s>50)o+=`<text x="${X(Wr-r.d/2)}" y="${Z(Lw-(g.x0+g.x1)/2)}" font-size="11" text-anchor="middle" dominant-baseline="central" transform="rotate(90 ${X(Wr-r.d/2)} ${Z(Lw-(g.x0+g.x1)/2)})">${esc(bed?'قەرەوێڵە':r.name)}</text>`}))}
  o+=dimH(X(0),X(Wr),Z(Lw)+48,L.givenW?fa(L.givenW):'',16);
  o+=dimV(X(0)-40,Z(0),Z(Lw),j.side&&num(j.side.W)?fa(num(j.side.W)):j.roomD?fa(j.roomD):'',16);
- o+=`<text x="${VW/2}" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))} · پلانی ژوور</text>`;
+ o+=`<text x="${VW/2}" y="34" font-size="${fitFs(title(j)+' · پلانی ژوور',VW-40,22)}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))} · پلانی ژوور</text>`;
  return svgWrap(VW,VH,o);
 }
 
@@ -877,7 +879,7 @@ function drawRoom(j){
   o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${p1[0]+ox*.25}" y2="${p1[1]+oy*.25}" stroke="${DIM}" stroke-width=".7" stroke-dasharray="3 3"/><line x1="${c0[0]}" y1="${c0[1]}" x2="${p2[0]+ox*.25}" y2="${p2[1]+oy*.25}" stroke="${DIM}" stroke-width=".7" stroke-dasharray="3 3"/>`;
   o+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${DIM}" stroke-width="1.3"/>`+tk(p1)+tk(p2);
   const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;o+=`<rect x="${mx-22}" y="${my-12}" width="44" height="24" fill="#fff"/>`+label(mx,my,fa(S.Lw),17)}
- o+=`<text x="${VW/2}" y="40" font-size="26" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))} · هەموو ژوورەکە</text>`;
+ o+=`<text x="${VW/2}" y="40" font-size="${fitFs(title(j)+' · هەموو ژوورەکە',VW-40,26)}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(title(j))} · هەموو ژوورەکە</text>`;
  return svgWrap(VW,VH,o);
 }
 
