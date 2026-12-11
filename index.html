@@ -1293,7 +1293,7 @@ const RT={
  C:Wt=>{const mw=Math.round(Wt*.55/5)*5,e=(Wt-mw)/2;return [{name:'مێزی بازنەیی',yf:0,hf:C(76),d:48,modules:[m('rtable',Wt,{n:1,legs:'gold'})],dim:1},top(Wt),
    {name:'ئاوێنە',yf:C(86),hf:C(110),d:3,modules:[E(e),m('mirror',mw,{style:'arch'}),E(e)]},{name:'کورسی',yf:0,hf:C(46),d:40,modules:[E((Wt-45)/2),m('stool',45,{style:'pouf'}),E((Wt-45)/2)],stool:1}]},
 };
-const L=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+const L=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣'];
 const SETS=[
  {id:'a',t:'کرێمی، کلاسیک',color:1,k:'sh8_a_300',b:'s9_a',m:'m10_a_120'},
  {id:'b',t:'کرێمی و گوێز، هۆلیوود',color:10,k:'sh8_e_300',b:'s9_e',m:'m10_e_120'},
@@ -1305,6 +1305,9 @@ const SETS=[
  {id:'h',t:'گوێز، مێزی هەڵواسراو',color:4,k:'sh8_c_300',b:'s9_e',m:'m10_b_120'},
  {id:'i',t:'دار، ئاوێنەی کەوانەیی',color:8,k:'sh8_a_300',b:'s9_c',r:'C',w:120},
  {id:'j',t:'سپی، مێزی ١٠٠ سم',color:0,k:'sh8_d_300',b:'s9_d',m:'m10_e_100'},
+ {id:'k',t:'سپی، سیسەم بە چەکمەجەی پێشەوە',color:0,k:'sh8_a_300',b:'s9_f',m:'m10_b_120'},
+ {id:'l',t:'گوێز، سیسەم بە چەکمەجەی پێشەوە و لاکان',color:4,k:'sh8_c_300',b:'s9_g',r:'B',w:120},
+ {id:'m',t:'کرێمی، سیسەمی هەڵگری',color:1,k:'sh8_e_300',b:'s9_h',m:'m10_a_120'},
 ];
 const VT={dbl:'ژن و مێرد',twin:'دوو قەرەوێڵەی جیا',one:'یەک نەفەری'},a=100,out=[];
 SETS.forEach((t,i)=>['dbl','twin','one'].forEach(v=>{const K=G(t.k),B=G(t.b+'_'+v),Wt=t.r?t.w:+t.m.split('_')[2],Mr=t.r?RT[t.r](Wt):G(t.m).rows,F=fit(B.rows);
