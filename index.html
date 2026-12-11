@@ -10,8 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="کۆڵەکە">
-<title>کۆڵەکە، کارگەی دارتاشی</title>
+<meta name="apple-mobile-web-app-title" content="ئاسانکار">
+<title>ئاسانکار · Asankar Company</title>
+<script src="i18n.js"></script>
 <meta name="claude:search" content="Kurdish carpentry workshop design tool: a list of the workshop's jobs (wardrobes, bookcases, kitchen cabinets) and a simple form that draws a 3D view, a front elevation with dimension lines and the wardrobe interior, with blank spaces for measurements.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15181c);--card:light-dark(#fff,#1f2329);--ink:light-dark(#1b1d20,#eceff2);--mute:light-dark(#646a72,#9aa3ad);--line:light-dark(#ddd8ce,#343a42);--soft:light-dark(#f7f5f0,#262b32);--acc:#c8551b;--acc2:light-dark(#fbe9df,#3a2418)}
@@ -97,6 +98,20 @@ dialog::backdrop{background:#0008}
 @font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-serif!important}
 
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.logo{width:44px;height:44px;flex:none;border-radius:50%;box-shadow:0 1px 4px #0003}
+header h1{flex:0 1 auto!important;line-height:1.15}
+header h1 b{display:block;font-size:22px}
+header h1 small{display:block;font-size:12px;font-weight:400;color:var(--mute);direction:ltr;text-align:start;letter-spacing:.3px}
+.ig{display:inline-flex;width:34px;height:34px;flex:none;border-radius:9px;margin-inline-start:auto}
+.ig svg{width:100%;height:100%}
+.langs{display:flex;gap:4px;flex:none}
+.langs button{border:2px solid transparent;background:none;padding:1px;border-radius:6px;cursor:pointer;line-height:0;opacity:.6}
+.langs button[aria-pressed=true]{border-color:var(--acc);opacity:1}
+.langs svg{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px #0002}
+@media(max-width:640px){.brand{flex:1 1 100%}}
+html[dir=ltr] .drawing svg,html[dir=ltr] .sc svg,html[dir=ltr] .job svg,html[dir=ltr] #pickB svg,html[dir=ltr] #zv svg{direction:rtl}
+html[dir=ltr] svg text{unicode-bidi:plaintext}
 #zv{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;touch-action:none;overflow:hidden}
 #zv::backdrop{background:#fff}
 #zv .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-origin:0 0;will-change:transform}
@@ -110,7 +125,16 @@ body,button,input,select,textarea{font-family:'Noto Naskh Arabic',Tahoma,sans-se
 </head>
 <body>
 <header>
- <h1><b>کۆڵەکە</b> · کارگەی دارتاشی</h1>
+ <div class="brand">
+  <img class="logo" src="icons/logo-96.png" alt="" width="44" height="44">
+  <h1><b>ئاسانکار</b><small>Asankar Company</small></h1>
+  <a class="ig" href="https://www.instagram.com/asankar.company" target="_blank" rel="noopener" title="Instagram · asankar.company" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg></a>
+  <div class="langs" role="group" aria-label="Language">
+   <button data-l="ku" title="کوردی"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#278e43"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#ed2024"/><g transform="translate(15 10)" fill="#febd11"><circle r="2.3"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(0.00)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(17.14)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(34.29)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(51.43)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(68.57)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(85.71)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(102.86)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(120.00)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(137.14)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(154.29)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(171.43)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(188.57)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(205.71)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(222.86)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(240.00)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(257.14)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(274.29)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(291.43)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(308.57)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(325.71)"/><path d="M0-4.2L.55-2.3H-.55z" transform="rotate(342.86)"/></g></svg></button>
+   <button data-l="ar" title="العربية"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#000"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#ce1126"/><text x="15" y="11.6" font-size="4.6" font-weight="700" fill="#007a3d" text-anchor="middle" style="direction:rtl;font-family:Tahoma,sans-serif">الله أكبر</text></svg></button>
+   <button data-l="en" title="English"><svg viewBox="0 0 60 40"><clipPath id="ukc"><path d="M0 0v40h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0 0v40h60V0z" fill="#012169"/><path d="M0 0l60 40m0-40L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40m0-40L0 40" clip-path="url(#ukt)" stroke="#c8102e" stroke-width="5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></g></svg></button>
+  </div>
+ </div>
  <nav role="tablist">
   <button class="tab" role="tab" data-p="jobs" aria-selected="true">کارەکانم</button>
   <button class="tab" role="tab" data-p="samples" aria-selected="false">نموونەکان</button>
@@ -1445,7 +1469,7 @@ async function sheetCanvas(j){STEPS=stepsOf(j);const W=4000,H=2800,cv=document.c
   if(!im){g.fillStyle='#8a7f72';g.textAlign='center';g.font='36px Tahoma,sans-serif';g.fillText('—',bx+bw/2,by+bh/2);g.textAlign='right';continue}
   if(v==='real'){const k=Math.max(bw/im.width,bh/im.height),sw=bw/k,sh=bh/k;g.save();g.beginPath();g.roundRect(bx,by,bw,bh,20);g.clip();g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,bx,by,bw,bh);g.restore()}
   else{const k=Math.min(bw/im.width,bh/im.height),dw=im.width*k,dh=im.height*k;g.drawImage(im,bx+(bw-dw)/2,by+(bh-dh)/2,dw,dh)}}
- g.textAlign='left';g.fillStyle='#9a8a7a';g.font='34px "Noto Naskh Arabic",Tahoma,sans-serif';g.fillText('کۆڵەکە · کارگەی دارتاشی',70,H-30);return cv}
+ g.textAlign='left';g.fillStyle='#9a8a7a';g.font='34px "Noto Naskh Arabic",Tahoma,sans-serif';g.fillText('ئاسانکار · Asankar Company',70,H-30);return cv}
 // tiny ZIP (stored, no compression)
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
@@ -1506,6 +1530,7 @@ function renderSamples(){
 }
 /* ---------- navigation ---------- */
 function go(p){$$('header .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));$$('.page').forEach(s=>s.hidden=s.id!=='p-'+p);if(p==='edit')redraw();if(p==='samples')renderSamples();scrollTo(0,0)}
+$$('.langs button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===(window.ASANKAR_LANG||'ku'));b.onclick=()=>window.asankarSetLang&&asankarSetLang(b.dataset.l)});
 $$('header .tab').forEach(t=>t.onclick=()=>{if(t.dataset.p==='edit'&&!$('#p-edit').hidden)return;go(t.dataset.p)});
 $('#bigX').onclick=()=>$('#big').close();$('#pickX').onclick=()=>$('#pick').close();
 
