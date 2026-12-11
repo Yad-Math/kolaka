@@ -84,6 +84,7 @@ dialog::backdrop{background:#0008}
 .sc .sh{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:700}
 .sc .sh i{font-style:normal;background:var(--acc);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
 .sc .sh .btn{margin-inline-start:auto}
+.sc .sh [data-o3]+.btn{margin-inline-start:0}
 .sc .sb{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:4px}
 .sc .sb svg,.sc .sb img{width:100%;height:100%;object-fit:contain}
 .sc .sb img.real{object-fit:cover;border-radius:8px}
@@ -1394,7 +1395,7 @@ let threeP=null;
 function loadThree(){if(threeP)return threeP;const add=src=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
  threeP=add('three.min.js').then(()=>add('RoomEnvironment.js')).then(()=>add('RectAreaLightUniformsLib.js')).then(()=>add('render3d.js'));return threeP}
 const WOODC=[3,4,5,7,8];
-async function realCanvas(j,w,h,x){await loadThree();const rj=roomJob(j),L=layout(rj),ops=openings(rj);
+function realArgs(j,w,h){const rj=roomJob(j),L=layout(rj),ops=openings(rj);
  const sl=rj.side?layout(sideJob(rj)):null,s2=rj.side2?layout({...rj,W:rj.side2.W,rows:rj.side2.rows,gap:0,gapR:0}):null,c=COLORS[rj.color]||COLORS[0];
  const beds=[L,sl,s2].some(x=>x&&x.rows.some(r=>r.mods.some(m=>m.type==='bed')));
  const data={W:L.W,H:L.H,rows:L.rows,side:sl&&{W:sl.W,rows:sl.rows},side2:s2&&{W:s2.W,rows:s2.rows},ops,c1:c[1],c2:c[2],wood:WOODC.includes(+rj.color),bed:rj.bed||null,mez:rj.mez||null};
@@ -1402,6 +1403,10 @@ async function realCanvas(j,w,h,x){await loadThree();const rj=roomJob(j),L=layou
  if(beds&&!sl&&!s2){const bm=L.rows.flatMap(r=>r.mods.filter(m=>m.type==='bed')),bx0=Math.min(...bm.map(m=>m.x)),bx1=Math.max(...bm.map(m=>m.x+m.w)),bc=(bx0+bx1)/2;opt.cam=[bc+120,138,470];opt.look=[bc-8,72,70];opt.fov=48;opt.noRug=true;opt.bedRug=[bx0-55,bx1+55];opt.noPlant=false;opt.plantX=Math.max(25,bx0-95);opt.exp=.8;opt.bedroom=1}
  if(rj.kind==='nwstn'){opt.bedroom=1;opt.winR=1;opt.winZ=ops.Lw-rj.winAt.u1;opt.winW=rj.winAt.u1-rj.winAt.u0;opt.cam=[205,172,575];opt.look=[205,92,110];opt.fov=56;opt.exp=.85;opt.noPlant=true;opt.bedRug=[85,375]}
  if(rj.kind==='mez'&&rj.mez){const tc=(rj.gap||0)+rj.mez.w/2;opt.cam=[tc+85,148,370];opt.look=[tc+4,98,30];opt.fov=50;opt.noRug=true;opt.noPlant=true;opt.exp=.85;opt.bedroom=1;opt.mezRug=[tc,rj.mez.w]}
+ return {data,opt,L,ops}}
+// interactive 3D: doors and drawers open with a tap (open3d.html)
+function open3d(j){try{const {data,opt}=realArgs(j,1200,800);localStorage.setItem('kolaka.open3d',JSON.stringify({name:title(j),data,opt}));location.href='open3d.html'}catch(e){toast('نەکرایەوە')}}
+async function realCanvas(j,w,h,x){await loadThree();const {data,opt,L,ops}=realArgs(j,w,h);
  if(x){if(x.camFrom)x.path=x.camFrom(opt,L,ops);Object.assign(opt,x)}const cv=window.kolakaReal(data,opt);
  // soft vignette
  const g=cv.getContext('2d'),gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.45,w/2,h/2,Math.hypot(w,h)*.6);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=gr;g.fillRect(0,0,w,h);return cv}
@@ -1450,12 +1455,13 @@ $('#pngBtn').onclick=()=>downloadStep(J,view).catch(e=>toast('هەڵە: '+e));
 $('#allBtn').onclick=()=>openSheet(J);
 /* the four-step sheet */
 function openSheet(t,canUse){STEPS=stepsOf(t);$('#bigT').textContent=title(t);
- const b=$('#bigB');b.innerHTML=`<div class="sheetbar"><b>دابەزاندن:</b><button class="btn pri" data-d="sheet">هەمووی لە یەک وێنەدا</button><button class="btn" data-d="zip">هەمووی بە جیا (ZIP)</button>${canUse?'<span style="flex:1"></span><button class="btn" data-d="use">بەکارهێنان و گۆڕین</button>':''}</div>
- <div class="sheet">${STEPS.map(([v,tt],i)=>`<div class="sc"><div class="sh"><i>${'١٢٣٤٥٦'[i]}</i>${tt}<button class="btn sm" data-s="${v}">داگرتن</button></div><div class="sb" id="sb-${v}">${v==='real'?'<span class="real-wait">وێنەی ڕاستەقینە دروست دەکرێت…</span>':draw(t,v)}</div></div>`).join('')}</div>`;
+ const b=$('#bigB');b.innerHTML=`<div class="sheetbar"><b>دابەزاندن:</b><button class="btn pri" data-d="sheet">هەمووی لە یەک وێنەدا</button><button class="btn" data-d="zip">هەمووی بە جیا (ZIP)</button><button class="btn pri" data-o3>🚪 کردنەوەی دەرگاکان (سێ‌ڕەهەندی)</button>${canUse?'<span style="flex:1"></span><button class="btn" data-d="use">بەکارهێنان و گۆڕین</button>':''}</div>
+ <div class="sheet">${STEPS.map(([v,tt],i)=>`<div class="sc"><div class="sh"><i>${'١٢٣٤٥٦'[i]}</i>${tt}${v==='real'?'<button class="btn sm pri" data-o3>🚪 بیکەرەوە</button>':''}<button class="btn sm" data-s="${v}">داگرتن</button></div><div class="sb" id="sb-${v}">${v==='real'?'<span class="real-wait">وێنەی ڕاستەقینە دروست دەکرێت…</span>':draw(t,v)}</div></div>`).join('')}</div>`;
  b.querySelector('[data-d=sheet]').onclick=()=>downloadSheet(t).catch(e=>toast('هەڵە: '+e));
  b.querySelector('[data-d=zip]').onclick=()=>downloadZip(t).catch(e=>toast('هەڵە: '+e));
  if(canUse)b.querySelector('[data-d=use]').onclick=()=>{$('#big').close();J=structuredClone(t);J.src=t.id;J.id=Date.now().toString(36);J.name=t.keep?t.name:'';fillForm();go('edit')};
  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>downloadStep(t,x.dataset.s).catch(e=>toast('هەڵە: '+e)));
+ b.querySelectorAll('[data-o3]').forEach(o=>o.onclick=()=>open3d(t));
  $('#big').showModal();
  setTimeout(()=>realImage(t,1200,800).then(cv=>{const el=$('#sb-real');if(el)el.innerHTML=`<img class="real" src="${cv.toDataURL('image/jpeg',.9)}" alt="دوای تەواوبوون">`}).catch(e=>{const el=$('#sb-real');if(el)el.innerHTML='<span class="real-wait" style="padding:20px;text-align:center">'+(e&&e.custom?REALMSG:'وێنەکە نەکرایەوە.')+'</span>'}),50)}
 
