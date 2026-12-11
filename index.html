@@ -347,11 +347,15 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){
   return o}
  if(m.type==='bed'&&inside&&!m._s){const b=moduleFront({...m,_s:1},x,y,w,h,c1,c2,false,s),by=y+h*.45,bh=h*.55,T=(xx,yy,t)=>`<rect x="${xx-t.length*4.6-8}" y="${yy-12}" width="${t.length*9.2+16}" height="24" rx="12" fill="#fff" fill-opacity=".92" stroke="#b4532a" stroke-width="1.2"/><text x="${xx}" y="${yy}" font-size="15" font-weight="700" fill="#3b2a1e" text-anchor="middle" dominant-baseline="central">${t}</text>`;
   let o=b+T(x+w/2,y+h*.32,'دۆشەک '+Math.round(m.w/10)*10+'×200');
-  if(m.store==='drawers'){o+=`<rect x="${x+6}" y="${by+bh*.2}" width="${w/2-9}" height="${bh*.6}" fill="${shade(c1,1.06)}" stroke="${INK}" stroke-dasharray="5 3"/><rect x="${x+w/2+3}" y="${by+bh*.2}" width="${w/2-9}" height="${bh*.6}" fill="${shade(c1,1.06)}" stroke="${INK}" stroke-dasharray="5 3"/>`+T(x+w/2,by+bh*.5,'چەکمەجەی ژێر قەرەوێڵە')}
+  if(m.store==='drawers'){const sw=Math.max(10,w*.1),L=m.side!==1,Rr=m.side!==-1; // side drawers: hidden from the front, shown dashed at the sides
+   if(L)o+=`<rect x="${x+3}" y="${by+bh*.2}" width="${sw}" height="${bh*.6}" fill="${shade(c1,1.06)}" stroke="${INK}" stroke-dasharray="5 3"/>`;if(Rr)o+=`<rect x="${x+w-3-sw}" y="${by+bh*.2}" width="${sw}" height="${bh*.6}" fill="${shade(c1,1.06)}" stroke="${INK}" stroke-dasharray="5 3"/>`;
+   o+=T(x+w/2,by+bh*(m.front?.3:.5),m.side?'چەکمەجەی لای دەرەوە':'چەکمەجەی هەردوو لا');if(m.front)o+=T(x+w/2,by+bh*.78,'+ چەکمەجەی پێشەوە')}
+  else if(m.store==='front')o+=T(x+w/2,by+bh*.55,'چەکمەجەی پێشەوە');
   else if(m.store==='lift'){o+=`<path d="M${x+4} ${by+4} L${x+w-4} ${by-14}" stroke="#b4532a" stroke-width="2" stroke-dasharray="6 4"/>`+T(x+w/2,by+bh*.55,'هەڵگری ژێر قەرەوێڵە')}
   else o+=T(x+w/2,by+bh*.55,'ساکار، لەسەر پێ');
   return o}
- if(m.type==='bed'){return `<rect x="${x}" y="${y+h*.45}" width="${w}" height="${h*.55}" fill="${c1}" stroke="${INK}"/><rect x="${x+4}" y="${y+h*.2}" width="${w-8}" height="${h*.27}" rx="6" fill="#f4f1ea" stroke="${INK}"/><rect x="${x+w*.06}" y="${y}" width="${w*.4}" height="${h*.22}" rx="8" fill="#fff" stroke="#999"/><rect x="${x+w*.54}" y="${y}" width="${w*.4}" height="${h*.22}" rx="8" fill="#fff" stroke="#999"/>`}
+ if(m.type==='bed'){const fd=m.store==='front'||m.front,nd=m.w>140?2:1;let fr='';if(fd)for(let i=0;i<nd;i++){const a=x+4+i*(w-8)/nd,dw=(w-8)/nd-4,yy=y+h*.52,dh=h*.4;fr+=`<rect x="${a+2}" y="${yy}" width="${dw}" height="${dh}" fill="${shade(c1,1.06)}" stroke="${INK}"/><rect x="${a+2+dw/2-dw*.18}" y="${yy+5}" width="${dw*.36}" height="3" fill="#1c1c1c"/>`}
+  return `<rect x="${x}" y="${y+h*.45}" width="${w}" height="${h*.55}" fill="${c1}" stroke="${INK}"/>${fr}<rect x="${x+4}" y="${y+h*.2}" width="${w-8}" height="${h*.27}" rx="6" fill="#f4f1ea" stroke="${INK}"/><rect x="${x+w*.06}" y="${y}" width="${w*.4}" height="${h*.22}" rx="8" fill="#fff" stroke="#999"/><rect x="${x+w*.54}" y="${y}" width="${w*.4}" height="${h*.22}" rx="8" fill="#fff" stroke="#999"/>`}
  let o='';const cin=m.bk&&(m.type==='open'||m.type==='cubby')?m.bk:(!inside&&(m.type==='open'||m.type==='cubby'))?shade(c1,.68):shade(c1,0.93);
  const rect=(a,b,cw,ch,f)=>`<rect x="${a}" y="${b}" width="${cw}" height="${ch}" fill="${f}" stroke="${INK}" stroke-width="1"/>`;
  const hv=Math.min(14*s,h*.12,40),hh=Math.min(12*s,w*.16,30),hs=Math.min(Math.max(2,3*s),5);
