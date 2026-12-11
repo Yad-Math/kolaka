@@ -80,6 +80,8 @@ input[type=number]{direction:ltr;text-align:center}
 .sw i{display:block;width:100%;height:42px;border-radius:8px;border:2px solid var(--line);box-shadow:inset 0 -6px 10px #0000001a}
 .sw[aria-pressed=true] i{outline:3px solid var(--acc);outline-offset:1px}
 .sw[aria-pressed=true]{font-weight:700;color:var(--acc)}
+.sw.more i{display:flex;align-items:center;justify-content:center;background:var(--soft);border-style:dashed;border-color:var(--acc);color:var(--acc);font-size:20px;font-weight:700;font-style:normal;box-shadow:none}
+.sw.more{color:var(--acc);font-weight:700}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
 #toast.on{opacity:1}
 dialog{border:0;border-radius:14px;padding:0;max-width:min(1100px,96vw);width:100%;background:var(--card);color:var(--ink)}
@@ -1435,12 +1437,21 @@ function renderParts(){
  box.querySelectorAll('[data-p]').forEach(e=>e.onchange=()=>{const P=PS.find(p=>p.k===e.dataset.p),k=e.dataset.k;(J.parts[P.k]=J.parts[P.k]||{})[k]=e.value;applyPart(J,P,k,e.value);renderRows();redraw()});
 }
 
+// colours: each group shows a few (first ones + the chosen one); «زیاتر» opens the rest of that group
+const COPEN=new Set(),CFEW=3,FEW={m:[0,12,17],g:[23,26,27],w:[4,5,7],t:[9,10,42]},KD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function renderColors(){
+ $('#colors').innerHTML=CGROUPS.map(([gt,f])=>{const ids=COLORS.map((c,i)=>i).filter(i=>COLORS[i][3]===f),open=COPEN.has(f);
+  let show=open?ids:(FEW[f]||ids.slice(0,CFEW));if(!open&&ids.includes(J.color)&&!show.includes(J.color))show=[...show.slice(0,CFEW-1),J.color];
+  const more=ids.length>CFEW?`<button class="sw more" data-g="${f}"><i>${open?'−':KD(ids.length-show.length)+'+'}</i>${open?'کەمتر':'زیاتر'}</button>`:'';
+  return `<div class="cg">${gt}</div><div class="grp">`+show.map(i=>{const c=COLORS[i];return `<button class="sw" title="${c[0]}" aria-pressed="${i===J.color}" data-i="${i}"><i style="background:${swBg(c)}"></i>${c[0]}</button>`}).join('')+more+'</div>'}).join('');
+ $$('#colors .sw[data-i]').forEach(b=>b.onclick=()=>{J.color=+b.dataset.i;renderColors();redraw()});
+ $$('#colors .sw.more').forEach(b=>b.onclick=()=>{const g=b.dataset.g;COPEN.has(g)?COPEN.delete(g):COPEN.add(g);renderColors()});
+}
 /* ---------- editor form ---------- */
 function fillForm(){
  $$('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===J.kind));
  $('#cust').value=J.cust||'';$('#room').value=J.room||'';$('#W').value=J.W||'';$('#H').value=J.H||'';$('#D').value=J.D||'';$('#notes').value=J.notes||'';
- $('#colors').innerHTML=CGROUPS.map(([gt,f])=>`<div class="cg">${gt}</div><div class="grp">`+COLORS.map((c,i)=>c[3]!==f?'':`<button class="sw" title="${c[0]}" aria-pressed="${i===J.color}" data-i="${i}"><i style="background:${swBg(c)}"></i>${c[0]}</button>`).join('')+'</div>').join('');
- $$('#colors .sw').forEach(b=>b.onclick=()=>{J.color=+b.dataset.i;fillForm()});
+ renderColors();
  renderParts();renderRows();redraw();
 }
 function renderRows(){
