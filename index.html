@@ -1199,7 +1199,8 @@ const VAR={
 const row=(seg,f)=>{const out=[];seg.forEach(([k,w])=>{const x=f(k,w);const last=out[out.length-1];if(x)out.push(x);else if(last&&last.type==='empty')last.p+=w;else out.push(E(w))});return out};
 const span=(seg,pad)=>{let a=0,b=0,x=0,first=-1;seg.forEach(([k,w])=>{if(k!=='e'){if(first<0){a=x;first=1}b=x+w}x+=w});a=Math.max(0,a-pad);b=Math.min(x,b+pad);return [a,b,x]};
 const spanRow=(seg,pad,mod)=>{const [a,b,T]=span(seg,pad);return [a?E(a):null,{...mod,p:b-a},T-b?E(T-b):null].filter(Boolean)};
-const bedRow=(seg,bx)=>R('قەرەوێڵە',0,62,210,row(seg,(k,w)=>k==='bed'?m('bed',w,bx):null));
+// two beds side by side: their side drawers open only to the outer side, so they never meet in the middle
+const bedRow=(seg,bx)=>{const nb=seg.filter(([k])=>k==='bed').length;let i=0;return R('قەرەوێڵە',0,62,210,row(seg,(k,w)=>k==='bed'?m('bed',w,{...bx,...(nb>1?{side:i++?1:-1}:{})}):null))};
 const nsRow=(seg,o)=>R(o.hung?'کۆمۆدینۆی هەڵواسراو':'کۆمۆدینۆ',o.hung?28:0,o.hung?20:52,42,row(seg,(k,w)=>k==='ns'?m(o.doors?'doors':'drawers',w,{n:o.n||2,inner:o.doors?'shelves':''}):null),{dim:1,lamp:o.lamp||1,...(o.hung?{hy:1}:{})});
 const hbRow=(seg,st,h)=>R('سەری قەرەوێڵە',0,h||118,9,row(seg,(k,w)=>k==='bed'?m('headboard',w,{style:st}):null));
 const T=[
@@ -1218,6 +1219,15 @@ const T=[
  {id:'e',name:'سیسەم هـ · تەواو: پانێڵ، سەری قوماش، ڕەف، گڵۆپی هەڵواسراو',color:10,bed:{frame:'#c8bba8',duvet:'#e8e0d2',accent:'#8e5b3e',throw:'#d7c7b0'},
   notes:'پانێڵی داری شریتی بە لید، سەری قەرەوێڵەی قوماشی شریتی، ڕەف لە سەرەوە، کۆمۆدینۆی هەڵواسراو، و گڵۆپی هەڵواسراو لە بنمیچەوە. قەرەوێڵەی هەڵگری.',
   f:v=>[R('پانێڵی پشت',0,200,4,spanRow(v.seg,30,m('panel',1,{style:'slat'}))),hbRow(v.seg,'channel',112),R('ڕەف',150,3,22,spanRow(v.seg,0,m('board',1)),{decor:1}),nsRow(v.seg,{hung:1,n:1,lamp:'pend'}),bedRow(v.seg,{store:'lift'})]},
+ {id:'f',name:'سیسەم و · چەکمەجە لە پێشەوە',color:0,bed:{frame:'#a7a29a',duvet:'#ebe6dd',accent:'#567062',throw:'#b9a58c',art:1},
+  notes:'سەری قەرەوێڵەی قوماشی شریتی. چەکمەجەی گەورە لە لای پێی قەرەوێڵە (پێشەوە)، دوو دانە بۆ ژن و مێرد. کۆمۆدینۆ بە دوو چەکمەجە.',
+  f:v=>[hbRow(v.seg,'channel',118),nsRow(v.seg,{n:2}),bedRow(v.seg,{store:'front'})]},
+ {id:'g',name:'سیسەم ز · چەکمەجەی پێشەوە و لاکان',color:4,bed:{frame:'#6b4f3a',duvet:'#ece5d8',accent:'#8e5b3e',throw:'#d7c7b0'},
+  notes:'سەری قەرەوێڵەی دار. چەکمەجە لە پێشەوە و لە لاکانی ژێری قەرەوێڵە (لاکان دوور لە کۆمۆدینۆ). زۆرترین شوێنی هەڵگرتن.',
+  f:v=>[hbRow(v.seg,'wood',105),R('ڕەف',140,3,22,spanRow(v.seg,0,m('board',1)),{decor:1}),nsRow(v.seg,{n:2}),bedRow(v.seg,{store:'drawers',front:1,frame:'wood'})]},
+ {id:'h',name:'سیسەم ح · هەڵگری، سەرەکەی بەرز دەبێتەوە',color:1,bed:{frame:'#b9ab98',duvet:'#e4dccf',accent:'#7d8c84',throw:'#a68d72',art:1},
+  notes:'قەرەوێڵەی هەڵگری: هەموو سەرەکەی (دۆشەک و تەختە) بەرز دەبێتەوە و لە ژێریدا شوێنی نوێن و شت هەیە. سەری قوماشی دوگمەدار.',
+  f:v=>[hbRow(v.seg,'tuft',122),nsRow(v.seg,{n:2}),bedRow(v.seg,{store:'lift'})]},
 ];
 const out=[];T.forEach(t=>['dbl','twin','one'].forEach(k=>{const v=VAR[k];const bs=v.seg.reduce((a,[k,w])=>{if(k==='bed'){a.x0=Math.min(a.x0,a.x);a.x1=a.x+w}a.x+=w;return a},{x:0,x0:1e9,x1:0});out.push({kind:'sisam',cust:'',room:'',W:400,H:HH,D:'',color:t.color,gap:0,gapR:0,keep:1,bed:{...t.bed,art:t.bed.art?[bs.x0,bs.x1]:0},id:'s9_'+t.id+'_'+k,name:t.name+' · '+v.t,notes:t.notes,rows:t.f(v)})}));
 return out}
