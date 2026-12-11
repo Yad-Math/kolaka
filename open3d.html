@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>کۆڵەکە · کردنەوەی دەرگا و چەکمەجە</title>
+<style>
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+html,body{margin:0;height:100%;overflow:hidden;background:#d8d0c5;font-family:'Noto Naskh Arabic',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%!important;height:100%!important;touch-action:none;display:block}
+.top{position:fixed;top:0;left:0;right:0;padding:8px 14px 14px 130px;background:linear-gradient(#0008,#0000);color:#fff;pointer-events:none}
+.top b{font-size:18px;display:block}
+.top span{font-size:14px;opacity:.9}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#0008)}
+.bar button{font:inherit;font-weight:700;font-size:15px;white-space:nowrap;border:0;border-radius:12px;padding:9px 13px;background:#fff;color:#3a2a1e;box-shadow:0 2px 8px #0004;cursor:pointer}
+.bar button.pri{background:#8a5a3b;color:#fff}
+@media(max-width:480px){.bar{gap:5px;padding-inline:6px}.bar button{font-size:14px;padding:8px 9px}}
+#hint{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#000b;color:#fff;padding:14px 18px;border-radius:14px;font-size:17px;line-height:1.9;text-align:center;max-width:86vw;transition:opacity .6s;pointer-events:none}
+#back{position:fixed;top:8px;left:10px;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:7px 12px;background:#fff;color:#3a2a1e;box-shadow:0 2px 8px #0004;cursor:pointer}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#3a2a1e;font-size:18px}
+</style>
+</head>
+<body>
+<div id="load">ئامادە دەکرێت…</div>
+<canvas id="c"></canvas>
+<div class="top"><b id="ttl">کۆڵەکە</b><span>کلیک لە دەرگا یان چەکمەجە بکە</span></div><button id="back">→ گەڕانەوە</button>
+<div id="hint">👆 کلیک لە دەرگایەک یان چەکمەجەیەک بکە، دەکرێتەوە.<br>دووبارە کلیکی لێ بکەوە، دادەخرێتەوە.<br>بە پەنجە ڕایبکێشە بۆ سوڕاندن، بە دوو پەنجە گەورە و بچووکی بکە و بیجوڵێنە.<br>💡 کلیک لە ئاوێنە، چرا یان لیدەکان بکە بۆ هەڵکردن و کوژاندنەوە.<br><small id="rot">بۆ وێنەی گەورەتر مۆبایلەکە بە پانی بگرە.</small></div>
+<div class="bar"><button class="pri" id="openAll">هەمووی بکەرەوە</button><button id="closeAll">هەمووی دابخە</button><button id="led">💡 لید</button><button id="front">سەرەتا</button></div>
+<script src="three.min.js"></script>
+<script src="RoomEnvironment.js"></script>
+<script src="RectAreaLightUniformsLib.js"></script>
+<script src="render3d.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+$('back').onclick=()=>{if(history.length>1)history.back();else location.href='index.html'};
+let JOB=null;try{JOB=JSON.parse(localStorage.getItem('kolaka.open3d')||'null')}catch(e){}
+if(!JOB||!JOB.data){$('load').innerHTML='سەرەتا لە کۆڵەکە نموونەیەک بکەرەوە و لە هەنگاوی ٥ «🚪 بیکەرەوە» دابگرە.<br><br><a href="index.html">بڕۆ بۆ کۆڵەکە</a>';$('load').style.cssText+='display:block;text-align:center;padding:30vh 30px 0;line-height:1.9';$('hint').remove();document.querySelector('.bar').remove();return}
+$('ttl').textContent=JOB.name||'کۆڵەکە';
+const cv=$('c');
+const V=window.kolakaReal(JOB.data,{...JOB.opt,w:innerWidth,h:innerHeight,live:cv});
+const {R,S,cam,parts,mods,led,glowM}=V;
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+
+/* ---------- doors and drawers ---------- */
+const units={};
+parts.forEach(p=>{p.traverse(o=>{if(o.isMesh)o.userData.owner=p});const u=p.userData.uid;if(u){(units[u]=units[u]||{doors:[],drawers:[]})[p.userData.kind==='door'?'doors':'drawers'].push(p)}});
+
+/* ---------- lights: 'sensor' = on while its doors are open, 'touch' = tap to switch ---------- */
+const LEDS=[],ON=new THREE.Color('#fff3d6'),OFF=new THREE.Color('#5a5148');
+mods.forEach(mg=>{const strips=[],glows=[],emis=[],lights=[];
+ mg.traverse(o=>{if(o.isLight)lights.push(o);else if(o.isMesh){if(o.material===led)strips.push(o);else if(o.material===glowM)glows.push(o);else if(!o.userData.owner&&o.material.emissive&&o.material.emissive.getHex()!==0&&o.material.emissiveIntensity>0)emis.push(o)}});
+ if(!strips.length&&!glows.length&&!emis.length&&!lights.length)return;
+ const mod=mg.userData.mod||{},g={mode:mod.type==='doors'&&units[mg.userData.uid]?'sensor':'touch',uid:mg.userData.uid,t:1,to:1,userData:{kind:'led'}};
+ if(g.mode==='sensor')g.t=g.to=0;
+ g.mat=led.clone();strips.forEach(o=>{o.material=g.mat;o.userData.owner=g});
+ g.gm=glowM.clone();glows.forEach(o=>o.material=g.gm);g.gbase=glowM.opacity;
+ g.emis=emis.map(o=>{o.material=o.material.clone();o.userData.owner=g;return [o.material,o.material.emissiveIntensity]});
+ if(strips.length&&!lights.length){const b=new THREE.Box3();strips.forEach(o=>b.expandByObject(o));const c=b.getCenter(new THREE.Vector3()),l=new THREE.PointLight('#ffd49a',.7,170,2);
+  l.position.set(c.x,Math.max(b.min.y-25,c.y-25),c.z);S.add(l);lights.push(l)}
+ g.lights=lights.map(l=>[l,l.intensity]);
+ if(mod.type==='mirror')mg.traverse(o=>{if(o.isMesh&&!o.userData.owner)o.userData.owner=g});
+ LEDS.push(g)});
+function applyLed(g){const e=g.t;g.mat.color.copy(OFF).lerp(ON,e);g.gm.opacity=g.gbase*e;g.emis.forEach(([m,b])=>m.emissiveIntensity=b*e);g.lights.forEach(([l,b])=>l.intensity=b*e)}
+LEDS.forEach(applyLed);
+$('led').style.display=LEDS.some(g=>g.mode==='touch')?'':'none';
+
+/* ---------- sounds ---------- */
+let AC=null;const lastS={};
+function noise(len,shape){const n=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*shape(i/d.length);const s=AC.createBufferSource();s.buffer=n;return s}
+function out(node,type,freq,q,vol,at){const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;const g=AC.createGain();g.gain.value=vol;node.connect(f);f.connect(g);g.connect(AC.destination);node.start(at||AC.currentTime);return f}
+function sound(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const now=performance.now();if(now-(lastS[kind]||0)<90)return;lastS[kind]=now;const t=AC.currentTime;
+ if(kind==='close'){out(noise(.12,u=>Math.pow(1-u,6)),'lowpass',900,0,.6)}                                   // door shuts: wooden knock
+ if(kind==='shut'){out(noise(.1,u=>Math.pow(1-u,7)),'lowpass',1300,0,.4)}                                     // drawer shuts: lighter knock
+ if(kind==='open'){out(noise(.03,u=>Math.pow(1-u,3)),'highpass',2500,0,.35);                                  // door opens: latch click…
+  out(noise(.45,u=>Math.sin(Math.PI*u)*.6),'bandpass',700,1.2,.35,t+.03)}                                     // …and a soft swing
+ if(kind==='slide'){const f=out(noise(.5,u=>Math.sin(Math.PI*Math.min(1,u*1.3))*.7),'bandpass',400,2.5,.5);f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+.5)} // drawer runs out
+ if(kind==='switch'){out(noise(.015,u=>1-u),'highpass',3000,0,.5);const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=1800;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.06)}
+}catch(e){}}
+function switchLed(g,v){g.to=v==null?(g.to?0:1):v;sound('switch');wake()}
+
+/* ---------- open / close ---------- */
+function setTo(p,v){if(p.userData.to===v)return;p.userData.to=v;if(v===1)sound(p.userData.kind==='door'?'open':'slide');
+ const u=units[p.userData.uid];if(u){
+  if(p.userData.kind==='door'&&v===0)u.drawers.filter(d=>d.userData.inside).forEach(d=>d.userData.to=0); // close inner drawers first
+  if(p.userData.kind==='drawer'&&p.userData.inside&&v===1)u.doors.forEach(d=>d.userData.to=1)} // an inner drawer needs its doors open
+ wake()}
+function toggle(p){if(p.userData.kind==='led'){switchLed(p);return}setTo(p,p.userData.to?0:1)}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function apply(p){const u=p.userData,e=ease(u.t);if(u.kind==='door')p.rotation.y=u.sign*e*1.57;else p.position[u.axis||'z']=e*u.dist}
+function step(dt){let moving=false;parts.forEach(p=>{const u=p.userData;if(u.t===u.to)return;
+ if(u.kind==='door'&&u.to===0&&units[u.uid]&&units[u.uid].drawers.some(d=>d.userData.inside&&d.userData.t>0)){moving=true;return} // wait for inner drawers
+ const sp=u.kind==='door'?1.6:2.2;u.t=u.to>u.t?Math.min(u.to,u.t+dt*sp):Math.max(u.to,u.t-dt*sp);apply(p);moving=true;
+ if(u.t===0&&u.to===0)sound(u.kind==='door'?'close':'shut')});
+ LEDS.forEach(g=>{if(g.mode==='sensor'){const u=units[g.uid];g.to=u.doors.some(d=>d.userData.to===1&&d.userData.t>.05)?1:0}
+  if(g.t!==g.to){g.t=g.to>g.t?Math.min(g.to,g.t+dt*4):Math.max(g.to,g.t-dt*4);applyLed(g);moving=true}});
+ return moving}
+
+/* ---------- camera: drag to turn, pinch or wheel to zoom, two fingers to move ---------- */
+const look=new THREE.Vector3(...V.look),cp=new THREE.Vector3(...V.cp),v0=cp.clone().sub(look);
+const R0=v0.length(),TH0=Math.atan2(v0.x,v0.z),PH0=Math.asin(v0.y/R0),FOV0=cam.fov;
+const tgt=look.clone();let th=TH0,ph=PH0,rad=R0,want=null;
+function fitRad(){const f0=Math.tan(FOV0*Math.PI/360)*1.5,f=Math.tan(cam.fov*Math.PI/360)*cam.aspect;return R0*Math.max(1,f0/f)}
+function place(){th=Math.max(TH0-1.2,Math.min(TH0+1.2,th));ph=Math.max(-.05,Math.min(1.1,ph));rad=Math.max(60,Math.min(R0*2.2,rad));
+ tgt.x=Math.max(0,Math.min(V.W,tgt.x));tgt.y=Math.max(30,Math.min(V.H,tgt.y));tgt.z=Math.max(0,Math.min(V.Lw+150,tgt.z));
+ const pos=r=>cam.position.set(tgt.x+r*Math.sin(th)*Math.cos(ph),tgt.y+r*Math.sin(ph),tgt.z+r*Math.cos(th)*Math.cos(ph));
+ pos(rad);let k=0;while(k++<60&&(cam.position.x<8||cam.position.x>V.W-8||cam.position.z>V.Lw+590||cam.position.y>V.H-8)){rad*=.96;pos(rad)} // stay inside the room
+ cam.lookAt(tgt)}
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?Math.max(FOV0,74):FOV0;cam.updateProjectionMatrix();if(!resize.done){rad=fitRad();resize.done=1}place();wake()}
+addEventListener('resize',resize);
+
+const ptr=new Map();let drag=0,pinch0=0,rad0=0,downAt=null,mid=null;const mids=()=>{const [a,b]=[...ptr.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pick(x,y){ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(S.children,true);
+ for(const i of h){const o=i.object;if(!o.visible)continue;if(o.userData.owner)return o.userData.owner;if(o.isMesh&&o.material.blending!==THREE.AdditiveBlending&&!(o.material.transparent&&o.material.opacity<.3))return null}return null}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});hideHint();
+ if(ptr.size===1){drag=0;downAt={x:e.clientX,y:e.clientY}}else if(ptr.size===2){const [a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);rad0=rad;mid=mids();drag=1}});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)){if(e.pointerType==='mouse')cv.style.cursor=pick(e.clientX,e.clientY)?'pointer':'grab';return}
+ const p=ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+ if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)rad=rad0*pinch0/d;const m=mids();
+  if(mid){const k=rad*2*Math.tan(cam.fov*Math.PI/360)/innerHeight,rt=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),up=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(rt,-(m.x-mid.x)*k).addScaledVector(up,(m.y-mid.y)*k)}
+  mid=m;want=null;place();wake();return}
+ if(downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>7)drag=1;
+ if(drag){th-=dx*.006;ph+=dy*.005;want=null;place();wake()}});
+function up(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)mid=null;
+ if(ptr.size===0){if(!drag&&downAt){const p=pick(e.clientX,e.clientY);if(p)toggle(p)}downAt=null;pinch0=0}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);downAt=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();rad*=Math.exp(e.deltaY*.001);want=null;place();wake()},{passive:false});
+
+$('openAll').onclick=()=>{hideHint();parts.forEach(p=>p.userData.to=1);sound('open');wake()};
+$('closeAll').onclick=()=>{hideHint();parts.forEach(p=>p.userData.to=0);wake()};
+$('led').onclick=()=>{hideHint();const ts=LEDS.filter(g=>g.mode==='touch'),v=ts.some(g=>g.to)?0:1;ts.forEach(g=>g.to=v);sound('switch');wake()};
+$('front').onclick=()=>{hideHint();tgt.copy(look);want={th:TH0,ph:PH0,rad:fitRad()};wake()};
+const hint=$('hint');let hinted=0;function hideHint(){if(hinted)return;hinted=1;hint.style.opacity=0}
+if(innerWidth>innerHeight)$('rot').remove();setTimeout(hideHint,8000);
+
+/* ---------- draw only when something changes ---------- */
+let last=0,running=false;
+function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;let more=step(dt);
+ if(want){const k=Math.min(1,dt*5);th+=(want.th-th)*k;ph+=(want.ph-ph)*k;rad+=(want.rad-rad)*k;place();if(Math.abs(want.th-th)+Math.abs(want.ph-ph)<.002&&Math.abs(want.rad-rad)<.5)want=null;else more=true}
+ R.render(S,cam);if(more)requestAnimationFrame(frame);else running=false}
+function wake(){if(running)return;running=true;last=performance.now();requestAnimationFrame(frame)}
+resize();$('load').remove();
+})();
+</script>
+</body>
+</html>
