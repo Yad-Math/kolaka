@@ -417,7 +417,7 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){if(m.col!=null&&COLORS[m.col]){c1
  const hv=Math.min(14*s,h*.12,40),hh=Math.min(12*s,w*.16,30),hs=Math.min(Math.max(2,3*s),5);
  const handleV=(a,b)=>m.lh?`<rect x="${a-hs*.6}" y="${b-h*.3}" width="${hs*1.2}" height="${h*.6}" fill="#1c1c1c"/>`:`<line x1="${a}" y1="${b-hv}" x2="${a}" y2="${b+hv}" stroke="#555" stroke-width="${hs}" stroke-linecap="round"/>`;
  const handleH=(a,b)=>`<line x1="${a-hh}" y1="${b}" x2="${a+hh}" y2="${b}" stroke="#555" stroke-width="${hs}" stroke-linecap="round"/>`;
- const tx=(a,b,t,sz)=>{const f=Math.max(15,sz*1.45),bw=t.length*f*.62+14;return `<rect x="${a-bw/2}" y="${b-f*.78}" width="${bw}" height="${f*1.56}" rx="${f*.5}" fill="#fff" fill-opacity=".92" stroke="#b4532a" stroke-width="1.2"/><text x="${a}" y="${b}" font-size="${f}" font-weight="700" fill="#3b2a1e" text-anchor="middle" dominant-baseline="central">${t}</text>`};
+ const tx=(a,b,t,sz)=>{const f=Math.max(9,Math.min(Math.max(15,sz*1.45),(w-18)/(t.length*.62))),bw=t.length*f*.62+14;return `<rect x="${a-bw/2}" y="${b-f*.78}" width="${bw}" height="${f*1.56}" rx="${f*.5}" fill="#fff" fill-opacity=".92" stroke="#b4532a" stroke-width="1.2"/><text x="${a}" y="${b}" font-size="${f}" font-weight="700" fill="#3b2a1e" text-anchor="middle" dominant-baseline="central">${t}</text>`};
  const g=2*s;
  if(m.type==='space'){o+=rect(x,y,w,h,'#f3f3f3')+`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#bbb"/><line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#bbb"/>`+tx(x+w/2,y+h/2,'ئامێر',11);return o}
  if(m.type==='rtable'){const ah=Math.min(h*.24,18*s/1.6),lg=m.legs==='gold'?'#c9a44c':'#8a6544',n=m.n||1;let o=`<line x1="${x+w*.1}" y1="${y+ah}" x2="${x+w*.06}" y2="${y+h}" stroke="${lg}" stroke-width="3"/><line x1="${x+w*.9}" y1="${y+ah}" x2="${x+w*.94}" y2="${y+h}" stroke="${lg}" stroke-width="3"/>`;
@@ -436,7 +436,7 @@ function moduleFront(m,x,y,w,h,c1,c2,inside,s){if(m.col!=null&&COLORS[m.col]){c1
  if(m.type==='open'||m.type==='cubby'||inside){
   if(m.bk&&!inside){const t=1.8*s/1.6;o+=rect(x,y,w,h,c1)+`<rect x="${x+t}" y="${y+t}" width="${w-2*t}" height="${h-2*t}" fill="${m.bk}" stroke="${shade(c1,.7)}" stroke-width="1"/>`+`<path d="M${x+t} ${y+t} l${Math.min(w,h)*.08} ${Math.min(w,h)*.08} M${x+w-t} ${y+t} l-${Math.min(w,h)*.08} ${Math.min(w,h)*.08}" stroke="#cfcdc7"/>`;if(m.type==='open'&&(m.n||1)>1)for(let i=1;i<m.n;i++)o+=`<rect x="${x+t}" y="${y+h*i/m.n-t/2}" width="${w-2*t}" height="${t}" fill="${c1}"/>`;return o}
   o+=rect(x,y,w,h,cin);
-  if(m.type==='drawers'){const n=m.n||3;for(let i=0;i<n;i++){const dy=y+h*i/n;o+=rect(x+g,dy+g,w-2*g,h/n-2*g,c1)+handleH(x+w/2,dy+h/(2*n))}o+=w>=150?tx(x+w/2-w*.27-16,y+h/(2*n),'چەکمەجە',10):tx(x+w/2,y+h/n*.22,'چەکمەجە',9);return o}
+  if(m.type==='drawers'){const n=m.n||3;for(let i=0;i<n;i++){const dy=y+h*i/n;o+=rect(x+g,dy+g,w-2*g,h/n-2*g,c1)+handleH(x+w/2,dy+h/(2*n))}o+=w>=150?tx(x+w/2-w*.27-16,y+h/(2*n),'چەکمەجە',10):tx(x+w/2,y+h/n*.78,'چەکمەجە',9);return o}
   if(m.type==='open'){const n=Math.max(1,m.n||4);for(let i=1;i<n;i++)o+=`<line x1="${x}" y1="${y+h*i/n}" x2="${x+w}" y2="${y+h*i/n}" stroke="${INK}" stroke-width="2"/>`;o+=tx(x+w/2,y+h/(2*n),w<70?'ڕەف':'ڕەفە',11);return o}
   if(m.type==='cubby'){const lv=[.18,.36,.55,.74],sp=[.45,.3,.62,.38];lv.forEach((t,i)=>{o+=`<line x1="${x}" y1="${y+h*t}" x2="${x+w}" y2="${y+h*t}" stroke="${INK}" stroke-width="2"/>`;const a=y+h*(i?lv[i-1]:0),b=y+h*t;o+=`<line x1="${x+w*sp[i]}" y1="${a}" x2="${x+w*sp[i]}" y2="${b}" stroke="${INK}" stroke-width="2"/>`});o+=`<line x1="${x+w*.55}" y1="${y+h*.74}" x2="${x+w*.55}" y2="${y+h}" stroke="${INK}" stroke-width="2"/>`;return o}
   // interior of a door module
@@ -626,7 +626,7 @@ function drawSpec(j,filled){
   o+=dimV(bx+bw+14,bt,bb,V(P.bh),12)+T2(bx+bw+32,(bt+bb)/2,'بەرزی سندوق',-90);
   const ax=bx+bw+px+8,ay=bb+py+10;o+=`<line x1="${ax}" y1="${ay}" x2="${ax-px}" y2="${ay-py}" stroke="${DIM}" stroke-width="1.3"/>`+label(ax-px/2+20,ay-py/2+10,V(P.bd),12)+T2(ax-px/2+20,ay-py/2+30,'قووڵی');
  }
- o+=dimH(X(0),X(L.W),Y(0)+80,V(L.W),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(0)+102}" font-size="13" fill="#6b5a4b" text-anchor="middle">${j.kind==='mez'?'پانی مێز':'پانی کانتۆر'}</text>`;
+ o+=dimH(X(0),X(L.W),Y(0)+80,V(L.W),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(0)+102}" font-size="13" fill="#6b5a4b" text-anchor="middle">${j.kind==='mez'?'پانی مێز':j.kind==='sisam'?'پانی سیسەم':j.kind==='kawantar'?'پانی کەوانتەر':j.kind==='diwari'?'پانی مێزی تەلەفیزۆن':'پانی کانتۆر'}</text>`;
  if(WW){o+=dimH(X(-GAP),X(L.W+GAP),Y(L.H)-62,fa(WW),sz+2)+`<text x="${(X(0)+X(L.W))/2}" y="${Y(L.H)-84}" font-size="13" fill="#6b5a4b" text-anchor="middle">پانی دیوار</text>`;
   [[X(-GAP)-4,'end'],[X(L.W+GAP)+4,'start']].forEach(([x,an])=>o+=`<text x="${x}" y="${Y(L.H*.5)}" font-size="13" font-weight="700" fill="${DIM}" text-anchor="${an}" transform="rotate(-90 ${x} ${Y(L.H*.5)})" direction="ltr"></text>`);
   o+=label(X(-GAP)-11,Y(0)+22,V(GAP),12)+label(X(L.W+GAP)+11,Y(0)+22,V(GAP),12)}
@@ -774,7 +774,7 @@ function roomScene(j){
  // door and window on free wall space
  const OP=openings(j), wmap={back:(u,y,n)=>[u,y,n],left:(u,y,n)=>[n,y,Lw-u],right:(u,y,n)=>[W-n,y,Lw-u],front:(u,y,n)=>[u,y,Lw-n]};
  {const {wall,u0,u1}=OP.door,m=wmap[wall],q=(a,b,y0,y1,n,f,s)=>P([m(a,y0,n),m(b,y0,n),m(b,y1,n),m(a,y1,n)],f,s);
-  if(wall==='front'){[[u0,0],[u0,210],[u1,210],[u1,0]].reduce((a,b)=>(Ln(m(a[0],a[1],0),m(b[0],b[1],0),'#7a5236',3),b));labels.push({p:m((u0+u1)/2,225,0),t:'دەرگا'})}else{
+  if(wall==='front'){Ln(m(u0,0,0),m(u1,0,0),'#7a5236',6);labels.push({p:m((u0+u1)/2,0,-25),t:'دەرگا (دیواری پێشەوە)'})}else{
   q(u0-6,u1+6,0,216,.4,'#7a5236','#3a3a3a');q(u0,u1,0,210,.8,'#b98b5e','#3a3a3a');q(u0+8,u1-8,110,195,1.1,'#c99b6e','#7a5236');q(u0+8,u1-8,15,95,1.1,'#c99b6e','#7a5236');
   const hu=u1-10;P([m(hu-5,98,2),m(hu+5,98,2),m(hu+5,101,2),m(hu-5,101,2)],'#444',null);labels.push({p:m((u0+u1)/2,232,2),t:'دەرگا'})}}
  {const {wall,u0,u1}=OP.win,m=wmap[wall],q=(a,b,y0,y1,n,f,s)=>P([m(a,y0,n),m(b,y0,n),m(b,y1,n),m(a,y1,n)],f,s);const y0=wall==='front'?95:(OP.win.u1-OP.win.u0<100?120:95);
@@ -881,7 +881,7 @@ function drawRoom(j){
  return svgWrap(VW,VH,o);
 }
 
-const draw=(j,v)=>v==='room'?drawRoom(j):v==='front'?drawFront({...j,_pn:partNote(j,'rows')},false):v==='inside'?drawSpec(j,false):v==='spec'?drawSpec(j,true):v==='side'?(j.side?drawFront(sideJob(j),false):drawFront(j,false)):v==='plan'?drawPlan(j):v==='iso2'?drawIso(j.side2?mirrorJob(j):j):v==='side2'?(j.side2?drawFront(sideJob2(j),false):drawFront(j,false)):drawIso(j);
+const draw=(j,v)=>/^spec:/.test(v)?drawSpec(wzPieceJob(j,+v.slice(5)),true):v==='room'?drawRoom(j):v==='front'?drawFront({...j,_pn:partNote(j,'rows')},false):v==='inside'?drawSpec(j,false):v==='spec'?drawSpec(j,true):v==='side'?(j.side?drawFront(sideJob(j),false):drawFront(j,false)):v==='plan'?drawPlan(j):v==='iso2'?drawIso(j.side2?mirrorJob(j):j):v==='side2'?(j.side2?drawFront(sideJob2(j),false):drawFront(j,false)):drawIso(j);
 
 /* ---------- 100+ sample designs: only the overall size is set; every other measurement is left blank ---------- */
 const CAT={wz:'کاری نوێ',shusha:'کانتۆری شووشەدار',nwstn:'ژووری نوستنی تەواو',mez:'مێز تەوالێت',sisam:'سیسەم',jlnwen:'کانتۆری جل و بەرگ و نوێن',kheli:'کتێبخانەی خانەخانە',zhur3:'ژووری نوستن (سێ دیوار)',zhur2:'ژووری نوستن (دوو دیوار)',dwawa:'ژووری دواوە (L شێوە)',zhur:'ژووری نوستن (یەک دیوار)',kawantar:'کەوانتەر',diwari:'کتێبخانەی دیواری',ktebxana:'کتێبخانەی سەر زەوی',kantor:'کانتۆر',tawalet:'مێز تەوالێت',sistam:'سیسەم (قەرەوێڵە)',nusin:'ژووری نووسین'};
@@ -1458,7 +1458,7 @@ function applyPart(j,P,key,v){
  }
 }
 // the sizes written for one wall, shown in the title of its drawing
-const partNote=(j,wall)=>{const P=(PARTS[j.kind]||[]).find(p=>p.wall===wall),v=P&&j.parts&&j.parts[P.k];if(!v)return '';
+const partNote=(j,wall)=>{if(j.kind==='wz'){const w={rows:'back',side:'left',side2:'right'}[wall],n=wallNames(j,w);return n?' · '+{back:'دیواری پشتەوە',left:'دیواری چەپ',right:'دیواری ڕاست'}[w]+' · '+n:''}const P=(PARTS[j.kind]||[]).find(p=>p.wall===wall),v=P&&j.parts&&j.parts[P.k];if(!v)return '';
  const t=P.f.filter(([k])=>num(v[k])).map(([k,l])=>l.split(' ')[0]+' '+fa(num(v[k]))).join('، ');return t?' · '+P.t+': '+t:''};
 function renderParts(){
  const PS=PARTS[J.kind],box=$('#partInfo');$('#oneInfo').style.display=PS?'none':'';box.hidden=!PS;if(!PS){box.innerHTML='';return}
@@ -1532,8 +1532,17 @@ function sumLine(){
  el.className='sum';el.textContent=parts.map(p=>p.txt+(p.all?' = '+fa(p.tot):'')).join('  |  ');
  if(W&&parts.some(p=>p.all&&Math.abs(p.tot-W)>0.5)){el.className='sum bad';el.textContent+=`  (پانی گشتی ${fa(W)} سمە)`}
 }
+let TABS0=null;
+function syncTabs(){const box=$('#views');if(!TABS0)TABS0=[...box.querySelectorAll('.tab')];
+ const st=J.kind==='wz'?stepsOf(J):null,key=st?st.map(x=>x[0]+'|'+x[1]).join(','):'-';
+ if(box._key!==key){box._key=key;box.querySelectorAll('.tab').forEach(b=>b.remove());const sp=box.querySelector('span');
+  const list=st?st.map(([v,t],i)=>{const b=document.createElement('button');b.className='tab';b.dataset.v=v;b.textContent=KDg(i+1)+' · '+t;return b}):TABS0;
+  list.forEach(b=>{box.insertBefore(b,sp);b.onclick=()=>{view=b.dataset.v;box.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));redraw()}});
+  $('#allBtn').textContent=st?'هەموو وێنەکان':'هەر ٥ وێنەکە'}
+ if(st&&!st.some(x=>x[0]===view))view='room';
+ box.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===view));return !!st}
 function redraw(){
- $('[data-v=side]').hidden=!J.side;$('[data-v=side2]').hidden=!J.side2;$('[data-v=iso2]').hidden=!J.side2;if((view==='side'&&!J.side)||(/2$/.test(view)&&!J.side2)){view='room';$$('#views .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v==='room'))}
+ if(!syncTabs()){$('[data-v=side]').hidden=!J.side;$('[data-v=side2]').hidden=!J.side2;$('[data-v=iso2]').hidden=!J.side2;}if(J.kind!=='wz'&&(view==='side'&&!J.side)||(/2$/.test(view)&&!J.side2)){view='room';$$('#views .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v==='room'))}
  if(view==='real'){$('#drawing').innerHTML='<div class="real-wait" style="padding:40px;text-align:center">وێنەی ڕاستەقینە دروست دەکرێت…</div>';const jj=structuredClone(J);clearTimeout(redraw._t);redraw._t=setTimeout(()=>realImage(jj,1500,1000).then(cv=>{if(view==='real')$('#drawing').innerHTML=`<img style="display:block;width:100%" src="${cv.toDataURL('image/jpeg',.9)}">`}).catch(e=>{$('#drawing').innerHTML='<div class="real-wait" style="padding:40px;text-align:center">'+(e&&e.custom?REALMSG:'وێنەکە نەکرایەوە.')+'</div>'}),300)}
  else $('#drawing').innerHTML=draw(J,view);
  const blanks=J.rows.some(r=>r.modules.some(m=>!num(m.w)))||!num(J.W)||!num(J.H);
@@ -1551,7 +1560,8 @@ const STEPS_N=[['room','هەموو ژوورەکە','hamu-zhur'],['plan','پلا�
 const wallNames=(j,w)=>j.wz?j.wz.pieces.filter(p=>p.wall===w).map(p=>WZ_PIECES[p.k]).join(' + '):'';
 const stepsOf=j=>{if(j&&j.kind==='wz'){const o=[['room','هەموو ژوورەکە','hamu-zhur'],['plan','پلانی ژوور (لە سەرەوە)','plan']];
   [['side','left','دیواری چەپ','diwari-chap'],['front','back','دیواری پشتەوە','diwari-pshtawa'],['side2','right','دیواری ڕاست','diwari-rast']].forEach(([v,w,t,f])=>{const n=wallNames(j,w);if(n)o.push([v,t+' · '+n,f])});
-  o.push(['spec','ناوەوە · پێوانە','pewana'],['real','دوای تەواوبوون','dway-tawawbun']);return o}
+  if(j.wzp&&j.wzp.length)j.wzp.forEach((q,n)=>o.push(['spec:'+n,'ناوەوە · '+WZ_PIECES[q.k],'nawawa-'+(n+1)]));else o.push(['spec','ناوەوە · پێوانە','pewana']);
+  o.push(['real','دوای تەواوبوون','dway-tawawbun']);return o}
  return j&&j.kind==='nwstn'?STEPS_N:STEPS0};let STEPS=STEPS0;
 const fileBase=j=>(title(j)||'kolaka').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
 async function saveBlob(name,b){if(DL){try{await DL.save({filename:name,data:b});toast('پاشەکەوت کرا: '+name);return}catch(e){if(e&&e.code==='declined')return}}
@@ -1564,13 +1574,21 @@ let threeP=null;
 function loadThree(){if(threeP)return threeP;const add=src=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
  threeP=add('three.min.js').then(()=>add('RoomEnvironment.js')).then(()=>add('RectAreaLightUniformsLib.js')).then(()=>add('render3d.js'));return threeP}
 function realArgs(j,w,h){const rj=roomJob(j),L=layout(rj),ops=openings(rj);
- const sl=rj.side?layout(sideJob(rj)):null,s2=rj.side2?layout({...rj,W:rj.side2.W,rows:rj.side2.rows,gap:0,gapR:0}):null,c=COLORS[rj.color]||COLORS[0];
+ let sl=rj.side?layout(sideJob(rj)):null,s2=rj.side2?layout({...rj,W:rj.side2.W,rows:rj.side2.rows,gap:0,gapR:0}):null;const c=COLORS[rj.color]||COLORS[0];
+ // new jobs: an empty side wall is just a wall (no furniture), so the camera can come close to what was built
+ const has=x=>x&&x.rows.some(r=>r.mods.some(m=>m.type!=='empty')),wz=rj.kind==='wz';if(wz){if(!has(sl))sl=null;if(!has(s2))s2=null}
  const beds=[L,sl,s2].some(x=>x&&x.rows.some(r=>r.mods.some(m=>m.type==='bed')));
  [L,sl,s2].forEach(x=>x&&x.rows.forEach(r=>r.mods.forEach(m=>{if(m.col!=null&&COLORS[m.col]){const k=COLORS[m.col];m.c1=k[1];m.c2=k[2];m.fin=k[3]||'m';m.wood=k[3]==='w'}})));
  const data={W:L.W,H:L.H,rows:L.rows,side:sl&&{W:sl.W,rows:sl.rows},side2:s2&&{W:s2.W,rows:s2.rows},ops,c1:c[1],c2:c[2],wood:c[3]==='w',fin:c[3]||'m',bed:rj.bed||null,mez:rj.mez||null};
  const opt={w,h,noRug:beds,noPlant:!!(sl)};if(sl||s2){opt.cam=[L.W*.55,185,ops.Lw+330];opt.look=[L.W*.48,100,ops.Lw*.35];opt.fov=58}
  if(beds&&!sl&&!s2){const bm=L.rows.flatMap(r=>r.mods.filter(m=>m.type==='bed')),bx0=Math.min(...bm.map(m=>m.x)),bx1=Math.max(...bm.map(m=>m.x+m.w)),bc=(bx0+bx1)/2;opt.cam=[bc+120,138,470];opt.look=[bc-8,72,70];opt.fov=48;opt.noRug=true;opt.bedRug=[bx0-55,bx1+55];opt.noPlant=false;opt.plantX=Math.max(25,bx0-95);opt.exp=.8;opt.bedroom=1}
  if(rj.kind==='nwstn'){opt.bedroom=1;opt.winR=1;opt.winZ=ops.Lw-rj.winAt.u1;opt.winW=rj.winAt.u1-rj.winAt.u0;opt.cam=[205,172,575];opt.look=[205,92,110];opt.fov=56;opt.exp=.85;opt.noPlant=true;opt.bedRug=[85,375]}
+ if(wz){const W=L.W,Lw=ops.Lw,back=has(L),span=back?segsOf({mods:L.rows.flatMap(r=>r.mods)}).reduce((a,g)=>[Math.min(a[0],g.x0),Math.max(a[1],g.x1)],[1e9,-1e9]):null,bm=L.rows.flatMap(r=>r.mods.filter(m=>m.type==='bed'));
+  opt.noPlant=true;opt.exp=.85;if(beds)opt.bedroom=1;const ow=ops.win;if(ow&&(ow.wall==='left'||ow.wall==='right')){opt.bedroom=1;opt.winR=ow.wall==='right'?1:0;opt.winZ=Lw-ow.u1;opt.winW=ow.u1-ow.u0}if(bm.length){opt.bedRug=[Math.min(...bm.map(m=>m.x))-55,Math.max(...bm.map(m=>m.x+m.w))+55];opt.noRug=true}
+  if(sl&&s2||(sl||s2)&&back){opt.cam=[W/2,172,Lw+275];opt.look=[W/2,92,Lw*.37];opt.fov=56}
+  else if(sl){opt.cam=[W-45,165,Lw+170];opt.look=[30,110,Lw*.45];opt.fov=56}
+  else if(s2){opt.cam=[45,165,Lw+170];opt.look=[W-30,110,Lw*.45];opt.fov=56}
+  else if(!bm.length&&span&&span[1]-span[0]<W*.75){const c0=(span[0]+span[1])/2,wd=span[1]-span[0],hi=Math.max(...L.rows.filter(r=>r.mods.some(m=>m.type!=='empty')).map(r=>r.y+r.h));opt.cam=[c0+wd*.35+40,Math.min(150,hi*.7+60),Math.max(300,wd*1.5+130)];opt.look=[c0-5,Math.min(110,hi*.45),40];opt.fov=50}}
  if(rj.kind==='mez'&&rj.mez){const tc=(rj.gap||0)+rj.mez.w/2;opt.cam=[tc+85,148,370];opt.look=[tc+4,98,30];opt.fov=50;opt.noRug=true;opt.noPlant=true;opt.exp=.85;opt.bedroom=1;opt.mezRug=[tc,rj.mez.w]}
  return {data,opt,L,ops}}
 // interactive 3D: doors and drawers open with a tap (open3d.html)
@@ -1591,10 +1609,10 @@ async function stepCanvas(j,v,full){if(v==='real')return realImage(j,full?3000:1
 async function sheetCanvas(j){STEPS=stepsOf(j);const W=4000,H=2800,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');if(!g.roundRect)g.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};g.fillStyle='#f4f0ea';g.fillRect(0,0,W,H);g.direction='rtl';g.textAlign='right';
  g.fillStyle='#3b2a1e';g.font='700 76px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';g.fillText(title(j),W-70,120);
  g.fillStyle='#6b5a4b';g.font='42px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';g.fillText([j.notes,(num(j.H)?'بەرزی '+num(j.H)+' سم':'')].filter(Boolean).join(' · '),W-70,190);
- const NC=3,cw0=(W-70*2-40*(NC-1))/NC,ch=(H-250-70-40)/2;
+ const RN=STEPS.length>6?3:2,NC=Math.max(3,Math.ceil(STEPS.length/RN)),cw0=(W-70*2-40*(NC-1))/NC,ch=(H-250-70-40*(RN-1))/RN;
  for(let i=0;i<STEPS.length;i++){const [v,t]=STEPS[i],cw=(i===4&&STEPS.length===5)?2*cw0+40:cw0,x=W-70-(i%NC)*(cw0+40)-cw,y=250+Math.floor(i/NC)*(ch+40);
   g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,cw,ch,32);g.fill();
-  g.fillStyle='#b4532a';g.beginPath();g.arc(x+cw-60,y+60,34,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.font='700 40px Tahoma,sans-serif';g.fillText('١٢٣٤٥٦'[i],x+cw-60,y+74);
+  g.fillStyle='#b4532a';g.beginPath();g.arc(x+cw-60,y+60,34,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.font='700 40px Tahoma,sans-serif';g.fillText(KDg(i+1),x+cw-60,y+74);
   g.textAlign='right';g.fillStyle='#3b2a1e';g.font='700 46px "Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif';g.fillText(t,x+cw-115,y+76);
   let im=null;try{im=v==='real'?await realImage(j,2400,1600):await stepCanvas(j,v,true)}catch(e){}const bx=x+20,by=y+120,bw=cw-40,bh=ch-140;
   if(!im){g.fillStyle='#8a7f72';g.textAlign='center';g.font='36px Tahoma,sans-serif';g.fillText('—',bx+bw/2,by+bh/2);g.textAlign='right';continue}
@@ -1680,7 +1698,7 @@ const WZ_BED=[['s9_a','ساکار'],['s9_b','پانێڵی دار'],['s9_f','چە
 const WZ_MIR=[['a','لاکێشە'],['b','LED هەڵواسراو'],['c','بازنەیی'],['d','کەوانەیی'],['e','گڵۆپدار']];
 const KDg=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let WZ=null;
-const wzNew=()=>({step:1,place:'',cust:'',L:'',Wd:'',H:'',door:'front',win:'back',pieces:[],color:0,per:0,notes:''});
+const wzNew=()=>({step:1,place:'',cust:'',L:'',Wd:'',H:'',door:'front',win:'right',pieces:[],color:0,per:0,notes:''});
 function wzPiece(k){const p={k,wall:'back',w:'',h:'',d:'',di:'',l:'',doors:0,glass:0,gtype:'smoke',lh:1,slide:0,led:0,col:null,style:k==='sisam'?'s9_a':k==='mez'?'a':''};
  const used=WZ.pieces.map(x=>x.wall),pref=k==='sisam'||k==='tv'||k==='kawantar'?['back','left','right']:k==='mez'?['right','left','back']:['left','back','right'];
  p.wall=pref.find(w=>!used.includes(w))||pref[0];return p}
@@ -1722,29 +1740,36 @@ function wzRows(p,S,H){
 // keep only the part of each row between a and b (x in cm)
 function cropRows(rows,a,b){return rows.map(r=>{let x=0;const out=[];r.modules.forEach(m=>{const x0=x,x1=x+(m.p||0);x=x1;const c0=Math.max(a,x0),c1=Math.min(b,x1);if(c1-c0>.05)out.push({...m,p:Math.round((c1-c0)*10)/10})});return{...r,modules:out}}).filter(r=>r.modules.some(m=>m.type!=='empty'))}
 const pieceRows=(p,S,H)=>{const o=wzRows(p,S,H);if(Array.isArray(o))return{rows:o.map(r=>{const s=r.modules.reduce((a,m)=>a+m.p,0);return{...r,modules:r.modules.map(m=>({...m,p:m.p*S.w/s}))}})};return o};
+// one piece on its own, drawn like the app's samples (inside view with sizes)
+const WZK={kantor:'shusha',jlnwen:'jlnwen',sisam:'sisam',mez:'mez',kawantar:'kawantar',tv:'diwari'};
+function wzPieceJob(j,n){const q=j.wzp&&j.wzp[n];if(!q)return j;const solo=['sisam','tv'].includes(q.k);
+ const rows=solo?q.rows.map(r=>({...r,modules:[...(q.x>.05?[M('empty',q.x)]:[]),...r.modules,...(q.len-q.x-q.w>.05?[M('empty',q.len-q.x-q.w)]:[])]})):q.rows;
+ return {...j,kind:WZK[q.k],W:Math.round(solo?q.len:q.w),D:q.d,rows:structuredClone(rows),gap:0,gapR:0,side:null,side2:null,bed:q.bed?{...q.bed,art:0}:null,mez:q.mez||null,name:WZ_PIECES[q.k]+' · '+j.room,parts:{}}}
 // turn the answers into a job
 function wzJob(){
- const L=num(WZ.L)||400,Wd=num(WZ.Wd)||300,H=num(WZ.H)||280,walls={back:[],left:[],right:[]};let bed=null,mez=null;
+ const L=num(WZ.L)||400,Wd=num(WZ.Wd)||300,H=num(WZ.H)||280,walls={back:[],left:[],right:[]},wzp=[];let bed=null,mez=null;
  const depth=w=>Math.max(0,...WZ.pieces.filter(p=>p.wall===w&&['ward','kawantar'].includes(wzKind(p.k))).map(p=>wzSize(p,Wd,H).d));
  const gap=depth('left'),gapR=depth('right');
  ['back','left','right'].forEach(w=>{const len=w==='back'?L-gap-gapR:Wd,ps=WZ.pieces.filter(p=>p.wall===w);if(!ps.length)return;
   // wardrobes and kitchens without a width share what is left of the wall
-  const fixed=ps.filter(p=>!(wzKind(p.k)==='ward'||p.k==='kawantar')||num(p.w)).reduce((a,p)=>a+wzSize(p,len,H).w,0),free=ps.filter(p=>(wzKind(p.k)==='ward'||p.k==='kawantar')&&!num(p.w)).length;
-  const items=ps.map(p=>{const S=wzSize(p,free?Math.max(60,(len-fixed)/free):len,H);const o=pieceRows(p,S,H);if(WZ.per&&p.col!=null)o.rows.forEach(r=>r.modules.forEach(m=>{if(m.type!=='empty')m.col=p.col}));if(o.bed)bed=o.bed;if(o.mez)mez=o.mez;return{p,w:Math.min(S.w,len),rows:o.rows}});
+  const fixed=ps.filter(p=>!(wzKind(p.k)==='ward'||p.k==='kawantar')||num(p.w)).reduce((a,p)=>{const o=pieceRows(p,wzSize(p,len,H),H);return a+Math.max(...o.rows.map(r=>r.modules.reduce((s,m)=>s+(m.p||0),0)))},0),free=ps.filter(p=>(wzKind(p.k)==='ward'||p.k==='kawantar')&&!num(p.w)).length;
+  const items=ps.map(p=>{const S=wzSize(p,free?Math.max(60,(len-fixed)/free):len,H);const o=pieceRows(p,S,H);if(WZ.per&&p.col!=null)o.rows.forEach(r=>r.modules.forEach(m=>{if(m.type!=='empty')m.col=p.col}));if(o.bed)bed=o.bed;if(o.mez)mez=o.mez;const rw=Math.max(...o.rows.map(r=>r.modules.reduce((a,m)=>a+(m.p||0),0)));if(rw>len+.05)o.rows.forEach(r=>r.modules.forEach(m=>m.p*=len/rw));return{p,w:Math.min(rw,len),rows:o.rows,S,bed:o.bed,mez:o.mez}});
   const tot=items.reduce((a,i)=>a+i.w,0),rest=Math.max(0,len-tot);
   // one bed or TV table alone sits in the middle; side walls fill from the back corner
   let x=ps.length===1&&['sisam','tv','mez'].includes(ps[0].k)&&w==='back'?rest/2:w==='back'?0:rest;
-  items.forEach(i=>{i.rows.forEach(r=>walls[w].push({...r,modules:[...(x>.05?[M('empty',x)]:[]),...r.modules,...(len-x-i.w>.05?[M('empty',len-x-i.w)]:[])]}));x+=i.w})});
+  items.forEach(i=>{wzp.push({i:WZ.pieces.indexOf(i.p),k:i.p.k,wall:w,len,x,w:i.w,d:i.S.d,rows:i.rows,bed:i.bed,mez:i.mez});i.rows.forEach(r=>walls[w].push({...r,modules:[...(x>.05?[M('empty',x)]:[]),...r.modules,...(len-x-i.w>.05?[M('empty',len-x-i.w)]:[])]}));x+=i.w})});
  const emptyRow=len=>[{name:'',yf:0,hf:.01,d:1,modules:[M('empty',len)]}];
  const place=(WZ_PLACES.find(x=>x[0]===WZ.place)||WZ_PLACES[5])[1];
  const j={id:Date.now().toString(36),kind:'wz',place:WZ.place,name:place+' · '+WZ.pieces.map(p=>WZ_PIECES[p.k]).join(' + '),cust:WZ.cust,room:place,W:L,H,D:'',color:WZ.color,
   notes:[WZ.notes,...WZ.pieces.filter(p=>num(p.di)).map(p=>WZ_PIECES[p.k]+': قووڵی ناوەوە '+KDg(num(p.di))+' سم')].filter(Boolean).join(' · '),gap,gapR,
-  rows:walls.back.length?walls.back:emptyRow(L-gap-gapR),side:{W:Wd,rows:walls.left.length?walls.left:emptyRow(Wd)},side2:{W:Wd,rows:walls.right.length?walls.right:emptyRow(Wd)},wz:structuredClone(WZ)};
+  rows:walls.back.length?walls.back:emptyRow(L-gap-gapR),side:{W:Wd,rows:walls.left.length?walls.left:emptyRow(Wd)},side2:{W:Wd,rows:walls.right.length?walls.right:emptyRow(Wd)},wz:structuredClone(WZ),wzp:wzp.sort((a,b)=>a.i-b.i)};
  if(bed)j.bed={...bed,art:0};if(mez)j.mez=mez;
  j.doorAt=WZ.door==='front'?{wall:'front',u0:L-110,u1:L-20}:{wall:WZ.door,u0:20,u1:110};
- if(WZ.win!=='none'){const wl=WZ.win,len=wl==='back'?L:Wd;j.winAt={wall:wl,u0:len/2-60,u1:len/2+60}}
+ if(WZ.win!=='none'){const wl=WZ.win,len=wl==='back'?L:Wd;j.winAt=wl==='back'?{wall:wl,u0:len/2-60,u1:len/2+60}:{wall:wl,u0:30,u1:Math.min(150,len-20)}}
  return j}
 // ---- screens ----
+const wallLen=w=>w==='back'?(num(WZ.L)||400):(num(WZ.Wd)||300);
+const wlTxt=p=>{const L=wallLen(p.wall),w=p.k==='sisam'?0:num(p.w);return w>L?`<b style="color:#b42318">ئەم دیوارە تەنها ${KDg(L)} سمە. دیوارێکی تر هەڵبژێرە یان درێژییەکە کەم بکەرەوە.</b>`:`درێژی ئەم دیوارە: ${KDg(L)} سم`};
 const wzT=['کار لە کوێ دەکەیت؟','زانیاری شوێن','چی دادەنێیت لەوێ؟','پێوانەی هەر شتێک و دیوارەکەی','دەرگا و شووشە','هەڵبژاردنی ڕەنگ','شتی تری پێویست','پوختە و وێنەکان'];
 const chip=(on,attrs,t)=>`<button class="wchip" aria-pressed="${!!on}" ${attrs}>${t}</button>`;
 const fld=(lab,val,attrs)=>`<label class="f">${lab} (سم)<input type="number" inputmode="decimal" placeholder="—" value="${val||''}" ${attrs}></label>`;
@@ -1762,7 +1787,7 @@ function wzRender(){const s=WZ.step,el=$('#wzBody');$('#wzStep').textContent=KDg
   h=`<div class="q">دانەیەک یان زیاتر هەڵبژێرە:</div><div class="wcards">`+ks.map(k=>`<button class="wcard" data-piece="${k}" aria-pressed="${WZ.pieces.some(p=>p.k===k)}"><b>${WZ_PIECES[k]}</b>${com.includes(k)?'<small>باو</small>':''}</button>`).join('')+'</div>'+
   (WZ.pieces.length?`<div class="wbox"><h3>${KDg(WZ.pieces.length)} شت هەڵبژێردران</h3><div class="wchips">${WZ.pieces.map(p=>chip(1,'',WZ_PIECES[p.k])).join('')}</div></div>`:'')}
  if(s===4){h=WZ.pieces.map((p,i)=>`<div class="wbox"><h3>${WZ_PIECES[p.k]}</h3><div class="${WZ_FIELDS[wzKind(p.k)].length>3?'two':'three'}">${WZ_FIELDS[wzKind(p.k)].map(([f,l])=>fld(l,p[f],`data-i="${i}" data-f="${f}"`)).join('')}</div>
-  <div class="wchips">${WZ_WALLS.map(([w,t])=>chip(p.wall===w,`data-i="${i}" data-wall="${w}"`,t)).join('')}</div></div>`).join('')+'<p class="muted" style="font-size:13px">خانەی بەتاڵ لە وێنەکەدا بە چوارگۆشەی بەتاڵ دەمێنێتەوە.</p>'}
+  <div class="wchips">${WZ_WALLS.map(([w,t])=>chip(p.wall===w,`data-i="${i}" data-wall="${w}"`,t)).join('')}</div><p class="muted" data-wl="${i}" style="font-size:13px;margin:0">${wlTxt(p)}</p></div>`).join('')+'<p class="muted" style="font-size:13px">خانەی بەتاڵ لە وێنەکەدا بە چوارگۆشەی بەتاڵ دەمێنێتەوە.</p>'}
  if(s===5){const H=num(WZ.H)||280;h=WZ.pieces.map((p,i)=>{const k=wzKind(p.k);
   if(k==='ward'){const S=wzSize(p,p.wall==='back'?(num(WZ.L)||400):(num(WZ.Wd)||300),H),n=p.doors||wzDoorsDefault(S.w);
    return `<div class="wbox"><h3>${WZ_PIECES[p.k]}</h3>
@@ -1794,8 +1819,9 @@ function wzRender(){const s=WZ.step,el=$('#wzBody');$('#wzStep').textContent=KDg
 function wzPlan(){const L=num(WZ.L)||400,Wd=num(WZ.Wd)||300,k=Math.min(260/L,170/Wd),w=L*k,d=Wd*k,x0=(320-w)/2,y0=20;
  const side=(wl,a,b)=>wl==='back'?[x0+w*a,y0,x0+w*b,y0]:wl==='front'?[x0+w*a,y0+d,x0+w*b,y0+d]:wl==='left'?[x0,y0+d*a,x0,y0+d*b]:[x0+w,y0+d*a,x0+w,y0+d*b];
  let o=`<svg viewBox="0 0 320 ${d+60}" style="width:100%"><rect x="${x0}" y="${y0}" width="${w}" height="${d}" fill="#f7f3ec" stroke="#3b2a1e" stroke-width="5"/>`;
- o+=`<text x="160" y="13" text-anchor="middle" font-size="13" fill="#c8551b" font-weight="700">${num(WZ.L)?KDg(num(WZ.L)):'درێژی'}</text><text x="${x0-12}" y="${y0+d/2}" text-anchor="middle" font-size="13" fill="#c8551b" font-weight="700" transform="rotate(-90 ${x0-12} ${y0+d/2})">${num(WZ.Wd)?KDg(num(WZ.Wd)):'پانی'}</text>`;
- if(WZ.win!=='none'){const [a,b,c,e]=side(WZ.win,.35,.65);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="#7fb2c8" stroke-width="8"/>`}
+ const lt=n=>n?' · '+KDg(n)+' سم':'',T=(x,y,t,r)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#c8551b" font-weight="700"${r?` transform="rotate(${r} ${x} ${y})"`:''}>${t}</text>`;
+ o+=T(160,y0+14,'دیواری پشتەوە'+lt(num(WZ.L)))+T(x0+14,y0+d/2,'دیواری چەپ'+lt(num(WZ.Wd)),-90)+T(x0+w-14,y0+d/2,'دیواری ڕاست'+lt(num(WZ.Wd)),90)+T(x0+w/2-20,y0+d-14,'دیواری پێشەوە');
+ if(WZ.win!=='none'){const Wd0=num(WZ.Wd)||300,[a,b,c,e]=WZ.win==='back'?side('back',.35,.65):side(WZ.win,1-Math.min(150,Wd0-20)/Wd0,1-30/Wd0);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="#7fb2c8" stroke-width="8"/>`}
  const [a,b,c,e]=WZ.door==='front'?side('front',.72,.92):side(WZ.door,.72,.92);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="#a0663a" stroke-width="8"/>`;
  o+=`<text x="160" y="${y0+d+22}" font-size="12" text-anchor="middle" fill="#a0663a">قاوەیی = دەرگا · شین = پەنجەرە</text></svg>`;return o}
 function wzWire(){const b=$('#wzBody'),s=WZ.step,re=()=>wzRender();
@@ -1805,8 +1831,8 @@ function wzWire(){const b=$('#wzBody'),s=WZ.step,re=()=>wzRender();
  b.querySelectorAll('[data-r]').forEach(e=>e.oninput=()=>{WZ[e.dataset.r]=e.value;b.querySelector('.wplan').innerHTML=wzPlan()});
  b.querySelectorAll('[data-door]').forEach(e=>e.onclick=()=>{WZ.door=e.dataset.door;re()});
  b.querySelectorAll('[data-win]').forEach(e=>e.onclick=()=>{WZ.win=e.dataset.win;re()});
- b.querySelectorAll('[data-piece]').forEach(e=>e.onclick=()=>{const k=e.dataset.piece,i=WZ.pieces.findIndex(p=>p.k===k);if(i>=0)WZ.pieces.splice(i,1);else WZ.pieces.push(wzPiece(k));re()});
- b.querySelectorAll('input[data-f]').forEach(e=>e.oninput=()=>{WZ.pieces[+e.dataset.i][e.dataset.f]=e.value});
+ b.querySelectorAll('[data-piece]').forEach(e=>e.onclick=()=>{const k=e.dataset.piece,i=WZ.pieces.findIndex(p=>p.k===k);if(i>=0)WZ.pieces.splice(i,1);else WZ.pieces.push(wzPiece(k));if(WZ.pieces.length===1)WZ.pieces[0].wall='back';else{const ps=WZ.pieces;WZ.pieces=[];ps.forEach(p=>{p.wall=wzPiece(p.k).wall;WZ.pieces.push(p)})}re()});
+ b.querySelectorAll('input[data-f]').forEach(e=>e.oninput=()=>{const i=+e.dataset.i;WZ.pieces[i][e.dataset.f]=e.value;const n=b.querySelector(`[data-wl="${i}"]`);if(n)n.innerHTML=wlTxt(WZ.pieces[i])});
  b.querySelectorAll('[data-wall]').forEach(e=>e.onclick=()=>{WZ.pieces[+e.dataset.i].wall=e.dataset.wall;re()});
  b.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>{const p=WZ.pieces[+e.dataset.i],H=num(WZ.H)||280,f=e.dataset.st,d=+e.dataset.v;
   if(f==='doors'){const n0=p.doors||wzDoorsDefault(wzSize(p,p.wall==='back'?(num(WZ.L)||400):(num(WZ.Wd)||300),H).w);p.doors=Math.max(1,Math.min(12,n0+d));p.glass=Math.min(p.glass,p.doors)}
@@ -1822,7 +1848,7 @@ function wzWire(){const b=$('#wzBody'),s=WZ.step,re=()=>wzRender();
  b.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{const j=WZ._job,g=e.dataset.go;
   if(g==='save'){jobs.push(structuredClone(j));store();renderJobs();toast('لە کارەکانم پاشەکەوت کرا');return}
   if(g==='3d'){open3d(j);return}
-  J=structuredClone(j);view=g;$$('#views .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===view));fillForm();go('edit')});
+  J=structuredClone(j);view=g==='spec'&&j.wzp&&j.wzp.length?'spec:0':g;$$('#views .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===view));fillForm();go('edit')});
 }
 const WZ_ICON={bed:'<svg viewBox="0 0 64 48"><rect x="6" y="20" width="52" height="16" rx="3" fill="#c9a57a"/><rect x="6" y="10" width="12" height="14" rx="2" fill="#8a5a3b"/><rect x="20" y="16" width="14" height="6" rx="3" fill="#fff" stroke="#bbb"/><path d="M8 36v6M56 36v6" stroke="#5d3b25" stroke-width="3"/></svg>',
  back:'<svg viewBox="0 0 64 48"><rect x="8" y="4" width="48" height="40" rx="2" fill="#ece4d3" stroke="#9a6b47" stroke-width="2"/><path d="M24 4v40M40 4v40" stroke="#9a6b47" stroke-width="2"/></svg>',
