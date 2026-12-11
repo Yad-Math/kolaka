@@ -104,7 +104,7 @@ const look=new THREE.Vector3(...V.look),cp=new THREE.Vector3(...V.cp),v0=cp.clon
 const R0=v0.length(),TH0=Math.atan2(v0.x,v0.z),PH0=Math.asin(v0.y/R0),FOV0=cam.fov;
 const tgt=look.clone();let th=TH0,ph=PH0,rad=R0,want=null;
 function fitRad(){const f0=Math.tan(FOV0*Math.PI/360)*1.5,f=Math.tan(cam.fov*Math.PI/360)*cam.aspect;return R0*Math.max(1,f0/f)}
-function place(){th=Math.max(TH0-1.2,Math.min(TH0+1.2,th));ph=Math.max(-.05,Math.min(1.1,ph));rad=Math.max(60,Math.min(R0*2.2,rad));
+function place(){th=Math.max(TH0-1.45,Math.min(TH0+1.45,th));ph=Math.max(-.05,Math.min(1.1,ph));rad=Math.max(60,Math.min(R0*2.2,rad));
  tgt.x=Math.max(0,Math.min(V.W,tgt.x));tgt.y=Math.max(30,Math.min(V.H,tgt.y));tgt.z=Math.max(0,Math.min(V.Lw+150,tgt.z));
  const pos=r=>cam.position.set(tgt.x+r*Math.sin(th)*Math.cos(ph),tgt.y+r*Math.sin(ph),tgt.z+r*Math.cos(th)*Math.cos(ph));
  pos(rad);let k=0;while(k++<60&&(cam.position.x<8||cam.position.x>V.W-8||cam.position.z>V.Lw+590||cam.position.y>V.H-8)){rad*=.96;pos(rad)} // stay inside the room
