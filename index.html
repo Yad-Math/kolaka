@@ -20,6 +20,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Tahoma,"Noto Sans Arabic","Segoe UI",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
+/* phones zoom in on any box with text under 16px and stay zoomed: keep boxes at 16px on touch screens */
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right));flex-wrap:wrap}
 body{padding-bottom:env(safe-area-inset-bottom)}
 header h1{font-size:19px;margin:0;flex:1;white-space:nowrap}
