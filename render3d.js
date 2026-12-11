@@ -13,8 +13,12 @@ function build(J,opt){
  const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
  const C1=J.c1,C2=J.c2;
  const walnutT=woodTex('#6a4a33','#2e1d12',512,1024),walnut=new THREE.MeshStandardMaterial({map:walnutT,roughness:.6,color:'#ffffff'});
- const carc=J.wood?walnut:new THREE.MeshStandardMaterial({map:woodTex(C2,'#20140c',512,1024),roughness:.6});
- const front=J.wood?new THREE.MeshStandardMaterial({map:woodTex(C1,'#2a1a10',512,1024),roughness:.55}):new THREE.MeshStandardMaterial({color:new THREE.Color(C1).multiplyScalar(.9),roughness:.6,envMapIntensity:.5});
+ const FIN=J.fin||(J.wood?'w':'m'),GL=FIN==='g';
+ // painted MDF colour as it looks under the room lights: linear colour, darker shades toned down a little more
+ const paint=h=>{const c=new THREE.Color(h).convertSRGBToLinear(),l=.2126*c.r+.7152*c.g+.0722*c.b;return c.multiplyScalar(.55+.4*Math.min(1,l*1.4))};
+ // MDF finish: wood grain body for wood and two-colour; plain painted body for matte and high gloss
+ const carc=(FIN==='w'||FIN==='t')?new THREE.MeshStandardMaterial({map:woodTex(C2,'#20140c',512,1024),roughness:.6}):new THREE.MeshStandardMaterial({color:paint(C2).lerp(paint(C1),.55),roughness:GL?.12:.6,envMapIntensity:GL?1.1:.5});
+ const front=J.wood?new THREE.MeshStandardMaterial({map:woodTex(C1,'#2a1a10',512,1024),roughness:.55}):GL?new THREE.MeshPhysicalMaterial({color:paint(C1),roughness:.08,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.2}):new THREE.MeshStandardMaterial({color:paint(C1),roughness:.6,envMapIntensity:.5});
  const black=new THREE.MeshStandardMaterial({color:'#151515',roughness:.35,metalness:.6});
  const glass=new THREE.MeshPhysicalMaterial({color:'#120d09',transparent:true,opacity:.6,roughness:.04,metalness:0,clearcoat:.3,envMapIntensity:.45,depthWrite:false});
  const led=new THREE.MeshBasicMaterial({color:'#fff3d6'});
