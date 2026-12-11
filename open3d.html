@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>کۆڵەکە · کردنەوەی دەرگا و چەکمەجە</title>
+<title>ئاسانکار · کردنەوەی دەرگا و چەکمەجە</title>
+<script src="i18n.js"></script>
 <style>
 @font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 @font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
@@ -25,7 +26,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d8d0c5;font-family:'N
 <body>
 <div id="load">ئامادە دەکرێت…</div>
 <canvas id="c"></canvas>
-<div class="top"><b id="ttl">کۆڵەکە</b><span>کلیک لە دەرگا یان چەکمەجە بکە</span></div><button id="back">→ گەڕانەوە</button>
+<div class="top"><b id="ttl">ئاسانکار</b><span>کلیک لە دەرگا یان چەکمەجە بکە</span></div><button id="back">→ گەڕانەوە</button>
 <div id="hint">👆 کلیک لە دەرگایەک یان چەکمەجەیەک بکە، دەکرێتەوە.<br>دووبارە کلیکی لێ بکەوە، دادەخرێتەوە.<br>بە پەنجە ڕایبکێشە بۆ سوڕاندن، بە دوو پەنجە گەورە و بچووکی بکە و بیجوڵێنە.<br>💡 کلیک لە ئاوێنە، چرا یان لیدەکان بکە بۆ هەڵکردن و کوژاندنەوە.<br><small id="rot">بۆ وێنەی گەورەتر مۆبایلەکە بە پانی بگرە.</small></div>
 <div class="bar"><button class="pri" id="openAll">هەمووی بکەرەوە</button><button id="closeAll">هەمووی دابخە</button><button id="led">💡 لید</button><button id="front">سەرەتا</button></div>
 <script src="three.min.js"></script>
@@ -37,8 +38,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d8d0c5;font-family:'N
 const $=id=>document.getElementById(id);
 $('back').onclick=()=>{if(history.length>1)history.back();else location.href='index.html'};
 let JOB=null;try{JOB=JSON.parse(localStorage.getItem('kolaka.open3d')||'null')}catch(e){}
-if(!JOB||!JOB.data){$('load').innerHTML='سەرەتا لە کۆڵەکە نموونەیەک بکەرەوە و لە هەنگاوی ٥ «🚪 بیکەرەوە» دابگرە.<br><br><a href="index.html">بڕۆ بۆ کۆڵەکە</a>';$('load').style.cssText+='display:block;text-align:center;padding:30vh 30px 0;line-height:1.9';$('hint').remove();document.querySelector('.bar').remove();return}
-$('ttl').textContent=JOB.name||'کۆڵەکە';
+if(!JOB||!JOB.data){$('load').innerHTML='سەرەتا لە ئاسانکار نموونەیەک بکەرەوە و لە هەنگاوی ٥ «🚪 بیکەرەوە» دابگرە.<br><br><a href="index.html">بڕۆ بۆ ئاسانکار</a>';$('load').style.cssText+='display:block;text-align:center;padding:30vh 30px 0;line-height:1.9';$('hint').remove();document.querySelector('.bar').remove();return}
+$('ttl').textContent=JOB.name||'ئاسانکار';
 const cv=$('c');
 const V=window.kolakaReal(JOB.data,{...JOB.opt,w:innerWidth,h:innerHeight,live:cv});
 const {R,S,cam,parts,mods,led,glowM}=V;
