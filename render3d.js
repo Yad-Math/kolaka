@@ -17,8 +17,12 @@ function build(J,opt){
  // painted MDF colour as it looks under the room lights: linear colour, darker shades toned down a little more
  const paint=h=>{const c=new THREE.Color(h).convertSRGBToLinear(),l=.2126*c.r+.7152*c.g+.0722*c.b;return c.multiplyScalar(.55+.4*Math.min(1,l*1.4))};
  // MDF finish: wood grain body for wood and two-colour; plain painted body for matte and high gloss
- const carc=(FIN==='w'||FIN==='t')?new THREE.MeshStandardMaterial({map:woodTex(C2,'#20140c',512,1024),roughness:.6}):new THREE.MeshStandardMaterial({color:paint(C2).lerp(paint(C1),.55),roughness:GL?.12:.6,envMapIntensity:GL?1.1:.5});
- const front=J.wood?new THREE.MeshStandardMaterial({map:woodTex(C1,'#2a1a10',512,1024),roughness:.55}):GL?new THREE.MeshPhysicalMaterial({color:paint(C1),roughness:.08,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.2}):new THREE.MeshStandardMaterial({color:paint(C1),roughness:.6,envMapIntensity:.5});
+// materials for a colour; a module with its own colour (m.c1) swaps them while it is built
+ const matsFor=(C1,C2,FIN,WOOD)=>{const GL=FIN==='g';return [WOOD?new THREE.MeshStandardMaterial({map:woodTex(C1,'#2a1a10',512,1024),roughness:.55}):GL?new THREE.MeshPhysicalMaterial({color:paint(C1),roughness:.08,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.2}):new THREE.MeshStandardMaterial({color:paint(C1),roughness:.6,envMapIntensity:.5}),
+  (FIN==='w'||FIN==='t')?new THREE.MeshStandardMaterial({map:woodTex(C2,'#20140c',512,1024),roughness:.6}):new THREE.MeshStandardMaterial({color:paint(C2).lerp(paint(C1),.55),roughness:GL?.12:.6,envMapIntensity:GL?1.1:.5})]};
+ const MATS={};const matsOf=m=>{const k=m.c1+m.c2+m.fin;return MATS[k]||(MATS[k]=matsFor(m.c1,m.c2,m.fin,m.wood))};
+ let carc=(FIN==='w'||FIN==='t')?new THREE.MeshStandardMaterial({map:woodTex(C2,'#20140c',512,1024),roughness:.6}):new THREE.MeshStandardMaterial({color:paint(C2).lerp(paint(C1),.55),roughness:GL?.12:.6,envMapIntensity:GL?1.1:.5});
+ let front=J.wood?new THREE.MeshStandardMaterial({map:woodTex(C1,'#2a1a10',512,1024),roughness:.55}):GL?new THREE.MeshPhysicalMaterial({color:paint(C1),roughness:.08,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.2}):new THREE.MeshStandardMaterial({color:paint(C1),roughness:.6,envMapIntensity:.5});
  const black=new THREE.MeshStandardMaterial({color:'#151515',roughness:.35,metalness:.6});
  const glass=new THREE.MeshPhysicalMaterial({color:'#120d09',transparent:true,opacity:.6,roughness:.04,metalness:0,clearcoat:.3,envMapIntensity:.45,depthWrite:false});
  const led=new THREE.MeshBasicMaterial({color:'#fff3d6'});
@@ -31,6 +35,7 @@ function build(J,opt){
  const soft=new THREE.MeshStandardMaterial({color:'#f3efe8',roughness:1}),pillow=new THREE.MeshStandardMaterial({color:'#e9e2d6',roughness:1}),throwM=new THREE.MeshStandardMaterial({color:'#b8a38a',roughness:1});
  const reflTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=512;const g=c.getContext('2d');const band=(x,w,a)=>{g.save();g.translate(128,256);g.rotate(-.5);const gr=g.createLinearGradient(x-w,0,x+w,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,`rgba(255,255,255,${a})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-w,-600,2*w,1200);g.restore()};band(-40,38,.55);band(30,14,.4);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
  const reflM=new THREE.MeshBasicMaterial({map:reflTex,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending});
+ const glassBronze=new THREE.MeshPhysicalMaterial({color:'#5a3816',transparent:true,opacity:.62,roughness:.04,clearcoat:.3,envMapIntensity:.5,depthWrite:false});
  const glassLight=new THREE.MeshPhysicalMaterial({color:'#cfe0e4',transparent:true,opacity:.28,roughness:.05,envMapIntensity:.8,depthWrite:false});
  const stone=new THREE.MeshStandardMaterial({color:'#e8e4dd',roughness:.35});
  const box=(x0,x1,y0,y1,z0,z1,m,par,cast=true)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);g.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.castShadow=cast;g.receiveShadow=true;(par||S).add(g);return g};
@@ -82,6 +87,9 @@ function build(J,opt){
  const leaf=(a,b,side,d,par,uid)=>{if(!LIVE){const f=(x0,x1,y0,y1,z0,z1,m,c)=>box(x0,x1,y0,y1,z0,z1,m,par,c);f.add=o=>par.add(o);return f}
   const hx=side==='L'?a:b,g=new THREE.Group();g.position.set(hx,0,d);par.add(g);g.userData={kind:'door',sign:side==='L'?-1:1,t:0,to:0,uid};LIVE.parts.push(g);
   const f=(x0,x1,y0,y1,z0,z1,m,c)=>box(x0-hx,x1-hx,y0,y1,z0-d,z1-d,m,g,c);f.add=o=>{o.position.x-=hx;o.position.z-=d;g.add(o)};return f};
+ const slideLeaf=(a,b,i,d,par,uid)=>{const dz=i%2?-2.2:0;if(!LIVE){const f=(x0,x1,y0,y1,z0,z1,m,c)=>box(x0,x1,y0,y1,z0+dz,z1+dz,m,par,c);f.add=o=>{o.position.z+=dz;par.add(o)};return f}
+  const g=new THREE.Group();par.add(g);g.userData={kind:'slide',axis:'x',dist:(i%2?-1:1)*(b-a)*.92,t:0,to:0,uid};LIVE.parts.push(g);
+  const f=(x0,x1,y0,y1,z0,z1,m,c)=>box(x0,x1,y0,y1,z0+dz,z1+dz,m,g,c);f.add=o=>{o.position.z+=dz;g.add(o)};return f};
  const stacks=(x0,x1,y,hmax,d,par,soft)=>{const cols=soft?['#e9e3d8','#c9b8a6','#8c6f56','#d8cdbd','#a39a8e','#efe9df']:['#8a7b6a','#3d4a5a','#c9bfb1','#6b5d4f','#a08f7a','#2c3440'];
   const sw=soft?34:26;let k=0;for(let x=x0+4;x+sw<x1-3;x+=sw+3,k++){const hh=Math.max(4,Math.min(hmax-5,soft?24+(k%3)*6:12+(k%3)*5));box(x,x+sw,y,y+hh,8,d-12,new THREE.MeshStandardMaterial({color:cols[k%6],roughness:1}),par)}};
  const outerDrawer=(x0,x1,a,b,d,par,uid)=>{const g=slider(par,'z',Math.min(45,d*.75),uid);box(x0+.2,x1-.2,a,b,d-1.8,d,front,g);box((x0+x1)/2-12,(x0+x1)/2+12,b-2.2,b-1.4,d,d+1.2,black,g);
@@ -224,7 +232,12 @@ function build(J,opt){
  // one wall of units, in local coords: x along wall, z out of wall
  const unitWall=(rows,par)=>{rows.forEach(r=>{const d=r.d||60,y0=r.y,y1=r.y+r.h,pl=r.pl||0;
    if(r.counter){const ms=r.mods.filter(m=>m.type!=='empty'&&!/^fridge/.test(m.type));if(ms.length){const a=Math.min(...ms.map(m=>m.x)),b=Math.max(...ms.map(m=>m.x+m.w));box(a,b,y1-4,y1,0,d+2,stone,par)}}
-   r.mods.forEach(m=>{if(m.type==='empty')return;const PAR=par;{const par=new THREE.Group();PAR.add(par);par.userData.mod=m;const uid='u'+(UID++);par.userData.uid=uid;if(LIVE)LIVE.mods.push(par);
+   if(r.led){const ms=r.mods.filter(m=>m.type!=='empty');if(ms.length){const a=Math.min(...ms.map(m=>m.x))+2,b=Math.max(...ms.map(m=>m.x+m.w))-2;
+    if(r.led==='back'){box(a+4,b-4,y1-2.5,y1-1.2,-.4,.6,led,par,false);glow(a-10,b+10,y1+14,.4,46,par)}
+    else if(r.led==='under'){box(a,b,y0-.9,y0-.2,d-6,d-4,led,par,false);glow(a,b,y0-1,d-3,30,par)}
+    else{box(a,b,y1+.1,y1+.9,d-2.5,d-1.2,led,par,false);glow(a,b,y1+10,d-.5,24,par);if(pl)box(a,b,y0+1,y0+1.8,d-6.2,d-5.6,led,par,false)}}}
+   r.mods.forEach(m=>{if(m.type==='empty')return;const keep=[front,carc];if(m.c1)[front,carc]=matsOf(m);try{modOne(m)}finally{[front,carc]=keep}});
+   function modOne(m){const PAR=par;{const par=new THREE.Group();PAR.add(par);par.userData.mod=m;const uid='u'+(UID++);par.userData.uid=uid;if(LIVE)LIVE.mods.push(par);
     if(special(m,r,par))return;afterMod(m,r,par);const x0=m.x,x1=m.x+m.w;
     // carcass
     box(x0,x1,y0+pl,y0+pl+1.8,0,d-2,carc,par);box(x0,x1,y1-1.8,y1,0,d-2,carc,par);box(x0,x0+1.8,y0+pl,y1,0,d-2,carc,par);box(x1-1.8,x1,y0+pl,y1,0,d-2,carc,par);box(x0,x1,y0+pl,y1,0,1,carc,par);
@@ -244,7 +257,7 @@ function build(J,opt){
        box(x0+1.8,x1-1.8,fy0+3+fh*.255,fy0+5+fh*.255,1,d-5,carc,par)}}
       for(let i=0;i<n;i++){const a=x0+i*lw+.2,b=a+lw-.4,f=1.6,B=leaf(a,b,i%2===0?'L':'R',d,par,uid);
        B(a,a+f,fy0,fy1,d-3.5,d-1.5,black);B(b-f,b,fy0,fy1,d-3.5,d-1.5,black);B(a,b,fy0,fy0+f,d-3.5,d-1.5,black);B(a,b,fy1-f,fy1,d-3.5,d-1.5,black);
-       const gl=new THREE.Mesh(new THREE.BoxGeometry(b-a-2*f,fh-2*f,.5),m._light?glassLight:glass);gl.position.set((a+b)/2,(fy0+fy1)/2,d-2.5);gl.renderOrder=5;B.add(gl);if(!m._light){const rp=new THREE.Mesh(new THREE.PlaneGeometry(b-a-2*f,fh-2*f),reflM);rp.position.set((a+b)/2,(fy0+fy1)/2,d-2.2);rp.renderOrder=6;B.add(rp)}
+       const gl=new THREE.Mesh(new THREE.BoxGeometry(b-a-2*f,fh-2*f,.5),m._light?glassLight:m.tint==='bronze'?glassBronze:glass);gl.position.set((a+b)/2,(fy0+fy1)/2,d-2.5);gl.renderOrder=5;B.add(gl);if(!m._light){const rp=new THREE.Mesh(new THREE.PlaneGeometry(b-a-2*f,fh-2*f),reflM);rp.position.set((a+b)/2,(fy0+fy1)/2,d-2.2);rp.renderOrder=6;B.add(rp)}
        const hx=i%2===0?b-f/2:a+f/2;B(hx-.6,hx+.6,fy0+fh*.4,fy0+fh*.6,d-1.5,d+.8,black)}}
      return}
     if(m.type==='space')return;
@@ -258,10 +271,12 @@ function build(J,opt){
     if(m.type==='drawers'){const n=m.n||3;for(let i=0;i<n;i++){const a=fy0+fh*i/n+.2,b=fy0+fh*(i+1)/n-.2;if(LIVE){outerDrawer(x0,x1,a,b,d,par,uid);continue}box(x0+.2,x1-.2,a,b,d-1.8,d,front,par);box((x0+x1)/2-12,(x0+x1)/2+12,b-2.2,b-1.4,d,d+1.2,black,par)}return}
     // doors
     const n=m.n||1,lw=(x1-x0)/n;if(LIVE&&m.type==='doors')interior(m,x0,x1,fy0,fy1,fh,d,par,uid);
-    for(let i=0;i<n;i++){const a=x0+i*lw+.2,b=a+lw-.4,B=leaf(a,b,n===1||i%2===0?'L':'R',d,par,uid);B(a,b,fy0,fy1,d-1.8,d,front);
+    for(let i=0;i<n;i++){const a=x0+i*lw+.2,b=a+lw-.4,B=m.slide?slideLeaf(a,b,i,d,par,uid):leaf(a,b,n===1||i%2===0?'L':'R',d,par,uid);B(a,b,fy0,fy1,d-1.8,d,front);
+     if(m.mirr)B(a+2.5,b-2.5,fy0+3,fy1-3,d,d+.3,mirrorM);
+     if(m.slide){const gx=i%2?a+1.2:b-1.2;B(gx-.5,gx+.5,fy0+fh*.1,fy1-fh*.1,d,d+.6,black);continue}
      const hx=n===1?(b-4):(i%2===0?b-3:a+3);const short=fh<100;const hl=short?Math.min(28,fh*.5):fh*.55;const hy=short?fy0+fh*.25:fy0+fh*.2;
      B(hx-.7,hx+.7,hy,hy+hl,d,d+2.2,black)}
-   }})})};
+   }}})};
  const back=new THREE.Group();S.add(back);unitWall(J.rows,back);
  if(J.side){const g=new THREE.Group();g.position.set(0,0,Lw);g.rotation.y=Math.PI/2;S.add(g);unitWall(J.side.rows,g)}
  if(J.side2){const g=new THREE.Group();g.position.set(W,0,Lw);g.rotation.y=Math.PI/2;g.scale.z=-1;S.add(g);unitWall(J.side2.rows,g)}
