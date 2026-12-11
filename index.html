@@ -80,6 +80,8 @@ input[type=number]{direction:ltr;text-align:center}
 .sw i{display:block;width:100%;height:42px;border-radius:8px;border:2px solid var(--line);box-shadow:inset 0 -6px 10px #0000001a}
 .sw[aria-pressed=true] i{outline:3px solid var(--acc);outline-offset:1px}
 .sw[aria-pressed=true]{font-weight:700;color:var(--acc)}
+.sw.more i{display:flex;align-items:center;justify-content:center;background:var(--soft);border-style:dashed;border-color:var(--acc);color:var(--acc);font-size:20px;font-weight:700;font-style:normal;box-shadow:none}
+.sw.more{color:var(--acc);font-weight:700}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
 #toast.on{opacity:1}
 dialog{border:0;border-radius:14px;padding:0;max-width:min(1100px,96vw);width:100%;background:var(--card);color:var(--ink)}
@@ -258,7 +260,8 @@ const COLORS=[['سپی','#f4f2ec','#d9d4c8','m'],['کرێمی و دار','#ece4d
  ['سپی بەفری','#fbfbf9','#e4e3df','m'],['کرێمی','#ece4d3','#d6cbb4','m'],['شیری','#f1ebdf','#ddd3c1','m'],['بێژ','#d9c7a8','#bfa983','m'],['کاپوچینۆ','#a88b72','#8b6f58','m'],['قاوەیی','#7b5a45','#5d4232','m'],['ماڕۆنی','#6b2a2a','#4e1d1d','m'],['ماڕۆنی تاریک (بۆردۆ)','#4f1c22','#361217','m'],['ڕەساسی کاڵ','#cfd1d2','#b5b8ba','m'],['ئەنتراسیت','#4a4e53','#35383c','m'],['شینی تاریک','#2f3d55','#222c3e','m'],['سەوزی زەیتوونی','#6f7356','#55593f','m'],
  ['سپی بریقەدار','#fdfdfc','#e8e7e3','g'],['کرێمی بریقەدار','#f2e8d5','#ddd0b8','g'],['ڕەساسی بریقەدار','#b9bcbf','#9a9da0','g'],['ماڕۆنی بریقەدار','#5e1c24','#44141a','g'],['ڕەشی بریقەدار','#202124','#111','g'],['قاوەیی بریقەدار','#6a4a3a','#4d3528','g'],
  ['گوێزی تاریک','#5a3a26','#3b2517','w'],['گوێزی ئەمریکی','#7a5236','#523521','w'],['بەڕووی سپی','#ddd0bc','#b9a88f','w'],['بەڕووی خۆڵەمێشی','#a59a8c','#7f7467','w'],['بەڕووی زێڕین','#c4934f','#9a6d33','w'],['ساجی تاریک','#6e4a2c','#4d321c','w'],['گێلاس','#9c5a3c','#733e26','w'],['زان','#d2a77a','#ad8257','w'],['وێنگی','#3e2c23','#261a14','w'],['ماهۆگنی','#6e3326','#4c2219','w'],
- ['ڕەساسی و گوێز','#b4b6b8','#5d3b25','t'],['سپی و ڕەش','#f4f2ec','#2a2b2e','t'],['کرێمی و ماڕۆنی','#ece4d3','#6b2a2a','t'],['بێژ و ساج','#d9c7a8','#6e4a2c','t'],['ئەنتراسیت و بەڕوو','#4a4e53','#b08a5e','t']];
+ ['ڕەساسی و گوێز','#b4b6b8','#5d3b25','t'],['سپی و ڕەش','#f4f2ec','#2a2b2e','t'],['کرێمی و ماڕۆنی','#ece4d3','#6b2a2a','t'],['بێژ و ساج','#d9c7a8','#6e4a2c','t'],['ئەنتراسیت و بەڕوو','#4a4e53','#b08a5e','t'],
+ ['کرێمی کاڵ','#efe6d2','#d9ccb2','m'],['عاجی','#eee3c8','#d6c8a8','m'],['سپی ئێسکی','#ece7dc','#d3ccbd','m'],['کاشمیر','#d8ccbd','#bfb19f','m'],['خۆڵەمێشی گەرم','#b8afa3','#9c9387','m'],['ڕەساسی بەردین','#9a958d','#807b73','m'],['ڕەساسی تۆخ','#6f7377','#575a5e','m'],['ڕەشی تەواو','#1d1e20','#121314','m'],['تۆفی','#a57a52','#875f3c','m'],['مۆکا','#6f5546','#574135','m'],['شۆکۆلاتەیی','#4a3328','#35241c','m'],['ماڕۆنی کاڵ','#8a3b3b','#6c2c2c','m'],['شەرابی','#5a1e2b','#40141e','m'],['پەمەیی کاڵ','#d8b4ac','#bf978e','m'],['شینی ئاسمانی','#a9c1d1','#8ca5b6','m'],['شینی ئیندیگۆ','#34405e','#252f47','m'],['سەوزی تۆخ','#3e5446','#2d3e33','m'],['سەوزی نەعنایی','#a7b49c','#8b987f','m'],['زەردی خەردەلی','#c29a3a','#a17d26','m'],['پرتەقاڵی خاکی','#b8684a','#985237','m'],['شیری بریقەدار','#f1ebdf','#dcd3c2','g'],['بێژی بریقەدار','#d9c7a8','#bfab89','g'],['کاپوچینۆی بریقەدار','#a88b72','#8b6f58','g'],['ئەنتراسیتی بریقەدار','#3f4348','#2c2f33','g'],['ڕەساسی کاڵی بریقەدار','#d3d5d6','#b9bbbc','g'],['شەرابی بریقەدار','#4b1621','#350f17','g'],['شینی تاریکی بریقەدار','#263550','#1a253a','g'],['سەوزی تاریکی بریقەدار','#2f4638','#213228','g'],['پەمەیی بریقەدار','#dcb3ad','#c39892','g'],['کاشمیری بریقەدار','#d6c9b8','#bcae9b','g'],['مۆکای بریقەدار','#5f4639','#46322a','g'],['سپی ئێسکی بریقەدار','#efe9dc','#d7cfbf','g'],['عاجی بریقەدار','#f0e5c9','#d8caa9','g'],['شامپانیا','#cdb88f','#b09a70','g'],['بەڕووی سۆنۆما','#c8a577','#9e7b4f','w'],['بەڕووی هاڵیفاکس','#b58a5c','#7f5a36','w'],['بەڕووی ئەنتیک','#8e6a45','#5f4329','w'],['بەڕووی دووکەڵی','#6d5a48','#463830','w'],['بەڕووی کەناری','#d9c3a0','#b49c76','w'],['بەڕووی ڕەش','#3b3029','#221b17','w'],['گوێزی کانیۆن','#7d5a3d','#553b26','w'],['گوێزی کاڵ','#a47852','#79542f','w'],['گوێزی ئیتاڵی','#6b4630','#46291a','w'],['ساجی کاڵ','#a8805a','#7b5735','w'],['ئەلم','#9b7b5a','#6f5236','w'],['داری زەیتوون','#a68a5c','#76603a','w'],['سنەوبەر','#dcb987','#b48f5c','w'],['ئاش','#d4c2a2','#ab9775','w'],['ئەکاشیا','#b58250','#83562e','w'],['زێبرانۆ','#b89a70','#6e5333','w'],['ڕۆزوود','#5a2e22','#3a1b13','w'],['ماپڵ','#e0c49a','#bb9c6e','w'],['سپی و گوێز','#f4f2ec','#5d3b25','t'],['کاپوچینۆ و گوێزی تاریک','#a88b72','#3b2517','t'],['ماڕۆنی و بەڕوو','#6b2a2a','#b08a5e','t'],['ڕەساسی کاڵ و ساج','#cfd1d2','#6e4a2c','t']];
 const CGROUPS=[['مات (یەک ڕەنگ)','m'],['بریقەدار (هایگلۆس)','g'],['داری (تەختەی دار)','w'],['دوو ڕەنگ: دەرگا و لەش','t']];
 const swBg=c=>{const [a,b,f]=[c[1],c[2],c[3]];
  if(f==='w')return `repeating-linear-gradient(97deg,${a} 0 5px,${b}55 5px 6px,${a} 6px 11px,${b}33 11px 12px),${a}`;
@@ -1435,12 +1438,21 @@ function renderParts(){
  box.querySelectorAll('[data-p]').forEach(e=>e.onchange=()=>{const P=PS.find(p=>p.k===e.dataset.p),k=e.dataset.k;(J.parts[P.k]=J.parts[P.k]||{})[k]=e.value;applyPart(J,P,k,e.value);renderRows();redraw()});
 }
 
+// colours: each group shows a few (first ones + the chosen one); «زیاتر» opens the rest of that group
+const COPEN=new Set(),CFEW=3,FEW={m:[0,12,17],g:[23,26,27],w:[4,5,7],t:[9,10,42]},KD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function renderColors(){
+ $('#colors').innerHTML=CGROUPS.map(([gt,f])=>{const ids=COLORS.map((c,i)=>i).filter(i=>COLORS[i][3]===f),open=COPEN.has(f);
+  let show=open?ids:(FEW[f]||ids.slice(0,CFEW));if(!open&&ids.includes(J.color)&&!show.includes(J.color))show=[...show.slice(0,CFEW-1),J.color];
+  const more=ids.length>CFEW?`<button class="sw more" data-g="${f}"><i>${open?'−':KD(ids.length-show.length)+'+'}</i>${open?'کەمتر':'زیاتر'}</button>`:'';
+  return `<div class="cg">${gt}</div><div class="grp">`+show.map(i=>{const c=COLORS[i];return `<button class="sw" title="${c[0]}" aria-pressed="${i===J.color}" data-i="${i}"><i style="background:${swBg(c)}"></i>${c[0]}</button>`}).join('')+more+'</div>'}).join('');
+ $$('#colors .sw[data-i]').forEach(b=>b.onclick=()=>{J.color=+b.dataset.i;renderColors();redraw()});
+ $$('#colors .sw.more').forEach(b=>b.onclick=()=>{const g=b.dataset.g;COPEN.has(g)?COPEN.delete(g):COPEN.add(g);renderColors()});
+}
 /* ---------- editor form ---------- */
 function fillForm(){
  $$('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===J.kind));
  $('#cust').value=J.cust||'';$('#room').value=J.room||'';$('#W').value=J.W||'';$('#H').value=J.H||'';$('#D').value=J.D||'';$('#notes').value=J.notes||'';
- $('#colors').innerHTML=CGROUPS.map(([gt,f])=>`<div class="cg">${gt}</div><div class="grp">`+COLORS.map((c,i)=>c[3]!==f?'':`<button class="sw" title="${c[0]}" aria-pressed="${i===J.color}" data-i="${i}"><i style="background:${swBg(c)}"></i>${c[0]}</button>`).join('')+'</div>').join('');
- $$('#colors .sw').forEach(b=>b.onclick=()=>{J.color=+b.dataset.i;fillForm()});
+ renderColors();
  renderParts();renderRows();redraw();
 }
 function renderRows(){
