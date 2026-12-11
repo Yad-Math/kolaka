@@ -120,20 +120,35 @@ function build(J,opt){
   const bt=st==='none'?33:35;
   if(st==='none'){rbox(BW,13,L,2.2,frM,par,[cx,bt-6.5,L/2]);[[x0+7,8],[x1-7,8],[x0+7,L-8],[x1-7,L-8]].forEach(([x,z])=>cyl(1.6,1.2,bt-13,m.frame==='wood'?walnut:black,par,[x,(bt-13)/2,z],16));
    const sh=new THREE.Mesh(new THREE.PlaneGeometry(BW,L),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.18,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(cx,.5,L/2);par.add(sh)}
-  else{rbox(BW,bt-1.5,L,2.6,frM,par,[cx,(bt-1.5)/2+1.5,L/2]);box(x0+3,x1-3,0,1.5,3,L-3,black,par);
-   if(st==='drawers'){const n=2,zz0=48,zz1=L-8,lz=(zz1-zz0)/n;[[x0-.6,-1],[x1+.6,1]].forEach(([sx,dir])=>{for(let k=0;k<n;k++){const za=zz0+k*lz+.6,zb=za+lz-1.2;const pp=LIVE?slider(par,'x',dir*38):par;box(dir<0?sx-.8:sx,dir<0?sx:sx+.8,5,bt-5,za,zb,front,pp);box(dir<0?sx-.5:sx-.3,dir<0?sx+.3:sx+.5,4.4,bt-4.4,za-.9,za-.2,black,pp,false);box(dir<0?sx-2.2:sx+.8,dir<0?sx-.8:sx+2.2,bt-10,bt-8.4,(za+zb)/2-16,(za+zb)/2+16,black,pp);if(LIVE)box(dir<0?sx:sx-36,dir<0?sx+36:sx,6,bt-7,za+1,zb-1,drawerIn,pp)}})}
+  else{const liftLive=LIVE&&st==='lift';
+   if(liftLive){ // hollow base: walls, floor and things stored inside
+    [[x0,x0+3,0,L],[x1-3,x1,0,L],[x0,x1,0,3],[x0,x1,L-3,L]].forEach(([a,b,c,d])=>box(a,b,1.5,bt-2,c,d,frM,par));box(x0+3,x1-3,1.5,3,3,L-3,drawerIn,par);
+    const cols=['#e9e3d8','#c9b8a6','#8c6f56','#d8cdbd','#a39a8e','#efe9df'];let k=0;for(let z=8;z+50<L-6;z+=58)for(let x=x0+6;x+38<x1-5;x+=43,k++)box(x,x+38,3,3+12+(k%3)*5,z,z+50,new THREE.MeshStandardMaterial({color:cols[k%6],roughness:1}),par)}
+   else rbox(BW,bt-1.5,L,2.6,frM,par,[cx,(bt-1.5)/2+1.5,L/2]);
+   box(x0+3,x1-3,0,1.5,3,L-3,black,par);
+   // side drawers start past the bedside tables, so the two never hit each other; m.side=-1/1 keeps only the outer side
+   if(st==='drawers'){const n=2,zz0=84,zz1=m.front?L-60:L-8,lz=(zz1-zz0)/n;[[x0-.6,-1],[x1+.6,1]].filter(([,dir])=>!m.side||m.side===dir).forEach(([sx,dir])=>{for(let k=0;k<n;k++){const za=zz0+k*lz+.6,zb=za+lz-1.2;const pp=LIVE?slider(par,'x',dir*38):par;box(dir<0?sx-.8:sx,dir<0?sx:sx+.8,5,bt-5,za,zb,front,pp);box(dir<0?sx-.5:sx-.3,dir<0?sx+.3:sx+.5,4.4,bt-4.4,za-.9,za-.2,black,pp,false);box(dir<0?sx-2.2:sx+.8,dir<0?sx-.8:sx+2.2,bt-10,bt-8.4,(za+zb)/2-16,(za+zb)/2+16,black,pp);
+     if(LIVE){const i0=dir<0?sx:sx-36,i1=dir<0?sx+36:sx;box(i0,i1,5,6,za+1,zb-1,drawerIn,pp);box(i0,i1,6,bt-8,za+1,za+2,drawerIn,pp);box(i0,i1,6,bt-8,zb-2,zb-1,drawerIn,pp);box(dir<0?i1-1:i0,dir<0?i1:i0+1,6,bt-8,za+1,zb-1,drawerIn,pp);
+      ['#567062','#c9b8a6','#8c6f56'].forEach((c,q)=>box(i0+3+q*2,i1-3-q*2,6+q*6,11.5+q*6,za+4+q*3,zb-4-q*3,new THREE.MeshStandardMaterial({color:c,roughness:1}),pp))}}})}
+   // drawers at the foot end, facing the room
+   if(st==='front'||m.front){const n=BW>140?2:1,dw=BW/n;for(let k=0;k<n;k++){const a=x0+k*dw+.6,b=a+dw-1.2,pp=LIVE?slider(par,'z',48):par;
+     box(a,b,5,bt-5,L-.2,L+.8,front,pp);box((a+b)/2-16,(a+b)/2+16,bt-10,bt-8.4,L+.8,L+2.2,black,pp);
+     if(LIVE){box(a+2,b-2,5,6,L-56,L-.2,drawerIn,pp);box(a+2,a+3,6,bt-8,L-56,L-.2,drawerIn,pp);box(b-3,b-2,6,bt-8,L-56,L-.2,drawerIn,pp);box(a+2,b-2,6,bt-8,L-57,L-56,drawerIn,pp);
+      ['#e9e3d8','#567062','#c9b8a6','#8c6f56'].forEach((c,q)=>{const w=(b-a-10)/2,xx=a+4+(q%2)*(w+2);box(xx,xx+w,6+(q>1?7:0),12.5+(q>1?7:0),L-52,L-6,new THREE.MeshStandardMaterial({color:c,roughness:1}),pp)})}}}
    if(st==='lift'){[[x0-.15,x0+.05],[x1-.05,x1+.15]].forEach(([a,b])=>box(a,b,bt-6.3,bt-5.9,6,L-2,black,par,false));box(x0+2,x1-2,bt-6.3,bt-5.9,L-.1,L+.15,black,par,false)}}
-  const mw=BW-5,mT=bt-1,mh=20;rbox(mw,mh,L-6,5,mattM,par,[cx,mT+mh/2,(L-6)/2+3]);
+  const top=new THREE.Group();par.add(top);if(LIVE&&st==='lift')box(x0+1.5,x1-1.5,bt-2.5,bt-.5,1.5,L-1.5,new THREE.MeshStandardMaterial({color:'#d9cbb5',roughness:.8}),top);
+  const mw=BW-5,mT=bt-1,mh=20;rbox(mw,mh,L-6,5,mattM,top,[cx,mT+mh/2,(L-6)/2+3]);
   const dT=mT+mh,dz0=70,dz1=L+1.5;
-  rbox(mw+5,6,dz1-dz0,3,duvM,par,[cx,dT+2,(dz0+dz1)/2]);
-  [-1,1].forEach(sg=>rbox(3.2,24,dz1-dz0-2,1.6,duvM,par,[cx+sg*(mw/2+1.6),dT-8,(dz0+dz1)/2]));
-  rbox(mw+5,24,3.2,1.6,duvM,par,[cx,dT-8,dz1]);
-  rbox(mw+5,9,20,4.5,sheetM,par,[cx,dT+3,dz0+4],[.12,0,0]);
+  rbox(mw+5,6,dz1-dz0,3,duvM,top,[cx,dT+2,(dz0+dz1)/2]);
+  [-1,1].forEach(sg=>rbox(3.2,24,dz1-dz0-2,1.6,duvM,top,[cx+sg*(mw/2+1.6),dT-8,(dz0+dz1)/2]));
+  rbox(mw+5,24,3.2,1.6,duvM,top,[cx,dT-8,dz1]);
+  rbox(mw+5,9,20,4.5,sheetM,top,[cx,dT+3,dz0+4],[.12,0,0]);
   const np=BW>140?2:1,pw=np===2?Math.min(66,(mw-10)/2):Math.min(70,mw-18);
-  for(let i=0;i<np;i++){const px=np===2?cx+(i?1:-1)*(pw/2+3):cx;rbox(pw,14,42,6.5,pillowM,par,[px,mT+mh+15,17],[-.55,(i?-1:1)*.03,0])}
-  if(m.cush!==0){const cn=np===2?2:1;for(let i=0;i<cn;i++){const px=cn===2?cx+(i?1:-1)*24:cx;rbox(42,12,40,6,accM,par,[px,mT+mh+16,31],[-.38,(i?1:-1)*.12,(i?-1:1)*.05])}
-   if(np===2)rbox(52,10,28,5,pillowM,par,[cx,mT+mh+10,44],[-.25,0,0])}
-  const tw=Math.min(mw+10,np===2?mw+10:mw+8),tz=L-34;rbox(tw,2.4,48,1.2,throwT,par,[cx,dT+5.6,tz]);[-1,1].forEach(sg=>rbox(2.2,20,48,1,throwT,par,[cx+sg*(tw/2),dT-4,tz]))};
+  for(let i=0;i<np;i++){const px=np===2?cx+(i?1:-1)*(pw/2+3):cx;rbox(pw,14,42,6.5,pillowM,top,[px,mT+mh+15,17],[-.55,(i?-1:1)*.03,0])}
+  if(m.cush!==0){const cn=np===2?2:1;for(let i=0;i<cn;i++){const px=cn===2?cx+(i?1:-1)*24:cx;rbox(42,12,40,6,accM,top,[px,mT+mh+16,31],[-.38,(i?1:-1)*.12,(i?-1:1)*.05])}
+   if(np===2)rbox(52,10,28,5,pillowM,top,[cx,mT+mh+10,44],[-.25,0,0])}
+  const tw=Math.min(mw+10,np===2?mw+10:mw+8),tz=L-34;rbox(tw,2.4,48,1.2,throwT,top,[cx,dT+5.6,tz]);[-1,1].forEach(sg=>rbox(2.2,20,48,1,throwT,top,[cx+sg*(tw/2),dT-4,tz]));
+  if(LIVE&&st==='lift'){const pv=new THREE.Group();pv.position.set(cx,bt,6);par.add(pv);par.remove(top);top.position.set(-cx,-bt,-6);pv.add(top);pv.userData={kind:'lift',ang:-.6,t:0,to:0};LIVE.parts.push(pv)}};
  const headboard3d=(m,r,par)=>{const x0=m.x-3,x1=m.x+m.w+3,w=x1-x0,cx=(x0+x1)/2,y0=r.y,y1=r.y+r.h,h=y1-y0,st=m.style||'tuft',fm=upM;
   if(st==='wood'){box(x0,x1,y0,y1,0,4.5,walnut,par);box(x0+4,x1-4,y1-.6,y1,4.5,5.2,led,par,false);return}
   if(st==='channel'){const n=Math.max(4,Math.round(w/15)),cw=w/n;for(let i=0;i<n;i++)rbox(cw-.5,h,8,3.6,fm,par,[x0+cw*(i+.5),y0+h/2,4.5]);return}

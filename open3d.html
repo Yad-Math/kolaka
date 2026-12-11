@@ -82,18 +82,18 @@ function sound(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioCont
 function switchLed(g,v){g.to=v==null?(g.to?0:1):v;sound('switch');wake()}
 
 /* ---------- open / close ---------- */
-function setTo(p,v){if(p.userData.to===v)return;p.userData.to=v;if(v===1)sound(p.userData.kind==='door'?'open':'slide');
+function setTo(p,v){if(p.userData.to===v)return;p.userData.to=v;if(v===1)sound(p.userData.kind==='drawer'?'slide':'open');
  const u=units[p.userData.uid];if(u){
   if(p.userData.kind==='door'&&v===0)u.drawers.filter(d=>d.userData.inside).forEach(d=>d.userData.to=0); // close inner drawers first
   if(p.userData.kind==='drawer'&&p.userData.inside&&v===1)u.doors.forEach(d=>d.userData.to=1)} // an inner drawer needs its doors open
  wake()}
 function toggle(p){if(p.userData.kind==='led'){switchLed(p);return}setTo(p,p.userData.to?0:1)}
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-function apply(p){const u=p.userData,e=ease(u.t);if(u.kind==='door')p.rotation.y=u.sign*e*1.57;else p.position[u.axis||'z']=e*u.dist}
+function apply(p){const u=p.userData,e=ease(u.t);if(u.kind==='door')p.rotation.y=u.sign*e*1.57;else if(u.kind==='lift')p.rotation.x=e*u.ang;else p.position[u.axis||'z']=e*u.dist}
 function step(dt){let moving=false;parts.forEach(p=>{const u=p.userData;if(u.t===u.to)return;
  if(u.kind==='door'&&u.to===0&&units[u.uid]&&units[u.uid].drawers.some(d=>d.userData.inside&&d.userData.t>0)){moving=true;return} // wait for inner drawers
- const sp=u.kind==='door'?1.6:2.2;u.t=u.to>u.t?Math.min(u.to,u.t+dt*sp):Math.max(u.to,u.t-dt*sp);apply(p);moving=true;
- if(u.t===0&&u.to===0)sound(u.kind==='door'?'close':'shut')});
+ const sp=u.kind==='door'?1.6:u.kind==='lift'?1.1:2.2;u.t=u.to>u.t?Math.min(u.to,u.t+dt*sp):Math.max(u.to,u.t-dt*sp);apply(p);moving=true;
+ if(u.t===0&&u.to===0)sound(u.kind==='drawer'?'shut':'close')});
  LEDS.forEach(g=>{if(g.mode==='sensor'){const u=units[g.uid];g.to=u.doors.some(d=>d.userData.to===1&&d.userData.t>.05)?1:0}
   if(g.t!==g.to){g.t=g.to>g.t?Math.min(g.to,g.t+dt*4):Math.max(g.to,g.t-dt*4);applyLed(g);moving=true}});
  return moving}
